@@ -54,8 +54,8 @@ export const PASSPORT_PAGES: PassportPage[] = [
       { id: 'reg-dol', label: 'NYS Department of Labor', detail: 'Video: DOL Cannabis Workforce Responsibility Training (about 38 mins).', minutes: 60, link: 'https://www.youtube.com/watch?v=LVNLTaDUQ2w', learnModule: 'tr-workforce' },
       { id: 'reg-ocm', label: 'Office of Cannabis Management', detail: 'Video: OCM Cannabis Product Safety & Responsibility Course (about 56 mins).', minutes: 60, link: 'https://www.youtube.com/watch?v=ZctmImdCdOA', learnModule: 'tr-product-safety' },
       { id: 'reg-ocm-attest', label: 'OCM Training Attestation Form', detail: 'Submit the attestation form after both OCM/DOL videos.', link: 'https://forms.office.com/pages/responsepage.aspx?id=6rhs9AB5EE2M64Dowcge5xvGEOCnMolLu97sRkXVepxUNjRGSzIwSEpaTjJLVUpLUlFCM1pQNk4zSS4u&route=shorturl' },
-      { id: 'reg-harassment', label: 'Training Today: Workplace Harassment', detail: 'Video training (NYC Commission on Human Rights course, about 45 mins).', minutes: 60, link: 'https://www.nyc.gov/assets/cchr/training/english/index.html', learnModule: 'hb-harassment' },
-      { id: 'reg-violence', label: 'Training Today: Retail Workplace Violence', detail: 'Video training.', minutes: 60, learnModule: 'hb-violence' },
+      { id: 'reg-harassment', label: 'Worksight Training Video: Workplace Harassment', detail: 'Accessed through your Worksight employee portal.', minutes: 60, learnModule: 'hb-harassment' },
+      { id: 'reg-violence', label: 'Worksight Training Video: Retail Workplace Violence', detail: 'Accessed through your Worksight employee portal.', minutes: 60, learnModule: 'hb-violence' },
       {
         id: 'reg-handbook', label: 'Employee Handbook Review',
         detail: 'Now done in the Learning Zone: pass every Employee Handbook module and sign the acknowledgment. Stamps automatically.',
