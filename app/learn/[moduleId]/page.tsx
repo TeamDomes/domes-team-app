@@ -245,7 +245,7 @@ export default function ModulePage() {
             <h2 style={{ color: '#3a7b3c' }}>Signed and saved. Thank you!</h2>
             {mod.acknowledgment?.fullDocUrl && (
               <p style={{ background: '#fff7e0', borderLeft: '4px solid #f37029', borderRadius: 8, padding: '12px 16px', textAlign: 'left', fontSize: 15 }}>
-                <strong>One more step:</strong> also sign the Employee Handbook signature page in the <strong>G&amp;A onboarding portal (Prism)</strong>. Your trainer will stamp it on your passport.
+                <strong>One more step:</strong> also sign the Employee Handbook signature page in the <strong>Worksight employee portal</strong>. Your trainer will stamp it on your passport.
               </p>
             )}
             <NextButtons next={nextModule} router={router} />

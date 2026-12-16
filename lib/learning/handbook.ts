@@ -482,7 +482,7 @@ Nothing here stops you from discussing wages or working conditions, or from repo
         refs: [{ label: '§7.4–7.6 Bereavement, Health, Workers’ Comp', page: 29 }, { label: '§7.7 EAP', page: 30 }],
         body: `**Bereavement:** full-time employees get up to **3 days of unpaid leave** for a death in the immediate family, within three months. You can use PTO to be paid.
 
-**Health insurance:** plan details and enrollment are on the Employee Portal via **Prism**. Questions: Benefits at **G&A Partners**.
+**Health insurance:** plan details and enrollment are on the Employee Portal via **Worksight**. Questions: Benefits at **G&A Partners**.
 
 **Workers' compensation:** if you're hurt on the job — **no matter how slightly** — report it to your manager **immediately** and fill out an accident report. Late reporting can jeopardize your claim. You'll need a medical release to return.
 
