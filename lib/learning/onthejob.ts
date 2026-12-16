@@ -1,0 +1,366 @@
+import type { LearningModule } from './types'
+
+// On the Job — ongoing training that continues for as long as someone works here.
+// Store policies and SOPs. Add new modules here as new SOPs are written.
+
+export const ONTHEJOB_MODULES: LearningModule[] = [
+  {
+    id: 'oj-floor',
+    track: 'onthejob',
+    title: 'Always / Never & Phones on the Floor',
+    minutes: 5,
+    icon: 'ti-device-mobile-off',
+    summary: 'The Passport\'s Always/Never list and the Cell Phone Use Policy — with your signed acknowledgment.',
+    source: 'Training Passport — Always/Never; Cell Phone Use Policy (8.14.26), Handbook §6.10',
+    sections: [
+      {
+        heading: 'Always',
+        body: `- Be On Time
+- Be a Team Player
+- Communicate Your Needs
+- Have a Sense of Humor
+- Get Back Up (when you fall down)
+- Ask Questions
+- Look For Coverage
+- Respond to Slacks
+- Follow the Handbook`,
+      },
+      {
+        heading: 'Never',
+        body: `- Be Rude
+- **Make Medical Claims/Promises**
+- **Consume on Site**
+- Vape/Smoke Indoors
+- **Be on Your Phone on the Sales Floor**
+- Ignore a Slack`,
+      },
+      {
+        heading: 'Why phones stay off the floor',
+        body: `Our customers deserve our full attention. When someone's visibly scrolling on the sales floor — even if customers are being helped by a teammate or using a kiosk — it tells them something else matters more than they do.
+
+- Distraction leads to **order-entry mistakes** that affect customers and create extra work.
+- It's unfair to teammates who stay engaged.
+- Phone use while **picking orders in the vault** is disrespectful to the people working hard on accuracy and speed.
+- It weakens our ability to **respond quickly in a crisis.**
+- Over time, it erodes morale.
+
+This isn't about distrust — it's about doing our best work.`,
+      },
+      {
+        heading: 'The policy',
+        body: `- **Personal phones may be used during meal or rest breaks only**, except in an emergency.
+- That includes the whole workflow — the sales floor **and** picking orders in the vault.
+- **Disable all notifications or put your phone in a locker** while you're working.
+- Company phones are for business; a **Team Lead** may allow personal use in exceptional circumstances.
+- Share the **store number (845-768-3805)** with close contacts so they can reach you in an emergency.
+- Not following the policy can lead to discipline, up to and including termination.`,
+      },
+    ],
+    quiz: [
+      { q: 'Which is on the NEVER list?', options: ['Ask Questions', 'Make Medical Claims/Promises', 'Respond to Slacks', 'Look For Coverage'], answer: 1, why: 'Never: Be Rude, Make Medical Claims/Promises, Consume on Site, Vape/Smoke Indoors, Be on Your Phone on the Sales Floor, Ignore a Slack.' },
+      { q: 'The floor is slow and a teammate is helping the only customer. Can you check your phone at the counter?', options: ['Yes, it\'s slow', 'No — personal phones are for meal or rest breaks only', 'Yes, if you keep it below the counter', 'Only for music'], answer: 1, why: 'Even when customers are being helped by others, phone use on the floor is not allowed; breaks only.' },
+      { q: 'Can you use your phone while picking an order in the vault?', options: ['Yes, the vault isn\'t the sales floor', 'No — the policy covers the whole workflow, including picking orders in the vault', 'Only for a timer', 'Only if no one\'s watching'], answer: 1, why: 'Personal phone use at any point in the workflow, including picking up orders from the vault, is not allowed.' },
+      { q: 'What should you do with your phone during your shift?', options: ['Keep it in your pocket on loud', 'Disable notifications or put it in a locker', 'Leave it on the register', 'Give it to a customer to hold'], answer: 1, why: 'Disable all notifications or place your phone in a locker while working.' },
+      { q: 'How can family reach you in an emergency during your shift?', options: ['They can\'t', 'Call the store number, 845-768-3805', 'Message your Instagram', 'Call a customer'], answer: 1, why: 'Share the store phone number with close contacts for emergencies.' },
+    ],
+    acknowledgment: {
+      docId: 'cell-phone-policy-2026-08-14',
+      title: 'Cell Phone Use Policy Acknowledgment',
+      text: 'I acknowledge that I have read and understand the Domes Dispensary Cell Phone Use Policy. I understand that personal cell phone use is permitted only during meal or rest breaks and is not allowed on the retail sales floor. I understand that failure to comply with this policy may result in disciplinary action, up to and including termination of employment.',
+    },
+  },
+
+  {
+    id: 'oj-team-app',
+    track: 'onthejob',
+    title: 'The Domes Team App & BINGO',
+    minutes: 5,
+    icon: 'ti-trophy',
+    summary: 'What this app does and doesn\'t do, who sees your data, how points work, and when points are forfeited.',
+    source: 'Domes Team App Policy (8.14.26); Team Performance App Usage Policy',
+    sections: [
+      {
+        heading: 'What the app is',
+        body: `The Domes Team App is a **motivational** tool to recognize and reward your contributions. It:
+- shows weekly performance metrics (sales per hour, average basket, upsell %, etc.) from Dutchie reports
+- runs leaderboards and **BINGO**-style achievements tied to our performance standards
+- shares product summaries and talking points for new inventory
+- awards points and recognition toward bonuses and rewards
+
+It does **not** track hours, breaks, or attendance beyond the existing time clock, and app data is **never the sole basis** for discipline or termination.`,
+      },
+      {
+        heading: 'Using it',
+        body: `- Use it from Domes workstations **during scheduled, paid shifts** — you're never expected to use it off the clock, on days off, or on leave. Time spent in the app on shift is paid time.
+- You have **your own login — never share it.** Log out when you step away.
+- **You** see your own metrics and achievements. **Teammates** see the public leaderboard (names and rankings — not raw sales). **Management** sees everything for scheduling, coaching, and bonuses. **No performance data leaves Domes.**`,
+      },
+      {
+        heading: 'Points and forfeiture',
+        body: `Points you earn are credited to your **AIQ Loyalty account**. Once credited, they're **yours**.
+
+Points still **inside the app** (not yet credited to AIQ) are **forfeited** if you:
+1. **resign without at least two weeks' advance written notice**, or
+2. are **terminated for cause**.
+
+Points already credited to AIQ before you leave are not affected. Domes may modify, suspend, or discontinue the app and rewards at any time.`,
+      },
+    ],
+    quiz: [
+      { q: 'Where do your Team App points end up?', options: ['On a gift card', 'Your AIQ Loyalty account', 'Your paycheck', 'Nowhere'], answer: 1, why: 'Points earned through the app are credited to the employee\'s AIQ Loyalty account.' },
+      { q: 'When are uncredited points forfeited?', options: ['Every month', 'If you resign without 2 weeks\' written notice or are terminated for cause', 'If you take PTO', 'Never'], answer: 1, why: 'Forfeiture applies to voluntary resignation without two weeks\' written notice and termination for cause.' },
+      { q: 'Can a teammate see your exact sales dollars on the leaderboard?', options: ['Yes', 'No — teammates see names and rankings, not raw sales figures', 'Only Leads can', 'Only on Mondays'], answer: 1, why: 'Team members see the public leaderboard (names and ranking only, not raw sales figures).' },
+      { q: 'Are you expected to use the app on your day off?', options: ['Yes, to keep up your streak', 'No — only during scheduled paid shifts', 'Only for BINGO', 'Only for Trivia'], answer: 1, why: 'Employees are not expected or required to access the app during off-hours, days off, or leave.' },
+      { q: 'Can app data alone get someone written up?', options: ['Yes', 'No — it won\'t be the sole basis for any disciplinary action', 'Only for leads', 'Only for upsell %'], answer: 1, why: 'Data from the app will not be used as the sole basis for any disciplinary action.' },
+    ],
+    acknowledgment: {
+      docId: 'team-app-policy-2026-08-14',
+      title: 'Domes Team App Policy Acknowledgment',
+      text: 'I acknowledge that I have read and understand the Domes Team App Policy. I understand that the Domes Team App is a motivational rewards program and that points earned within the app will be credited to my AIQ Loyalty account. I further understand that if I voluntarily terminate my employment without providing at least two (2) weeks\' advance written notice, or if I am terminated for cause, any points remaining in the app that have not yet been credited to my AIQ Loyalty account will be forfeited.',
+    },
+  },
+
+  {
+    id: 'oj-veterans',
+    track: 'onthejob',
+    title: 'Veterans Discount Program',
+    minutes: 4,
+    icon: 'ti-flag',
+    summary: 'Who qualifies, accepted IDs, how registration works, and what the 15% discount does and doesn\'t cover.',
+    source: 'Domes Dispensary Veterans Discount Policy',
+    sections: [
+      {
+        heading: 'The discount',
+        body: `To honor those who served, Domes offers **15% off** for **all U.S. military veterans**, any branch or era.
+
+- Qualifying **in-store** purchases, for the **veteran's personal purchase only**.
+- **Not stackable** — if another discount applies, we honor **whichever is higher**.
+- **Retail tax is calculated on the pre-discount price** (NY regulation).
+- **Excluded:** gift cards, special orders, and other restricted items as posted.`,
+      },
+      {
+        heading: 'Accepted ID (register once)',
+        body: `The customer shows **one** of these, **one time**, to enroll:
+- **State driver's license with a Veteran designation**
+- **VA Photo ID card**
+- **DD214** (Certificate of Release or Discharge) **with a photo ID**
+- **VA Rating Decision Letter** (showing service connection) **with a photo ID**
+- **DoD Uniformed Services ID card**
+
+Once enrolled, eligibility is saved in our system — they **don't need to show it again.**
+
+> **Employees may not override eligibility or documentation requirements.** No ID, no enrollment — get a Lead if there's a question.`,
+      },
+    ],
+    quiz: [
+      { q: 'How much is the veterans discount?', options: ['10%', '15%', '20%', '30%'], answer: 1, why: 'Domes offers an exclusive 15% discount for veterans.' },
+      { q: 'A veteran also qualifies for a 20% promo. What do they get?', options: ['35% off', 'Whichever discount is higher — 20%', '15% only', 'Neither'], answer: 1, why: 'The discount isn\'t stackable; Domes honors whichever discount is higher.' },
+      { q: 'A customer has a DD214 but no photo ID. Can you enroll them?', options: ['Yes', 'No — a DD214 must be presented with a photo ID', 'Yes, if they\'re a regular', 'Only for half the discount'], answer: 1, why: 'DD214 and VA Rating Decision Letters must be accompanied by a photo ID.' },
+      { q: 'How is sales tax calculated on a veterans discount sale?', options: ['On the discounted price', 'On the pre-discount price, per NY regulation', 'No tax applies', 'Half on each'], answer: 1, why: 'Retail tax due is calculated on the pre-discounted price, per New York state regulation.' },
+      { q: 'A friendly regular says he\'s a veteran but forgot his ID. Can you enroll him anyway?', options: ['Yes — you know him', 'No — employees may not override documentation requirements', 'Yes, with a Lead\'s verbal OK', 'Yes, for today only'], answer: 1, why: 'Employees may not override eligibility or documentation requirements during registration.' },
+    ],
+  },
+
+  {
+    id: 'oj-fulfillment',
+    track: 'onthejob',
+    title: 'Fulfillment & Vault Procedures',
+    minutes: 7,
+    icon: 'ti-packages',
+    summary: 'Picking in-store and online orders in Dutchie, vault upkeep (ABF), and restocking from backstock with labels and Metrc tags.',
+    source: 'Inventory Room Training Guide (May 2026, Eric C.)',
+    sections: [
+      {
+        heading: 'Getting started',
+        body: `1. Sign in to the Dutchie register: **horizon.pos.dutchie.com**
+2. Choose a **Fulfillment register — FF1 or FF2** (not a sales register; fulfillment registers are configured for picking).`,
+      },
+      {
+        heading: 'In-store orders',
+        body: `In-store orders come from budtenders at the counter and are labeled **"In-Store"** on the receipt.
+
+1. **Find it** in the **Fulfillment swim lane**. Not showing? Click the **circular refresh icon above the shopping cart**.
+2. **Pick ticket** usually auto-prints; if not: **Print dropdown → Print Pick Ticket**.
+3. **Scan every item** with the handheld scanner and check quantities against the ticket. Scanned items **turn green**.
+   - Wrong item scanned? It appears at the bottom — **3 dots → Remove Item.**
+4. When everything's green, click **Release** and drag the order to **"Picked & Ready."**`,
+      },
+      {
+        heading: 'Online orders',
+        body: `Online orders show **"In-Store-Pickup"** and land in the **New Online Order** swim lane.
+
+1. **Already picked?** Picked orders show **bold numbers** (e.g., "$137 18 items"). Unpicked orders have no item details.
+2. Pick and scan exactly like an in-store order.
+3. Click **Notify** (not Release) — the customer gets a ready notification and the order moves to Picked & Ready.
+
+> **Then move it back to the New Online Order lane** so budtenders at the counter aren't confused about which online orders are truly ready.`,
+      },
+      {
+        heading: 'Vault maintenance: Always Be Filling (ABF)',
+        body: `Between orders, keeping the vault stocked and organized **is the job — not downtime.**
+- Restock shelves from backstock when product is low.
+- Break down empty boxes and get them out of the vault.
+- Take out garbage and recycling.
+- Keep surfaces clean and the vault tidy.
+
+A clean vault means faster picking and fewer errors. Treat it like the front of house.`,
+      },
+      {
+        heading: 'Restocking from backstock',
+        body: `In **Dutchie Backoffice → Inventory**, search for the product.
+
+**Same Package ID as the shelf:** 3 dots → **Move** → enter quantity → destination room **Fulfillment** → physically move it to the shelf.
+
+**Different Package ID:** do the same move, **plus**:
+- **Reprint the scan label:** 3 dots → Print Labels → Label: **Barcode** → printer **FF1 or FF2** → quantity → Print.
+- **Replace the Metrc tag** with the tag for the new package ID.
+
+> **Always update BOTH the scan label AND the Metrc tag** when the Package ID changes. Mismatches cause compliance issues and scanning errors.
+
+Questions? Ask Craig, Eric, or Jerome for a hands-on walkthrough.`,
+      },
+    ],
+    quiz: [
+      { q: 'Which registers do you use for fulfillment?', options: ['Any sales register', 'FF1 or FF2', 'The kiosk', 'The back office PC only'], answer: 1, why: 'Choose either FF1 or FF2, the two designated fulfillment registers.' },
+      { q: 'An order isn\'t showing in the Fulfillment lane. First step?', options: ['Call the customer', 'Click the circular refresh icon above the shopping cart', 'Restart the computer', 'Skip it'], answer: 1, why: 'If orders aren\'t appearing, refresh using the circular icon above the shopping cart.' },
+      { q: 'You finish picking an online order. Which button do you click?', options: ['Release', 'Notify', 'Cancel', 'Print'], answer: 1, why: 'For online orders, click "Notify" instead of "Release."' },
+      { q: 'After notifying the customer on an online order, what\'s the extra step?', options: ['Nothing', 'Move the order back to the New Online Order swim lane', 'Delete the order', 'Print another ticket'], answer: 1, why: 'Move it back to New Online Order so counter budtenders aren\'t confused about which orders are ready.' },
+      { q: 'You restock a product whose backstock has a different Package ID than the shelf. What must you update?', options: ['Nothing extra', 'Both the scan label and the Metrc tag', 'Just the price tag', 'Only the Metrc tag'], answer: 1, why: 'Always update both the Scan Label AND the Metrc tag when the Package ID changes.' },
+      { q: 'What does ABF stand for?', options: ['Always Be Filling', 'All Boxes Full', 'Audit Before Fulfillment', 'Ask Before Filling'], answer: 0, why: 'Always Be Filling — keep the vault stocked, clean, and organized between orders.' },
+    ],
+  },
+
+  {
+    id: 'oj-audit',
+    track: 'onthejob',
+    title: 'Daily Inventory Audits',
+    minutes: 6,
+    icon: 'ti-clipboard-check',
+    summary: 'The daily category rotation, creating and printing an audit in Dutchie Backoffice, counting, investigating discrepancies, and handing off.',
+    source: 'Inventory Audit Procedures (May 2026)',
+    sections: [
+      {
+        heading: 'The schedule',
+        body: `We count **one category per day** in the **Fulfillment** room, so each of the five categories is counted **once a week**.
+
+- **Flower:** Flower
+- **Edibles:** Baking/Cooking, Chocolate, Gummy, Honey, Popcorn, Pills
+- **Vapes:** 510 Cartridges, All-In-One Vapor, Pod Vapor
+- **Pre-rolls:** Blunt, Infused Pre-rolls, Pre-rolls
+- **Misc:** Badder, Beverages, Bubble Hash, Cannabis Oil, Diamonds, Hash, Infused Oil, Live Rosin, Powder, RSO, Tea, Tincture, Topical
+
+You must **select every subcategory** for the day's category in the dropdown.`,
+      },
+      {
+        heading: 'Create and print the audit',
+        body: `1. Sign in to **horizon.backoffice.dutchie.com**
+2. **Products → Audits → Create Audit**
+3. Room: **Fulfillment**; Category: all of today's subcategories → **Create**
+4. **Increase "Displaying"** at the bottom so every item shows (Dutchie defaults to 100 — if there are 225 items, set at least 250). **Check the count before printing** or your audit will be incomplete.
+5. **Actions → Print**, and select **only four columns: Batch, Product Name, Expected Quantity, Counted Quantity.** (Cuts the printout roughly in half.)`,
+      },
+      {
+        heading: 'Count and investigate',
+        body: `Count every item for every batch and write your numbers clearly in **Counted Quantity**. **Circle** any discrepancy.
+
+Before entering anything, **investigate every discrepancy**:
+- **Misplaced product** — check nearby bins and other shelves.
+- **Incomplete inventory move** — compare Vault vs. Fulfillment quantities (meant to move 10, only moved 8?).
+- **Return not properly processed** — a return put back on the shelf but marked "quarantine" in Dutchie.
+- **Sale during the count** — the refresh step accounts for this.
+
+Fix what you can (move product to the right bin, finish a partial move) and update your paper count.`,
+      },
+      {
+        heading: 'Enter and hand off',
+        body: `1. **Refresh the audit page first** — this updates expected quantities for anything sold while you counted. Skipping it creates false discrepancies.
+2. Type each counted quantity into **Counted Qty**.
+3. Click **Confirm** on each line that matches.
+
+> **If there's a discrepancy you couldn't resolve, do NOT confirm that line.** Leave it unconfirmed for management.
+
+4. Leave the audit open. **Management (Jennie or David)** reviews remaining discrepancies, adds adjustment reasons, and clicks **Adjust and Close.**`,
+      },
+    ],
+    quiz: [
+      { q: 'How often is each category audited?', options: ['Daily', 'Once a week (one category per day)', 'Monthly', 'Quarterly'], answer: 1, why: 'One category per day, rotating through all five categories once per week.' },
+      { q: 'Dutchie shows 100 items per page but there are 225 items. What do you do before printing?', options: ['Print as-is', 'Increase "Displaying" to at least 250', 'Print three times', 'Only count the first 100'], answer: 1, why: 'Increase the Displaying setting so the printed audit includes every item.' },
+      { q: 'Which four columns should you print?', options: ['Price, Brand, Category, THC%', 'Batch, Product Name, Expected Quantity, Counted Quantity', 'SKU, Vendor, Cost, Margin', 'All columns'], answer: 1, why: 'Select only Batch, Product Name, Expected Quantity, and Counted Quantity.' },
+      { q: 'What must you do right before entering counts into Dutchie?', options: ['Refresh the audit page', 'Log out', 'Print again', 'Call management'], answer: 0, why: 'Refresh first so expected quantities account for sales during the count.' },
+      { q: 'You can\'t resolve a discrepancy on one line. What do you do with it?', options: ['Confirm it anyway', 'Leave it unconfirmed for management to review', 'Change the expected number', 'Delete the line'], answer: 1, why: 'Do NOT confirm unresolved discrepancies — management provides an adjustment reason.' },
+      { q: 'Which subcategories make up the Vapes audit?', options: ['Flower only', '510 Cartridges, All-In-One Vapor, Pod Vapor', 'Tincture, Topical', 'Gummy, Chocolate'], answer: 1, why: 'Vapes = 510 Cartridges, All-In-One Vapor, and Pod Vapor.' },
+    ],
+  },
+
+  {
+    id: 'oj-closing',
+    track: 'onthejob',
+    title: 'Team Lead Closing SOP',
+    minutes: 6,
+    icon: 'ti-lock',
+    audience: 'Team Leads',
+    summary: 'The nightly close after all registers are closed: lock up, drawers, tips, cash deposit, counts, cash room, and shutdown.',
+    source: 'Team Lead Closing SOP Training Passport',
+    sections: [
+      {
+        heading: 'Lock the store and collect drawers',
+        body: `**Nightly, after closing all registers — start at 9:00 PM.**
+
+1. **Turn the physical lock** on the front door.
+2. **Lock the door from the app** on the computer.
+3. Bring **all drawers to the cash room** and stack them on the safe **in order**.
+4. **Verify the coin amounts** for each drawer on the wall chart.`,
+      },
+      {
+        heading: 'Process tips — first',
+        body: `> Process tips **first** so the Cash Recycler is free for the cash deposit.
+
+1. Bring tips (bills + coins) to the cash room.
+2. **Buy Change:** run the tip bills through the Cash Recycler.
+3. **Total** = resulting bills + rejected bills + coins.
+4. Fill out a deposit slip; put tips in the **BLUE bag**.
+5. Enter the tip amount on the **Daily Reconciliation Sheet**.`,
+      },
+      {
+        heading: 'Cash deposit',
+        body: `1. Record the **Cash Deposit amount** from the Reconciliation Sheet.
+2. Calculate the amount to Cash Out: **Cash Deposit − rejected bills − coins.**
+3. **Cash Out** that amount from the recycler.
+4. Fill out a deposit slip; put it in the **GREEN bag** with the bills, **rejected bills, and coins.**
+
+> **Don't forget rejected bills and coins** — they cause reconciliation discrepancies.
+
+**Cheat sheet:** **BLUE = tips** + slip · **GREEN = cash deposit** + slip`,
+      },
+      {
+        heading: 'Count, secure, shut down',
+        body: `**Count remaining coin & cash:**
+- (a) rolled coins — quarters, dimes, nickels
+- (b) loose coins in register drawers (record on the wall sheet)
+- (c) the Cash Recycler total
+- Enter (a), (b), (c) on the Reconciliation Sheet.
+
+**Secure the cash room:** **lock the safe** and **close the interior cash room door** — *before* moving to the front of house.
+
+**Front of house & shutdown:**
+- Put tip jars back out front
+- Green bin at each register (debit receipts)
+- Bring all online orders back to the vault
+- **Cancel today's unpicked orders**
+- Turn off front-of-house lights
+- Restart vault computers
+- Close the hatch to the vault
+- Run the dishwasher if needed
+- **Set the alarm to Away** — and go home!`,
+      },
+    ],
+    quiz: [
+      { q: 'Why do you process tips before the cash deposit?', options: ['Tips are more important', 'So the Cash Recycler is free for the cash deposit', 'It\'s alphabetical', 'No reason'], answer: 1, why: 'Process tips first so the Cash Recycler is free for the cash deposit.' },
+      { q: 'Which bag holds the tips?', options: ['Green', 'Blue', 'Red', 'Clear'], answer: 1, why: 'BLUE bag = tips + deposit slip; GREEN bag = cash deposit + deposit slip.' },
+      { q: 'How do you calculate the amount to Cash Out?', options: ['Cash Deposit + coins', 'Cash Deposit − rejected bills − coins', 'Recycler total ÷ 2', 'Tips − coins'], answer: 1, why: 'Amount to Cash Out = Cash Deposit amount minus rejected bills minus coins.' },
+      { q: 'What commonly causes reconciliation discrepancies at close?', options: ['Forgetting rejected bills and coins', 'Turning off the lights', 'Restarting computers', 'Running the dishwasher'], answer: 0, why: 'Don\'t forget rejected bills and coins — they cause reconciliation discrepancies.' },
+      { q: 'When must the safe be locked and the cash room door closed?', options: ['At the very end', 'Before moving to front of house', 'Only on weekends', 'Before counting coins'], answer: 1, why: 'Safe locked + door closed BEFORE moving to front of house.' },
+      { q: 'What\'s the very last step?', options: ['Close the vault hatch', 'Set the alarm to Away', 'Cancel unpicked orders', 'Restart vault computers'], answer: 1, why: 'Set alarm to Away & go home!' },
+    ],
+  },
+]

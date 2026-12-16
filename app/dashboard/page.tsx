@@ -7,6 +7,10 @@ import { MOODS, MOOD_KEYS, DEFAULT_MOOD, type MoodKey } from '@/lib/moods'
 
 /* ── nav sections with headers ── */
 const navSections = [
+  { title: 'Learn', items: [
+    { label: 'Learning Zone', href: '/learn',           icon: 'ti-school',           desc: 'Training & Handbook', bg: '#1f3b57', text: '#f4e6b4' },
+    { label: 'My Passport',   href: '/learn/passport',  icon: 'ti-plane-departure',  desc: 'Onboarding stamps',   bg: '#c8a84e', text: '#1a2f2a' },
+  ]},
   { title: 'Performance', items: [
     { label: 'My Stats',      href: '/stats',          icon: 'ti-chart-bar',        desc: 'How Am I Doing?',   bg: '#387dac', text: '#fff' },
     { label: 'BINGO',         href: '/bingo',          icon: 'ti-target',           desc: 'Weekly card',       bg: '#7b5ea7', text: '#fff' },
