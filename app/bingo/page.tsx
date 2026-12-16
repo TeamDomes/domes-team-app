@@ -75,7 +75,8 @@ export default function BingoPage() {
                 <div style={{ display: 'flex', gap: '6px' }}>
                   {Object.entries(squareLabels).map(([key, sq]) => {
                     const filled = person[key]
-                    return (<div key={key} title={sq.name + ': ' + sq.desc} style={{ flex: 1, aspectRatio: '1', borderRadius: '8px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: filled ? '#3a7b3c' : '#f0f0f0', color: filled ? 'white' : '#ccc', cursor: 'default', transition: 'all 0.2s' }}><span style={{ fontSize: '20px', fontWeight: 'bold', lineHeight: 1 }}>{sq.letter}</span><span style={{ fontSize: '8px', marginTop: '2px', opacity: 0.8 }}>{filled ? 'YES' : '---'}</span></div>)
+                    const isNew = filled && (person.new_squares || []).includes(key)
+                    return (<div key={key} title={sq.name + ': ' + sq.desc + (isNew ? ' (new this week!)' : '')} style={{ flex: 1, aspectRatio: '1', borderRadius: '8px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: isNew ? '#d32f2f' : filled ? '#3a7b3c' : '#f0f0f0', color: filled ? 'white' : '#ccc', cursor: 'default', transition: 'all 0.2s' }}><span style={{ fontSize: '20px', fontWeight: 'bold', lineHeight: 1 }}>{sq.letter}</span><span style={{ fontSize: '8px', marginTop: '2px', opacity: 0.8 }}>{isNew ? 'NEW!' : filled ? 'YES' : '---'}</span></div>)
                   })}
                 </div>
               </div>

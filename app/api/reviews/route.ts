@@ -83,7 +83,12 @@ export async function POST(req: Request) {
             if (sq && !sq.square_o) {
               await supabase
                 .from('bingo_squares')
-                .update({ square_o: true })
+                .update({
+                  square_o: true,
+                  new_squares: [...(sq.new_squares || []).filter((x: string) => x !== 'square_o'), 'square_o'],
+                  // keep the existing date so last upload's reds still go green at the next upload
+                  new_squares_date: (sq.new_squares?.length ? sq.new_squares_date : null) || new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }),
+                })
                 .eq('id', sq.id)
 
               // Check if BINGO is complete (all 5 squares)

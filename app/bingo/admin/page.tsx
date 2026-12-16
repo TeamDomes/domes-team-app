@@ -61,6 +61,7 @@ export default function BingoAdminPage() {
   const [pendingFile, setPendingFile] = useState<File | null>(null)
   const [dayFrom, setDayFrom] = useState('')
   const [dayTo, setDayTo] = useState('')
+  const [importApplied, setImportApplied] = useState(false)
   const router = useRouter()
   const attRef = useRef<HTMLInputElement>(null)
   const drawRef = useRef<HTMLInputElement>(null)
@@ -243,7 +244,7 @@ export default function BingoAdminPage() {
       if (!next[r.teamMemberId]) next[r.teamMemberId] = {}
       next[r.teamMemberId][preview.square] = r.passed
     }
-    setChanges(next); setPreview(null)
+    setChanges(next); setPreview(null); setImportApplied(true)
     setMessage('Squares updated. Hit Save when ready.')
   }
 
@@ -252,6 +253,7 @@ export default function BingoAdminPage() {
     setChanges(prev => ({ ...prev, [id]: { ...(prev[id] || {}), [sq]: !cur } }))
   }
   const val = (p: any, sq: string): boolean => changes[p.team_member_id]?.[sq] ?? p[sq]
+  const isNewSaved = (p: any, sq: string): boolean => changes[p.team_member_id]?.[sq] === undefined && !!p[sq] && (p.new_squares || []).includes(sq)
 
   const handleSave = async () => {
     setSaving(true); setMessage('')
@@ -263,9 +265,26 @@ export default function BingoAdminPage() {
       square_g: { points: 25, activity: 'bingo_drawer' },       // Drawer
       square_o: { points: 0, activity: 'bingo_google_review' }, // Google Review (points come from Wall of Love)
     }
+    // "New" letters show red until the next stats upload.
+    // A save that includes an imported report = a stats upload: earlier-dated reds go green.
+    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
     for (const p of budtenders) {
-      const pc = changes[p.team_member_id]; if (!pc) continue
-      const u: any = { ...pc }; let f = 0
+      const pc = changes[p.team_member_id]
+      const oldNew: string[] = p.new_squares || []
+      const clearOld = importApplied && p.new_squares_date !== today
+      let nextNew = clearOld ? [] : [...oldNew]
+      if (pc) {
+        for (const [sq, v] of Object.entries(pc)) {
+          if (v && !p[sq] && !nextNew.includes(sq)) nextNew.push(sq)
+          if (!v) nextNew = nextNew.filter(x => x !== sq)
+        }
+      }
+      const newChanged = nextNew.length !== oldNew.length || nextNew.some(x => !oldNew.includes(x))
+      if (!pc && !newChanged) continue
+      const u: any = { ...(pc || {}) }
+      if (newChanged) { u.new_squares = nextNew; u.new_squares_date = (!clearOld && oldNew.length ? p.new_squares_date : null) || today }
+      if (!pc) { await supabase.from('bingo_squares').update(u).eq('id', p.id); continue }
+      let f = 0
       for (const sq of ['square_b','square_i','square_n','square_g','square_o']) { if (u[sq] ?? p[sq]) f++ }
       u.squares_filled = f; u.has_bingo = f === 5
       await supabase.from('bingo_squares').update(u).eq('id', p.id)
@@ -286,7 +305,7 @@ export default function BingoAdminPage() {
         await awardPoints(p.team_member_id, 1500, 'bingo_win', sourceId)
       }
     }
-    setChanges({}); setSaving(false); setMessage('Saved!')
+    setChanges({}); setImportApplied(false); setSaving(false); setMessage('Saved!')
     if (cycle) {
       const { data } = await supabase.from('bingo_squares').select('*, team!inner(id, full_name, first_name, aliases, role, type)').eq('cycle_id', cycle.id).order('team_member_id')
       setBudtenders((data || []).filter((s: any) => s.team?.role === 'Budtender'))
@@ -397,7 +416,7 @@ export default function BingoAdminPage() {
                     <td style={{padding:'10px 8px',fontWeight:'bold',color:'#333'}}>{p.team?.full_name} <span style={{fontWeight:'normal',color:'#aaa',fontSize:'12px'}}>{p.team?.type}</span></td>
                     {squares.map(sq=>(
                       <td key={sq} style={{textAlign:'center',padding:'8px'}}>
-                        <button onClick={()=>toggle(p.team_member_id,sq)} style={{width:'36px',height:'36px',borderRadius:'8px',border:'none',cursor:'pointer',fontSize:'16px',fontWeight:'bold',backgroundColor:val(p,sq)?'#3a7b3c':'#f0f0f0',color:val(p,sq)?'white':'#ccc'}}>{val(p,sq)?'✓':labels[sq]}</button>
+                        <button onClick={()=>toggle(p.team_member_id,sq)} style={{width:'36px',height:'36px',borderRadius:'8px',border:'none',cursor:'pointer',fontSize:'16px',fontWeight:'bold',backgroundColor:isNewSaved(p,sq)?'#d32f2f':val(p,sq)?'#3a7b3c':'#f0f0f0',color:val(p,sq)?'white':'#ccc'}}>{val(p,sq)?'✓':labels[sq]}</button>
                       </td>
                     ))}
                     <td style={{textAlign:'center',padding:'8px',color:f===5?'#ffcb1f':'#888',fontWeight:f===5?'bold':'normal'}}>{f===5?'BINGO!':f+'/5'}</td>
