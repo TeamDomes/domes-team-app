@@ -11,15 +11,23 @@ export interface QuizQuestion {
   why: string // shown after the quiz is graded
 }
 
+export interface SourceRef {
+  label: string // e.g. '§4.3 Attendance'
+  page: number // PDF page in the source document
+}
+
 export interface LessonSection {
   heading: string
   body: string
+  refs?: SourceRef[] // links to the official document this section summarizes
 }
 
 export interface Acknowledgment {
   docId: string // stored with the signature, include the policy version/date
   title: string
   text: string
+  fullDocUrl?: string // if set, the full document must be opened before signing
+  fullDocTitle?: string
 }
 
 export interface LearningModule {

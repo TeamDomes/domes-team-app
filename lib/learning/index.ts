@@ -9,7 +9,7 @@ export const TRACKS: Track[] = [
   {
     id: 'handbook',
     title: 'Employee Handbook',
-    tagline: 'Replaces the in-person read-through. About 90 minutes.',
+    tagline: 'Plain-language summaries, each linked to the official Handbook section. About 90 minutes.',
     icon: 'ti-book',
     color: '#387dac',
     modules: HANDBOOK_MODULES,

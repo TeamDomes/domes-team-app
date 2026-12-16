@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import MoodWrapper from '@/components/MoodWrapper'
 import { TRACKS, moduleStatus, refreshDueDate, PASS_PERCENT, type ProgressRow } from '@/lib/learning'
+import { HANDBOOK_PDF } from '@/lib/learning/handbook'
 import { loadMe, loadLearnerData, passedSet, passportCount, isTrainer, type Me, type Ack, type Stamp } from '@/lib/learning/data'
 
 const card: React.CSSProperties = { background: 'rgba(255,255,255,0.95)', borderRadius: 16, padding: 20, boxShadow: '0 2px 10px rgba(0,0,0,0.08)' }
@@ -95,6 +96,7 @@ export default function LearningZone() {
                 <span style={{ fontFamily: 'Cooper Black, serif', color: track.color, fontSize: 18 }}>{done}/{track.modules.length}</span>
               </div>
               <Bar done={done} total={track.modules.length} color={track.color} />
+              {track.id === 'handbook' && <p style={{ margin: '8px 0 0', fontSize: 13 }}><a href={HANDBOOK_PDF} target="_blank" rel="noreferrer" style={{ color: '#387dac', fontWeight: 700 }}>Read the full official Employee Handbook (PDF) ↗</a></p>}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 10, marginTop: 14 }}>
                 {track.modules.map((m, i) => {
                   const row = byId.get(m.id)

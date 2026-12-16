@@ -7,6 +7,7 @@ import MoodWrapper from '@/components/MoodWrapper'
 import Lesson from '@/components/learning/Lesson'
 import { ALL_MODULES, getModule, getTrack, shuffle, PASS_PERCENT, type ProgressRow, type QuizQuestion } from '@/lib/learning'
 import { loadMe, loadLearnerData, type Me, type Ack } from '@/lib/learning/data'
+import { HANDBOOK_PDF } from '@/lib/learning/handbook'
 
 type Phase = 'learn' | 'quiz' | 'result' | 'ack' | 'done'
 interface Shown extends QuizQuestion { order: number[] } // order[i] = original option index shown at position i
@@ -30,6 +31,7 @@ export default function ModulePage() {
   const [error, setError] = useState('')
   const [typedName, setTypedName] = useState('')
   const [agree, setAgree] = useState(false)
+  const [openedDoc, setOpenedDoc] = useState(false)
 
   useEffect(() => {
     ;(async () => {
@@ -117,6 +119,12 @@ export default function ModulePage() {
               <p style={{ margin: '4px 0 0', color: '#7a6a5c', fontSize: 13 }}>{mod.minutes} min · {mod.source}{mod.audience ? ` · ${mod.audience}` : ''}</p>
             </div>
           </div>
+          {mod.track === 'handbook' && (
+            <p style={{ margin: '12px 0 0', fontSize: 13, color: '#543c2d', background: '#f7f2ea', borderRadius: 8, padding: '8px 12px' }}>
+              These lessons are <strong>plain-language summaries</strong> of the Employee Handbook. The official Handbook is the document that controls.{' '}
+              <a href={HANDBOOK_PDF} target="_blank" rel="noreferrer" style={{ color: '#387dac', fontWeight: 700 }}>Open the full Handbook ↗</a>
+            </p>
+          )}
           {row?.passed_at && phase === 'learn' && (
             <p style={{ margin: '12px 0 0', fontSize: 13, color: '#3a7b3c' }}>✓ You passed this on {new Date(row.passed_at).toLocaleDateString()} ({row.best_score}%). Review anytime, or retake the quiz.</p>
           )}
@@ -137,6 +145,15 @@ export default function ModulePage() {
             <div style={{ ...card, minHeight: 260 }}>
               <p style={{ margin: '0 0 4px', fontSize: 12, color: '#999', letterSpacing: 1, textTransform: 'uppercase' }}>Part {step + 1} of {mod.sections.length}</p>
               <h2 style={{ margin: '0 0 14px', color: track.color, fontSize: 22 }}>{section.heading}</h2>
+              {section.refs && section.refs.length > 0 && (
+                <div style={{ border: '1px dashed #c8a84e', background: '#fdf8ea', borderRadius: 10, padding: '8px 12px', margin: '-4px 0 14px', fontSize: 13, color: '#6b5a4c' }}>
+                  <strong style={{ letterSpacing: 1, fontSize: 11, color: '#a07800' }}>PLAIN-LANGUAGE SUMMARY</strong>
+                  <span> · Read the official Handbook: </span>
+                  {section.refs.map((r, i) => (
+                    <span key={i}>{i > 0 && ' · '}<a href={`${HANDBOOK_PDF}#page=${r.page}`} target="_blank" rel="noreferrer" style={{ color: '#387dac', fontWeight: 700 }}>{r.label} (p. {r.page}) ↗</a></span>
+                  ))}
+                </div>
+              )}
               <Lesson body={section.body} />
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 14 }}>
@@ -202,10 +219,18 @@ export default function ModulePage() {
         {phase === 'ack' && mod.acknowledgment && (
           <div style={{ ...card, border: '2px solid #387dac' }}>
             <h2 style={{ marginTop: 0, color: '#387dac' }}>{mod.acknowledgment.title}</h2>
-            <p style={{ fontSize: 15, lineHeight: 1.65, color: '#3d3229', background: '#f7f4ee', padding: 16, borderRadius: 10 }}>{mod.acknowledgment.text}</p>
-            <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', margin: '14px 0', fontSize: 15 }}>
-              <input type="checkbox" checked={agree} onChange={e => setAgree(e.target.checked)} style={{ marginTop: 4 }} />
-              <span>I have read and agree to the statement above.</span>
+            {mod.acknowledgment.fullDocUrl && (
+              <div style={{ background: '#eef5fb', borderRadius: 10, padding: 14, marginBottom: 12, fontSize: 15 }}>
+                <p style={{ margin: '0 0 10px' }}><strong>Step 1:</strong> Open and read the full {mod.acknowledgment.fullDocTitle}. The Learning Zone lessons are plain-language summaries — this is the official document you are acknowledging.</p>
+                <a href={mod.acknowledgment.fullDocUrl} target="_blank" rel="noreferrer" onClick={() => setOpenedDoc(true)} style={{ ...btn, background: '#387dac', display: 'inline-block', textDecoration: 'none' }}>
+                  {openedDoc ? '✓ Opened — open again ↗' : 'Open the full Handbook ↗'}
+                </a>
+              </div>
+            )}
+            <p style={{ fontSize: 15, lineHeight: 1.65, color: '#3d3229', background: '#f7f4ee', padding: 16, borderRadius: 10 }}>{mod.acknowledgment.fullDocUrl && <strong>Step 2: </strong>}{mod.acknowledgment.text}</p>
+            <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', margin: '14px 0', fontSize: 15, opacity: mod.acknowledgment.fullDocUrl && !openedDoc ? 0.45 : 1 }}>
+              <input type="checkbox" disabled={!!mod.acknowledgment.fullDocUrl && !openedDoc} checked={agree} onChange={e => setAgree(e.target.checked)} style={{ marginTop: 4 }} />
+              <span>{mod.acknowledgment.fullDocUrl ? 'I have opened and read the full Employee Handbook, and I agree to the statement above.' : 'I have read and agree to the statement above.'}</span>
             </label>
             <label style={{ display: 'block', fontSize: 13, color: '#7a6a5c', marginBottom: 4 }}>Type your full legal name to sign</label>
             <input value={typedName} onChange={e => setTypedName(e.target.value)} placeholder={me?.full_name || 'Full name'} style={{ width: '100%', boxSizing: 'border-box', padding: '10px 12px', fontSize: 20, border: '1px solid #ccc', borderRadius: 8, fontFamily: 'Hanley Script, cursive' }} />
@@ -218,6 +243,11 @@ export default function ModulePage() {
           <div style={{ ...card, textAlign: 'center' }}>
             <i className="ti ti-rosette-discount-check" style={{ fontSize: 56, color: '#3a7b3c' }} />
             <h2 style={{ color: '#3a7b3c' }}>Signed and saved. Thank you!</h2>
+            {mod.acknowledgment?.fullDocUrl && (
+              <p style={{ background: '#fff7e0', borderLeft: '4px solid #f37029', borderRadius: 8, padding: '12px 16px', textAlign: 'left', fontSize: 15 }}>
+                <strong>One more step:</strong> also sign the Employee Handbook signature page in the <strong>G&amp;A onboarding portal (Prism)</strong>. Your trainer will stamp it on your passport.
+              </p>
+            )}
             <NextButtons next={nextModule} router={router} />
           </div>
         )}

@@ -62,6 +62,7 @@ export const PASSPORT_PAGES: PassportPage[] = [
         minutes: 90,
         autoModules: ['hb-welcome', 'hb-hiring', 'hb-pay', 'hb-conduct', 'hb-policies', 'hb-benefits', 'hb-leave', 'hb-safety', 'hb-violence', 'hb-harassment', 'hb-closing'],
       },
+      { id: 'reg-handbook-gna', label: 'G&A Portal: Employee Handbook Signature', detail: 'After finishing the Handbook in the Learning Zone, sign the handbook signature page in the G&A onboarding portal (Prism).', minutes: 5 },
     ],
   },
   {

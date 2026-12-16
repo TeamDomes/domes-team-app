@@ -4,6 +4,7 @@ import type { LearningModule } from './types'
 // Replaces the 90-minute read-aloud review. Section numbers match the handbook.
 
 export const HANDBOOK_VERSION = 'Employee Handbook May 13, 2026'
+export const HANDBOOK_PDF = '/handbook/Domes-Employee-Handbook-2026-05-13.pdf'
 
 export const HANDBOOK_MODULES: LearningModule[] = [
   {
@@ -17,6 +18,7 @@ export const HANDBOOK_MODULES: LearningModule[] = [
     sections: [
       {
         heading: 'What this handbook is',
+        refs: [{ label: '§1.1 A Welcome Policy', page: 4 }],
         body: `The Employee Handbook explains the policies, procedures, and benefits of Sage Holdco Inc. d/b/a Domes Dispensary. It replaces any earlier handbooks and any verbal or written statements that conflict with it.
 
 - The policies are **guidelines**. The Company can change, add, or remove policies at any time, with or without notice.
@@ -29,6 +31,7 @@ export const HANDBOOK_MODULES: LearningModule[] = [
       },
       {
         heading: 'At-will employment',
+        refs: [{ label: '§1.2 At-Will Employment', page: 5 }],
         body: `Your employment is **at-will**: either you or the Company can end it at any time, with or without notice and with or without cause.
 
 - Only the **Owner** can promise guaranteed or continued employment, and only **in writing, signed by the Owner**.
@@ -37,6 +40,7 @@ export const HANDBOOK_MODULES: LearningModule[] = [
       },
       {
         heading: 'G&A Partners (our PEO)',
+        refs: [{ label: '§1.3 Important Definitions', page: 5 }],
         body: `Domes works with **G&A Partners**, a professional employer organization (PEO), to provide payroll, benefits, and HR support.
 
 - "The Company," "we," and "us" in the handbook mean **Domes Dispensary**, your worksite employer that directs your day-to-day work.
@@ -45,6 +49,7 @@ export const HANDBOOK_MODULES: LearningModule[] = [
       },
       {
         heading: 'Our story',
+        refs: [{ label: '§2.1 About the Company', page: 5 }],
         body: `The first geodesic dome was designed after World War I by Walther Bauersfeld. Buckminster Fuller later coined the term "geodesic" and popularized it in the U.S.
 
 In 2016, musician **Joseph Stote** and his wife **Valerie** broke ground on the Domes on Rt. 28, dreaming of a community hub filled with local organic plants and produce. The plans fell through and the building sat empty, until Jennie and David came looking for a home for their dispensary. Joe said: "I always thought this would be the perfect structure to house a cannabis shop."
@@ -55,6 +60,7 @@ In 2016, musician **Joseph Stote** and his wife **Valerie** broke ground on the 
       },
       {
         heading: 'Mission, vision, culture',
+        refs: [{ label: '§2.2 Mission Statement', page: 6 }],
         body: `**Mission:** To elevate the cannabis experience by offering high-quality, locally sourced products in an awe-inspiring setting, consistently delivered by a caring, informed, and passionate team to cannabis enthusiasts and newcomers alike.
 
 **Vision:** To be the gold standard in the cannabis industry, championing local producers while uniting our community in the shared appreciation of cannabis grown with care by our neighbors. The Domes experience is unmistakably enthusiastic, compassionate, joyful, and inspiring.
@@ -63,6 +69,7 @@ In 2016, musician **Joseph Stote** and his wife **Valerie** broke ground on the 
       },
       {
         heading: 'NY cannabis law and our Ethics Code',
+        refs: [{ label: '§2.3–2.4 NY Cannabis Law, Ethics Code', page: 6 }, { label: '§2.5 Company Facilities', page: 7 }],
         body: `We operate in strict compliance with New York State law and the regulations of the **Cannabis Control Board** and the **Office of Cannabis Management (OCM)**. You're encouraged to learn them: cannabis.ny.gov/adult-use.
 
 Our Ethics Code asks every employee to:
@@ -100,6 +107,7 @@ Ethics violations can lead to discipline up to termination. Voluntarily disclosi
     sections: [
       {
         heading: 'Your Introductory Period',
+        refs: [{ label: '§3.1–3.2 Introductory Period, I-9', page: 7 }],
         body: `Your **first 90 days** are an Introductory Period. It's a time for us to train you and see how you adjust to the job — and for you to decide if the job is a good fit.
 
 - You **start accruing PTO on day one**, but new and rehired employees can't **take** PTO until the Introductory Period ends (except where NY Sick Leave law allows).
@@ -108,6 +116,7 @@ Ethics violations can lead to discipline up to termination. Voluntarily disclosi
       },
       {
         heading: 'Conflicts of interest and gifts',
+        refs: [{ label: '§3.3 Conflicts of Interest', page: 8 }],
         body: `Always act in the Company's best interest. Don't use your position — or our relationships with vendors, customers, or visitors — for private gain for yourself or your family.
 
 - A conflict of interest exists when your outside interests (financial or personal) interfere with the Company's interests or your duties.
@@ -119,6 +128,7 @@ Ethics violations can lead to discipline up to termination. Voluntarily disclosi
       },
       {
         heading: 'Relationships at work',
+        refs: [{ label: '§3.4 Employee Relationship Policy', page: 8 }],
         body: `Friendships and relationships between coworkers aren't prohibited, but there are boundaries:
 
 - During working time and in work areas, keep it professional.
@@ -129,6 +139,7 @@ Ethics violations can lead to discipline up to termination. Voluntarily disclosi
       },
       {
         heading: 'Job descriptions, training, parking',
+        refs: [{ label: '§3.5–3.6 Job Descriptions, Training', page: 9 }, { label: '§3.7 Employee Parking', page: 10 }],
         body: `- **Job descriptions** are an outline. Business needs may require duties outside your written description. Ask your manager for a copy if you don't have one.
 - **Training** in your first days covers cannabis production, product knowledge and safety, customer service, implicit bias, and cannabis workforce responsibility (that's the Training track in this Learning Zone).
 - **Parking** is free in designated employee areas during your shift. Park in customer spots only if you're shopping off-duty. Fire-lane and accessible-space violators get police citations.
@@ -139,6 +150,7 @@ Employee parking: enter via the rear of the building, then walk the path to the 
       },
       {
         heading: 'Accommodations',
+        refs: [{ label: '§3.8 Disability', page: 10 }, { label: '§3.9 Pregnancy', page: 10 }, { label: '§3.10 Religious', page: 11 }],
         body: `Domes provides reasonable accommodations so qualified employees can do the essential functions of their job, unless it would cause undue hardship.
 
 **Disability (ADA):** tell your manager. You may be asked why you need it, what you're proposing, and how it helps. We'll have an interactive conversation; medical information stays confidential.
@@ -171,6 +183,7 @@ For all accommodations: you're encouraged to suggest what would help, the Compan
     sections: [
       {
         heading: 'Classifications',
+        refs: [{ label: '§4.2 Employment Classifications', page: 12 }],
         body: `- **Non-exempt** employees (most of us) are paid hourly and earn **overtime for hours over 40 in a workweek**.
 - **Exempt** employees are salaried and not overtime-eligible.
 - **Full-time** = regularly scheduled **at least 30 hours/week**. **Part-time** = less than 30.
@@ -179,6 +192,7 @@ You'll be told your classification at hire and if it changes. Classifications do
       },
       {
         heading: 'Attendance and calling out',
+        refs: [{ label: '§4.3 Attendance', page: 12 }],
         body: `Be on time and ready to work when your shift starts. Lateness and absences put a burden on your teammates.
 
 For any absence, lateness, or early departure:
@@ -191,6 +205,7 @@ For any absence, lateness, or early departure:
       },
       {
         heading: 'Workweek, payday, and recording time',
+        refs: [{ label: '§4.4–4.5 Workweek, Recording Time', page: 13 }, { label: 'NY Pay Period', page: 50 }],
         body: `- The payroll **workweek runs Monday through Sunday**.
 - **Payday is every Friday** for the week that ended the previous Sunday. If payday lands on a holiday, you're paid the day before.
 - Standard full-time day: 8 paid hours plus at least a 30-minute unpaid lunch.
@@ -204,6 +219,7 @@ Recording time:
       },
       {
         heading: 'Paychecks and deductions',
+        refs: [{ label: '§4.6–4.8 Direct Deposit, Deductions, Expenses', page: 14 }],
         body: `- Direct deposit is encouraged and set up during onboarding.
 - Required deductions include federal/state income tax, Social Security & Medicare, and other legally required items.
 - **Review every paycheck.** Report errors to your manager right away — improper deductions are corrected no later than your next payday, and you won't be retaliated against for reporting.
@@ -211,6 +227,7 @@ Recording time:
       },
       {
         heading: 'Overtime, meals and breaks',
+        refs: [{ label: 'NY Meal Periods & Breaks', page: 48 }, { label: 'NY Overtime', page: 49 }],
         body: `**Overtime:** non-exempt employees earn **1.5× regular pay** for hours worked over 40 in a payroll week. **Overtime must be approved in advance** by your supervisor — working unapproved overtime is a policy violation. PTO and holidays don't count as hours worked for overtime.
 
 **Meal periods (NY):**
@@ -226,6 +243,7 @@ Recording time:
       },
       {
         heading: 'Talking about pay',
+        refs: [{ label: 'NY Wage Disclosure Protection', page: 51 }],
         body: `Under New York law, **you may ask about, discuss, or disclose your own wages or coworkers' wages.** No one will be retaliated against for doing so.
 
 The exception: if you have access to other people's pay **as part of your job** (like payroll), you can't share it with people who aren't authorized, except in a formal complaint or investigation.
@@ -255,6 +273,7 @@ Report wage discrimination or retaliation concerns to G&A Partners.`,
     sections: [
       {
         heading: 'Standards of conduct',
+        refs: [{ label: '§5.1 Standards of Conduct', page: 17 }],
         body: `By working here, you agree to follow our rules. Some common-sense examples of conduct that can lead to discipline, up to immediate termination:
 
 - Violating handbook policies
@@ -277,12 +296,14 @@ Report wage discrimination or retaliation concerns to G&A Partners.`,
       },
       {
         heading: 'Open door',
+        refs: [{ label: '§5.2 Open Door', page: 18 }],
         body: `Have a concern about something at work? Bring it to your **manager** first, at a time and place where they can really listen. Most problems get resolved informally.
 
 If you've already raised it and didn't get a good response — or if your manager **is** the problem — go to **Human Resources or upper-level management**. Describe the problem, who's involved, what you've tried, and any solution you'd suggest.`,
       },
       {
         heading: 'Performance and discipline',
+        refs: [{ label: '§5.3–5.5 Arrests, Reviews, Discipline', page: 18 }],
         body: `When performance or conduct falls short, the Company will try, where appropriate, to give you a chance to fix it.
 
 **Progressive discipline** (when appropriate): **verbal warning → one or more written warnings → demotion, transfer, forced leave, or termination.**
@@ -293,6 +314,7 @@ Criminal activity, on or off the job, may result in suspension or termination. B
       },
       {
         heading: 'Outside jobs',
+        refs: [{ label: '§5.6 Outside Employment', page: 19 }],
         body: `You may have another job as long as it:
 - is **not with a direct competitor**,
 - doesn't hurt your work here (attendance, performance, availability), and
@@ -302,6 +324,7 @@ Domes may adjust schedules based on business needs.`,
       },
       {
         heading: 'Leaving Domes',
+        refs: [{ label: '§5.7–5.8 Resignation, Verification', page: 19 }],
         body: `**Resigning:** please give **at least two weeks' notice, in writing.** It gives the team time to cover your shifts. (Your PTO payout and Team App points depend on it — see Benefits and the Team App module.)
 
 Voluntary termination also includes being absent **more than two consecutive workdays without notice** or not returning after an approved leave.
@@ -332,6 +355,7 @@ Voluntary termination also includes being absent **more than two consecutive wor
     sections: [
       {
         heading: 'Solicitation and distribution',
+        refs: [{ label: '§6.1 Non-solicitation', page: 20 }],
         body: `- **No soliciting coworkers during working time** (selling things, collecting money, seeking support for an organization). It's OK on breaks when the other person is also on a break.
 - **No handing out non-work materials in working areas** at any time. Break rooms and parking lots aren't working areas.
 - Non-employees may never distribute materials on our premises.
@@ -339,6 +363,7 @@ Voluntary termination also includes being absent **more than two consecutive wor
       },
       {
         heading: 'Privacy, whistleblowing, and security',
+        refs: [{ label: '§6.2–6.3 Privacy, Whistleblower', page: 20 }, { label: '§6.8 Security', page: 23 }],
         body: `**Company property** — lockers, phones, computers, tablets, desks, vehicles — can be **inspected at any time** without notice. You should have **no expectation of privacy** there, and the Company isn't responsible for personal items left in lockers.
 
 **Whistleblower policy:** if you see something illegal or dishonest (for example, charging customers for products they didn't get), tell your immediate manager. You don't have to investigate it yourself. The Company **will not retaliate** against a whistleblower; if you believe you're being retaliated against, contact **G&A Partners** immediately. Knowingly making false accusations is itself a violation.
@@ -347,6 +372,7 @@ Voluntary termination also includes being absent **more than two consecutive wor
       },
       {
         heading: 'Personal appearance',
+        refs: [{ label: '§6.4 Personal Appearance', page: 21 }],
         body: `Keep a neat, clean, professional appearance.
 
 - Clothing and accessories (including jewelry and tattoos) **can't display offensive, political, harassing, or discriminatory** words or images. You may be asked to change or cover them.
@@ -357,6 +383,7 @@ Need an accommodation for religious, disability, or other protected reasons? Tal
       },
       {
         heading: 'Confidential information and technology',
+        refs: [{ label: '§6.5–6.6 Confidential Info, Computer Security', page: 22 }, { label: '§6.7 Company Technology', page: 23 }],
         body: `You're responsible for protecting Confidential Information, including:
 - sales lists and upcoming events or programs
 - personnel records and official complaints
@@ -372,6 +399,7 @@ Nothing here stops you from discussing wages or working conditions, or from repo
       },
       {
         heading: 'Social media',
+        refs: [{ label: '§6.9 Social Media', page: 24 }],
         body: `The same rules apply online as at work — no harassment, discrimination, or leaking confidential info.
 
 - **Prior written approval from the CEO** is required before posting Company-related content.
@@ -382,6 +410,7 @@ Nothing here stops you from discussing wages or working conditions, or from repo
       },
       {
         heading: 'Phones, personal data, and the media',
+        refs: [{ label: '§6.10–6.12 Phones, Data, Third Parties', page: 26 }],
         body: `**Phones (§6.10):** personal cell phones may be used **during meal or rest breaks only**, except in an emergency. Company phones are for business, though a manager may allow personal use in exceptional circumstances. Give close contacts the **store number (845-768-3805)** so they can reach you in an emergency while your phone is put away.
 
 **Personal data:** keep your address, phone, and tax withholding current through the employee portal (eapeo.com/portal-login), or you could miss benefits or your W-2.
@@ -410,6 +439,7 @@ Nothing here stops you from discussing wages or working conditions, or from repo
     sections: [
       {
         heading: 'Paid Time Off (PTO)',
+        refs: [{ label: '§7.1 Paid Time Off', page: 26 }],
         body: `PTO combines vacation, sick, and personal time into one bank. You're responsible for managing it.
 
 **Accrual** starts your first day and is credited weekly with payroll:
@@ -426,6 +456,7 @@ Nothing here stops you from discussing wages or working conditions, or from repo
       },
       {
         heading: 'Holidays',
+        refs: [{ label: '§7.2 Holidays', page: 28 }],
         body: `**Seven holidays** each year (full- and part-time): **Memorial Day, Juneteenth, Independence Day, Labor Day, MLK Jr. Day, New Year's Day, and Christmas Eve.** Hourly employees who work these days earn **1.5× their regular rate.**
 
 **Two paid holidays:** **Thanksgiving Day and Christmas Day** — full-time employees are paid 8 hours, part-time 4.
@@ -436,6 +467,7 @@ Nothing here stops you from discussing wages or working conditions, or from repo
       },
       {
         heading: 'Your employee discount',
+        refs: [{ label: '§7.3 Employee Discounts', page: 28 }],
         body: `- **30% off** all cannabis products · **40% off** accessories
 - Show your registered agent card when buying.
 - **Purchases only after your shift.**
@@ -447,6 +479,7 @@ Nothing here stops you from discussing wages or working conditions, or from repo
       },
       {
         heading: 'Bereavement, insurance, workers\' comp, EAP',
+        refs: [{ label: '§7.4–7.6 Bereavement, Health, Workers’ Comp', page: 29 }, { label: '§7.7 EAP', page: 30 }],
         body: `**Bereavement:** full-time employees get up to **3 days of unpaid leave** for a death in the immediate family, within three months. You can use PTO to be paid.
 
 **Health insurance:** plan details and enrollment are on the Employee Portal via **Prism**. Questions: Benefits at **G&A Partners**.
@@ -478,6 +511,7 @@ Nothing here stops you from discussing wages or working conditions, or from repo
     sections: [
       {
         heading: 'Paid Sick Leave (NY)',
+        refs: [{ label: 'NY Paid Sick Leave', page: 51 }],
         body: `All employees are eligible. Sick leave is part of your PTO bank — **not an additional amount**.
 
 You can use it for:
@@ -493,6 +527,7 @@ Rules:
       },
       {
         heading: 'Prenatal leave and Paid Family Leave',
+        refs: [{ label: 'NY Paid Prenatal Leave & Paid Family Leave', page: 53 }],
         body: `**Paid Prenatal Personal Leave:** **20 hours** in any 52-week period for pregnancy-related health care (exams, monitoring, testing, provider discussions). Hourly increments, **no documentation required**, in addition to sick leave.
 
 **NY Paid Family Leave (PFL)** — job-protected, paid time off to:
@@ -508,6 +543,7 @@ Rules:
       },
       {
         heading: 'Disability, jury duty, voting, military',
+        refs: [{ label: '§7.8–7.10 Jury, Military, Unemployment', page: 30 }, { label: 'NY Domestic Violence & Crime Victim Leave', page: 55 }, { label: 'NY Disability Benefits', page: 56 }, { label: 'NY Voting Leave', page: 57 }],
         body: `**Short-term disability (NY):** covers non-work illness/injury after a **7-day waiting period**; pays **50% of weekly earnings up to $500/week**. You must **file within 30 working days**. Bring a physician's note before returning.
 
 **Jury duty:** tell your manager as soon as you're summoned. Generally unpaid (you may use paid leave).
@@ -541,6 +577,7 @@ No retaliation for requesting or taking any of these leaves.`,
     sections: [
       {
         heading: 'General safety',
+        refs: [{ label: '§8.1 General Safety', page: 31 }],
         body: `Everyone is responsible for a healthy, safe workplace.
 
 - Report any health or safety hazard.
@@ -551,6 +588,7 @@ No retaliation for requesting or taking any of these leaves.`,
       },
       {
         heading: 'Drug and alcohol policy',
+        refs: [{ label: '§8.2 Drug and Alcohol Policy', page: 31 }],
         body: `We maintain a drug- and alcohol-free workplace. While on duty, conducting Company business, or on Company premises (working or not), you may not:
 
 - use, abuse, or be under the influence of alcohol, illegal drugs, or other impairing substances
@@ -563,12 +601,14 @@ If you take legal medication that might impair your work or safety, tell your ma
       },
       {
         heading: 'Smoke-free workplace',
+        refs: [{ label: '§8.3 Smoke Free Environment', page: 32 }],
         body: `No tobacco products — cigarettes, **e-cigarettes**, cigars, pipes, snuff, or chew — inside the building, in Company vehicles, or at Company events.
 
 **Smoking, vaping, or tobacco use is allowed only in designated smoking areas outside the building.** Put out and dispose of butts and matches properly.`,
       },
       {
         heading: 'Closures and emergencies',
+        refs: [{ label: '§8.6 Business Closure', page: 36 }, { label: 'NY HERO Act', page: 57 }],
         body: `- If the store is closed or opening late, you'll get an **email** and it'll be posted on the **website**.
 - If we close for **inclement weather**, hourly employees scheduled that day are **paid for scheduled hours**.
 - If weather worsens and we close early, stay until the announced closing time unless your shift ends first or your manager lets you leave.
@@ -598,6 +638,7 @@ If you take legal medication that might impair your work or safety, tell your ma
     sections: [
       {
         heading: 'What workplace violence is',
+        refs: [{ label: '§8.4 Retail Workplace Violence Policy', page: 32 }, { label: '§8.5 Workplace Violence', page: 35 }],
         body: `Workplace violence is **any act or threat of physical violence, abuse, harassment, or intimidation** at work. It can come from strangers, **customers**, current or former employees, or people with a personal relationship to someone here.
 
 In retail, it's **most commonly committed by customers** (CDC).
@@ -606,6 +647,7 @@ It includes statements, gestures, or expressions — written or oral — that co
       },
       {
         heading: 'Risk factors',
+        refs: [{ label: '§8.4 Risk Factors', page: 33 }],
         body: `General retail risk factors:
 - exchanging money with the public
 - lots of interaction with the public
@@ -619,6 +661,7 @@ Notice another risk factor? Tell your manager or the General Manager **in writin
       },
       {
         heading: 'How we prevent it',
+        refs: [{ label: '§8.4 Preventing Workplace Violence', page: 33 }],
         body: `- **Training** at hire and every one to two years after.
 - **Keep doors locked before and after business hours**, and keep delivery/garbage doors locked when not in use. Report broken locks.
 - **Keep exit routes clear** — never block them with boxes or supplies.
@@ -627,6 +670,7 @@ Notice another risk factor? Tell your manager or the General Manager **in writin
       },
       {
         heading: 'Reporting',
+        refs: [{ label: '§8.4 Incident Reporting', page: 34 }, { label: '§8.5 Zero Tolerance', page: 35 }],
         body: `> **Immediate threat or serious injury: call 911 first.**
 
 - If you experience **or witness** verbal harassment, threats, or violence, you're **required** to report it promptly to your manager, supervisor, or General Manager. Reports can be documented on the Workplace Violence Incident Report form.
@@ -635,6 +679,7 @@ Notice another risk factor? Tell your manager or the General Manager **in writin
       },
       {
         heading: 'Your legal protections',
+        refs: [{ label: '§8.4 Retail Workers and the Law', page: 34 }],
         body: `- **NY Retail Worker Safety Act (Labor Law §27-e):** retail employers must have a prevention policy (given at hire and annually) and provide training.
 - **NY Penal Law §120.19:** assaulting a retail worker and causing physical injury can be charged as a **class E felony**. If you're assaulted, call 911; to press charges, contact the local police.
 - **OSHA:** employers must provide a workplace free of known hazards. You can file an OSHA complaint.
@@ -663,6 +708,7 @@ Notice another risk factor? Tell your manager or the General Manager **in writin
     sections: [
       {
         heading: 'Equal Employment Opportunity',
+        refs: [{ label: 'NY EEO & Non-harassment Policy', page: 38 }],
         body: `Domes is committed to a workplace **free from harassment and discrimination** based on protected classes, including: age, race (including hair texture and protective hairstyles like braids, locks, and twists), ethnicity, color, national origin, religion, creed, sex, sexual orientation, gender identity or expression, pregnancy, reproductive health decisions, disability, marital status, domestic violence victim status, familial status, military status, citizenship or immigration status, and genetic information.
 
 This applies to everything: hiring, training, promotion, pay, scheduling, and termination.
@@ -671,6 +717,7 @@ This applies to everything: hiring, training, promotion, pay, scheduling, and te
       },
       {
         heading: 'What sexual harassment is',
+        refs: [{ label: 'Sexual Harassment Prevention', page: 40 }, { label: 'What Is Sexual Harassment?', page: 42 }],
         body: `Sexual harassment is gender-based discrimination. It includes harassment based on sex, sexual orientation, gender identity, gender expression, and transgender status — and **it's not limited to sexual contact or comments.**
 
 Key points under **New York law**:
@@ -685,6 +732,7 @@ Two main types:
       },
       {
         heading: 'Examples, who, and where',
+        refs: [{ label: 'Examples of Sexual Harassment', page: 43 }],
         body: `Examples: unwanted touching, hugging, or brushing against someone; repeated requests for dates or gifts; sexual jokes, gestures, or questions about someone's sex life; sex stereotyping (commenting on someone's clothing for their gender, assigning "gendered" tasks); sexual images on screens or phones; sabotaging someone's work; **intentional misuse of someone's pronouns**.
 
 **Who:** anyone can harass anyone — supervisors, coworkers, vendors, contractors, **customers**, and visitors. It can be between people of the same gender.
@@ -695,12 +743,14 @@ Two main types:
       },
       {
         heading: 'Retaliation is prohibited',
+        refs: [{ label: 'Retaliation', page: 44 }],
         body: `Retaliation is any action that punishes someone for reporting or supporting a harassment/discrimination complaint — or discourages them from doing so. Examples: demotion, cut hours, worse shifts, refusing a reference, labeling someone "difficult" or leaving them out to avoid "drama," undermining immigration status, or threats/disparagement — even outside work or on social media.
 
 You're protected for: complaining (internally or to an agency), testifying, opposing harassment informally, reporting that someone else was harassed, or **encouraging someone else to report** — as long as you acted in good faith.`,
       },
       {
         heading: 'Reporting and bystander intervention',
+        refs: [{ label: 'Reporting & Bystander Intervention', page: 45 }],
         body: `**Report** to your Managers or **G&A Partners** — verbally, by email, or using the complaint form at the end of the handbook (the form is optional). You can report on someone else's behalf. **Managers and supervisors are required to report** any harassment they see or hear about.
 
 Every complaint is investigated promptly, fairly, and as confidentially as possible.
@@ -714,6 +764,7 @@ Every complaint is investigated promptly, fairly, and as confidentially as possi
       },
       {
         heading: 'Outside agencies',
+        refs: [{ label: 'Legal Protections & External Remedies', page: 46 }, { label: 'Reproductive Health Rights Notice', page: 48 }],
         body: `You can also go outside the Company — before, after, or instead of reporting internally:
 
 - **NYS Division of Human Rights:** file within **three years** of the most recent incident. Free, no attorney needed. dhr.ny.gov/complaint · (718) 741-8400 · **Sexual harassment hotline: 1-800-HARASS-3** (1-800-427-2773).
@@ -747,12 +798,14 @@ Complaining internally does **not** extend these deadlines.
     sections: [
       {
         heading: 'Trade secrets and inventions',
+        refs: [{ label: '§9.1–9.2 Trade Secrets, Inventions', page: 36 }],
         body: `As a condition of employment, protect the confidentiality of Company trade secrets and commercially sensitive information — financial or sales reports, business strategies, product development, customer lists, trademarks. Access is **need-to-know**, never for personal benefit, and never shared without management's authorization. If you suspect information is leaking to competitors, tell your manager.
 
 Any invention created during work hours or using Company equipment is a "work for hire" owned by the Company, unless you have a signed written waiver from the Owner.`,
       },
       {
         heading: 'Why compliance is everything',
+        refs: [{ label: '§9.1 Compliance', page: 37 }],
         body: `> The struggle to end cannabis prohibition has been long and difficult. Many people were harmed by prohibition, and some communities still face unjust and discriminatory enforcement. We are privileged to be part of this new, legal industry, and we accept that our business is highly regulated.
 
 Domes Dispensary's **very existence depends on strict compliance** with every law, regulation, and guidance tied to our license. Help us work toward **perfect compliance**:
@@ -764,17 +817,19 @@ Domes Dispensary's **very existence depends on strict compliance** with every la
       },
       {
         heading: 'Customers, landlord, product knowledge',
+        refs: [{ label: '§10.1–10.3 Customer Relations', page: 37 }],
         body: `- **Customers, clients, and visitors:** everything you do affects customer satisfaction. Whenever you communicate with a customer, vendor, or service provider, you represent Domes. Treat everyone with respect and aim for an excellent experience every time.
 - **Product knowledge:** you're expected to know our products and services, and to learn how your role connects to the rest of the team. You are the best reflection of our brand.
 - **Landlord:** refer all landlord questions, notices, and mail to a manager. If it's urgent and no manager is available, contact the next level of management.`,
       },
       {
         heading: 'Thank you',
+        refs: [{ label: 'Closing Statement', page: 58 }],
         body: `"Thank you for reading our handbook. We hope it has provided you with an understanding of our mission, history, and structure as well as our current policies and guidelines. We look forward to working with you to create a successful Company and a safe, productive, and pleasant workplace."
 
 — Jennifer Dundas, Owner
 
-After you pass this quiz, you'll sign your Employee Handbook acknowledgment. Keep the handbook handy and refer to it often.`,
+After you pass this quiz, you'll open the full Employee Handbook and sign your acknowledgment. The lessons you just finished are plain-language summaries — the official Handbook is the document that controls. Keep it handy and refer to it often.`,
       },
     ],
     quiz: [
@@ -786,7 +841,9 @@ After you pass this quiz, you'll sign your Employee Handbook acknowledgment. Kee
     acknowledgment: {
       docId: 'employee-handbook-2026-05-13',
       title: 'Employee Handbook Acknowledgment',
-      text: 'I acknowledge that I received the Domes Dispensary Employee Handbook ("Handbook"), dated May 13, 2026, through the Learning Zone, and that I read it, understood it, and agree to comply with it. I understand that Domes Dispensary has the maximum discretion permitted by law to interpret, administer, change, modify, or delete the rules, regulations, procedures, and benefits contained in the Handbook at any time with or without notice. No statement or representation by a manager or any other employee, whether oral or written, can supplement or modify this Handbook. Changes can only be made if approved in writing by the CEO of Domes Dispensary. I also understand that any delay or failure by Domes Dispensary to enforce any rule, regulation, or procedure contained in the Handbook will not constitute a waiver of Domes Dispensary\'s right to do so in the future. I understand that neither this Handbook nor any other communication by a management representative or any other employee, whether oral or written, is intended in any way to create a contract of employment. I understand that unless I have a written employment agreement signed by an authorized representative of Domes Dispensary, I am employed at will, and this Handbook does not modify my at-will employment status. If I have a written employment agreement signed by an authorized representative of Domes Dispensary and this Handbook conflicts with its terms, the terms of my employment agreement will control.',
+      fullDocUrl: HANDBOOK_PDF,
+      fullDocTitle: 'Domes Dispensary Employee Handbook (May 13, 2026)',
+      text: 'I acknowledge that I received the Domes Dispensary Employee Handbook ("Handbook"), dated May 13, 2026, and that I read it, understood it, and agree to comply with it. I understand that Domes Dispensary has the maximum discretion permitted by law to interpret, administer, change, modify, or delete the rules, regulations, procedures, and benefits contained in the Handbook at any time with or without notice. No statement or representation by a manager or any other employee, whether oral or written, can supplement or modify this Handbook. Changes can only be made if approved in writing by the CEO of Domes Dispensary. I also understand that any delay or failure by Domes Dispensary to enforce any rule, regulation, or procedure contained in the Handbook will not constitute a waiver of Domes Dispensary\'s right to do so in the future. I understand that neither this Handbook nor any other communication by a management representative or any other employee, whether oral or written, is intended in any way to create a contract of employment. I understand that unless I have a written employment agreement signed by an authorized representative of Domes Dispensary, I am employed at will, and this Handbook does not modify my at-will employment status. If I have a written employment agreement signed by an authorized representative of Domes Dispensary and this Handbook conflicts with its terms, the terms of my employment agreement will control.',
     },
   },
 ]
