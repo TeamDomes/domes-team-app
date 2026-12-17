@@ -649,8 +649,8 @@ export default function StatsImportPage() {
         const squarePointsMap: Record<string, { points: number; activity: string }> = {
           square_b: { points: 15, activity: 'bingo_square' },
           square_i: { points: 15, activity: 'bingo_square' },
-          square_n: { points: 10, activity: 'bingo_on_time' },
-          square_g: { points: 25, activity: 'bingo_drawer' },
+          square_n: { points: 25, activity: 'bingo_drawer' },   // Near-Perfect Drawer
+          square_g: { points: 10, activity: 'bingo_on_time' },  // Got Here On Time
         }
 
         for (const bs of budtenderSquares) {

@@ -10,6 +10,7 @@ const navSections = [
   { title: 'Learn', items: [
     { label: 'Learning Zone', href: '/learn',           icon: 'ti-school',           desc: 'Training & Handbook', bg: '#1f3b57', text: '#f4e6b4' },
     { label: 'My Passport',   href: '/learn/passport',  icon: 'ti-plane-departure',  desc: 'Onboarding stamps',   bg: '#c8a84e', text: '#1a2f2a' },
+    { label: 'How DomeZapp Works', href: '/points-guide', icon: 'ti-help-circle',   desc: 'Every way to earn points', bg: '#f37029', text: '#fff' },
   ]},
   { title: 'Performance', items: [
     { label: 'My Stats',      href: '/stats',          icon: 'ti-chart-bar',        desc: 'How Am I Doing?',   bg: '#387dac', text: '#fff' },

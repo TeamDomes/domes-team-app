@@ -261,8 +261,8 @@ export default function BingoAdminPage() {
     const squarePoints: Record<string, { points: number; activity: string }> = {
       square_b: { points: 15, activity: 'bingo_square' },       // Upsell
       square_i: { points: 15, activity: 'bingo_square' },       // Product Knowledge
-      square_n: { points: 10, activity: 'bingo_on_time' },      // On Time
-      square_g: { points: 25, activity: 'bingo_drawer' },       // Drawer
+      square_n: { points: 25, activity: 'bingo_drawer' },       // Near-Perfect Drawer
+      square_g: { points: 10, activity: 'bingo_on_time' },      // Got Here On Time
       square_o: { points: 0, activity: 'bingo_google_review' }, // Google Review (points come from Wall of Love)
     }
     // "New" letters show red until the next stats upload.
