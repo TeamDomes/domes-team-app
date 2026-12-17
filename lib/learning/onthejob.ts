@@ -90,7 +90,7 @@ This isn't about distrust — it's about doing our best work.`,
       },
       {
         heading: 'The counter is not furniture',
-        body: `Our customers come in for everything from finding the right product for the mood they're after, to coping with something as serious as cancer. They're ready to hand us a good deal of their hard-earned money over that counter. **Treat the space with the respect we owe them.**
+        body: `Our customers come in for everything from finding the right product for the mood they're after, to coping with something as serious as cancer. They're ready to hand us a good deal of their hard-earned money over that counter. **Treat the space with the respect our customers deserve.**
 
 > Think **bank or pharmacy vibes with extra charm** — not a casual bar or a 1980s video store.
 
