@@ -48,7 +48,7 @@ This isn't about distrust — it's about doing our best work.`,
       },
       {
         heading: 'The policy',
-        body: `- **Personal phones may be used during meal or rest breaks only**, except in an emergency.
+        body: `- **Personal phones may be used during meal or rest breaks only**, except in an emergency and with a Lead or AGM's permission.
 - That includes the whole workflow — the sales floor **and** picking orders in the vault.
 - **Disable all notifications or put your phone in a locker** while you're working.
 - Company phones are for business; a **Team Lead** may allow personal use in exceptional circumstances.
