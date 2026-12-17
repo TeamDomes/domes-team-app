@@ -74,7 +74,7 @@ This isn't about distrust — it's about doing our best work.`,
     id: 'oj-etiquette',
     track: 'onthejob',
     title: "Retail Etiquette: Do's & Don'ts",
-    minutes: 5,
+    minutes: 6,
     icon: 'ti-mood-smile',
     summary: 'How we carry ourselves on the floor: posture, facing the door, greeting, the counter, and what customers notice.',
     source: 'Domes store standards',
@@ -119,14 +119,21 @@ This isn't about distrust — it's about doing our best work.`,
 - **Answering the phone:** *"Thanks for calling Domes Dispensary, this is ___. How can I help?"* Never just "Hello?"`,
       },
       {
-        heading: 'What customers can hear',
-        body: `The floor is a stage. Assume every customer hears everything.
+        heading: 'What customers and teammates can hear',
+        body: `The floor is a stage. Assume every customer **and every teammate** hears everything.
 
+**Around customers:**
 - **No gossip** and no complaining — about customers, coworkers, shifts, or management — on the floor.
 - **Don't comment on someone's purchase** ("Whoa, that's a lot!"). No judgment, ever.
 - Keep swearing and personal stories out of earshot.
 - **Don't talk about getting high** or how high you were last night. It undermines trust.
-- Keep conversations with teammates short when customers are around, and include customers rather than talking over them.`,
+- Keep conversations with teammates short when customers are around, and include customers rather than talking over them.
+
+**Around your teammates:**
+- **No flirting, sexual jokes, or lewd talk at work** — even with someone who's in on it. The people around you didn't sign up to hear it. Under NY law, harassment doesn't have to be aimed at someone to count, and "we were just joking" isn't a defense. (See the EEO & Sexual Harassment Prevention module.)
+- **Keep after-work plans and recaps off the floor.** What you do on your own time is your business, but rehashing a night out that not everyone was invited to makes teammates feel left out.
+- **Include people.** If you're chatting during a slow moment, bring everyone in, not just your favorites.
+- Something said around you made you uncomfortable? Tell your Lead, a manager, or G&A Partners. You won't get in trouble for speaking up.`,
       },
       {
         heading: 'Your workstation',
@@ -136,7 +143,7 @@ This isn't about distrust — it's about doing our best work.`,
 - Appropriate uses: **Slack, DomeZapp, the Domes website, and research on brands we carry.**
 - Not appropriate: social media, streaming, shopping, games, or personal browsing — even when it's slow.
 
-> Covered elsewhere and still true on the floor: phones on breaks only, never leave the floor uncovered, on time means clocked in and ready, and when a customer's upset, get your Lead.`,
+> Covered elsewhere and still true on the floor: phones on breaks only, never leave the floor uncovered (unless safety requires it), on time means clocked in and ready, and when a customer's upset, get your Lead.`,
       },
     ],
     quiz: [
@@ -144,6 +151,7 @@ This isn't about distrust — it's about doing our best work.`,
       { q: 'It\'s slow. Where can you rest your feet?', options: ['On the counter', 'On the display case', 'On the floor — feet never go on the counter, and never sit on it', 'On a customer stool on the counter'], answer: 2, why: 'Never put your feet up on the counter and never sit on the counter.' },
       { q: 'You\'re helping a customer and someone else walks in. What do you do?', options: ['Ignore them until you\'re done', 'Acknowledge them right away: "Hi! I\'ll be right with you."', 'Wave them to the kiosk without speaking', 'Ask your current customer to hurry'], answer: 1, why: 'Every customer should be acknowledged so they know they\'ve been seen.' },
       { q: 'A customer buys a lot of flower. A teammate jokes "Big weekend, huh?" in front of them. This is…', options: ['Good rapport', 'Not OK — never comment on or judge someone\'s purchase', 'Fine if they laugh', 'Required upselling'], answer: 1, why: 'No judgment, ever. Don\'t comment on what someone buys.' },
+      { q: 'Two coworkers trade flirty, sexual jokes behind the counter. They\'re both fine with it, but a third teammate can hear. Is it OK?', options: ['Yes — they\'re both into it', 'No — no sexual or lewd talk at work; others shouldn\'t have to hear it, and it can count as harassment', 'Only if customers can\'t hear', 'Only on slow days'], answer: 1, why: 'No flirting, sexual jokes, or lewd talk at work. Harassment doesn\'t have to target someone to count, and joking isn\'t a defense.' },
       { q: 'Which is OK on the sales floor?', options: ['One earbud in, low volume', 'Eating a snack behind the register', 'Standing up straight, hands out of pockets, facing the door', 'Your phone face-down on the counter'], answer: 2, why: 'No earbuds, no eating on the floor, nothing personal on the counter. Good posture and facing the door are the standard.' },
       { q: 'It\'s slow. Which is an appropriate use of the workstation browser?', options: ['Scrolling Instagram', 'Researching a brand we carry', 'Online shopping', 'Watching YouTube'], answer: 1, why: 'Workstations are for work: Slack, DomeZapp, the Domes website, and research on brands we carry.' },
       { q: 'How should you answer the store phone?', options: ['"Hello?"', '"Yeah?"', '"Thanks for calling Domes Dispensary, this is ___. How can I help?"', 'Let it ring if you\'re busy'], answer: 2, why: 'Answer with the store name, your name, and an offer to help.' },
