@@ -145,6 +145,7 @@ export default function LearningZone() {
               <i className="ti ti-plane-departure" style={{ fontSize: 30 }} />
             </div>
             <div style={{ flex: 1 }}>
+              <div style={stepTag('#387dac')}>Step 1 · Start here</div>
               <h2 style={{ margin: 0, color: '#543c2d', fontSize: 22 }}>My Training Passport</h2>
               <p style={{ margin: '4px 0 8px', color: '#6b5a4c', fontSize: 14 }}>Your orientation journey. Trainers stamp each task as you complete it.</p>
               <Bar done={pp.done} total={pp.total} color="#387dac" />
@@ -160,6 +161,7 @@ export default function LearningZone() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6 }}>
                 <i className={`ti ${track.icon}`} style={{ fontSize: 28, color: track.color }} />
                 <div style={{ flex: 1 }}>
+                  <div style={stepTag(track.color)}>{STEP_LABEL[track.id]}</div>
                   <h2 style={{ margin: 0, color: '#2b2118', fontSize: 21 }}>{track.title}</h2>
                   <p style={{ margin: 0, color: '#7a6a5c', fontSize: 13 }}>{track.tagline}</p>
                 </div>
@@ -201,6 +203,9 @@ export default function LearningZone() {
     </MoodWrapper>
   )
 }
+
+const STEP_LABEL: Record<string, string> = { handbook: 'Step 2', training: 'Step 3', onthejob: 'Step 4 · Ongoing', leads: 'Add-on · unlocked by an Admin' }
+const stepTag = (color: string): React.CSSProperties => ({ display: 'inline-block', fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', color, marginBottom: 2 })
 
 const pill: React.CSSProperties = {
   background: 'rgba(255,255,255,0.92)', border: '1px solid rgba(0,0,0,0.12)', padding: '8px 16px', borderRadius: 20, fontSize: 13,

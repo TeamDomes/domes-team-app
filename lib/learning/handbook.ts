@@ -10,7 +10,7 @@ export const HANDBOOK_MODULES: LearningModule[] = [
   {
     id: 'hb-welcome',
     track: 'handbook',
-    title: 'Welcome to Domes',
+    title: 'Handbook Basics: At-Will, Our Story & Ethics',
     minutes: 7,
     icon: 'ti-home-heart',
     summary: 'What the handbook is, at-will employment, who G&A Partners is, our story, mission, and ethics.',
