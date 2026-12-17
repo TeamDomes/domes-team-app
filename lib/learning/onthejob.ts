@@ -90,7 +90,9 @@ This isn't about distrust — it's about doing our best work.`,
       },
       {
         heading: 'The counter is not furniture',
-        body: `- **Never put your feet up on the counter.**
+        body: `> Think **bank or pharmacy vibes, with extra charm** — not a casual bar or a 1980s video store.
+
+- **Never put your feet up on the counter.**
 - **Never sit on the counter.**
 - Don't lean or sprawl across it, or rest your head on it.
 - **Nothing personal on the counter:** no phones, bags, keys, food, or drinks. Keep a water bottle in the designated spot, closed.
