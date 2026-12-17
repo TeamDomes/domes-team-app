@@ -1,3 +1,5 @@
+import { HANDBOOK_MODULES } from './handbook'
+
 // Digital Budtender Training Passport — mirrors the printed booklet
 // (Budtender Training Passport 9.17.26), in reading order.
 // Each task is stamped by a Lead or Admin (the "DATE/MANAGER" column).
@@ -49,20 +51,25 @@ export const PASSPORT_PAGES: PassportPage[] = [
     id: 'regulatory',
     title: 'Onboarding: Regulatory Trainings',
     color: '#7b5ea7',
-    totalTime: '6 hours',
+    totalTime: '4 hours',
     tasks: [
       { id: 'reg-dol', label: 'NYS Department of Labor', detail: 'Video: DOL Cannabis Workforce Responsibility Training (about 38 mins).', minutes: 60, link: 'https://www.youtube.com/watch?v=LVNLTaDUQ2w', learnModule: 'tr-workforce' },
       { id: 'reg-ocm', label: 'Office of Cannabis Management', detail: 'Video: OCM Cannabis Product Safety & Responsibility Course (about 56 mins).', minutes: 60, link: 'https://www.youtube.com/watch?v=ZctmImdCdOA', learnModule: 'tr-product-safety' },
       { id: 'reg-ocm-attest', label: 'OCM Training Attestation Form', detail: 'Submit the attestation form after both OCM/DOL videos.', link: 'https://forms.office.com/pages/responsepage.aspx?id=6rhs9AB5EE2M64Dowcge5xvGEOCnMolLu97sRkXVepxUNjRGSzIwSEpaTjJLVUpLUlFCM1pQNk4zSS4u&route=shorturl' },
       { id: 'reg-harassment', label: 'Training Today: Workplace Harassment', detail: 'Training Today video, accessed through your Worksight employee portal.', minutes: 60, learnModule: 'hb-harassment' },
       { id: 'reg-violence', label: 'Training Today: Retail Workplace Violence', detail: 'Training Today video, accessed through your Worksight employee portal.', minutes: 60, learnModule: 'hb-violence' },
-      {
-        id: 'reg-handbook', label: 'Employee Handbook Review',
-        detail: 'Now done in the Learning Zone: pass every Employee Handbook module and sign the acknowledgment. Stamps automatically.',
-        minutes: 90,
-        autoModules: ['hb-welcome', 'hb-hiring', 'hb-pay', 'hb-conduct', 'hb-policies', 'hb-benefits', 'hb-leave', 'hb-safety', 'hb-violence', 'hb-harassment', 'hb-closing'],
-      },
-      { id: 'reg-handbook-gna', label: 'Worksight: Employee Handbook Signature', detail: 'After finishing the Handbook in the Learning Zone, sign the handbook signature page in the Worksight employee portal.', minutes: 5 },
+    ],
+  },
+  {
+    id: 'handbook',
+    title: 'Onboarding: Employee Handbook',
+    color: '#1f3b57',
+    totalTime: '90 mins',
+    intro: 'Replaces the in-person read-through. Work through each module in the Learning Zone. Each one stamps itself when you pass its quiz.',
+    tasks: [
+      ...HANDBOOK_MODULES.map(m => ({ id: `hbmod-${m.id}`, label: m.title, minutes: m.minutes, learnModule: m.id, autoModules: [m.id] })),
+      { id: 'reg-handbook', label: 'Employee Handbook Acknowledgment', detail: 'Signed in the Learning Zone after the last Handbook module. Stamps automatically.', learnModule: 'hb-closing', autoModules: HANDBOOK_MODULES.map(m => m.id) },
+      { id: 'reg-handbook-gna', label: 'Worksight: Employee Handbook Signature', detail: 'After the acknowledgment above, sign the handbook signature page in the Worksight employee portal.', minutes: 5 },
     ],
   },
   {

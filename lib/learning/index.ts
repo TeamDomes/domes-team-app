@@ -7,14 +7,6 @@ export * from './types'
 
 export const TRACKS: Track[] = [
   {
-    id: 'handbook',
-    title: 'Employee Handbook',
-    tagline: 'Plain-language summaries, each linked to the official Handbook section. About 90 minutes.',
-    icon: 'ti-book',
-    color: '#387dac',
-    modules: HANDBOOK_MODULES,
-  },
-  {
     id: 'training',
     title: 'Cannabis & Customer Training',
     tagline: 'Products, compliance, and service — Training Manual Tabs 1–11.',
@@ -29,6 +21,14 @@ export const TRACKS: Track[] = [
     icon: 'ti-tools',
     color: '#f37029',
     modules: ONTHEJOB_MODULES.filter(m => m.track === 'onthejob'),
+  },
+  {
+    id: 'handbook',
+    title: 'Employee Handbook',
+    tagline: 'Completed during onboarding on your Passport. Come back anytime to review, and for yearly refreshers.',
+    icon: 'ti-book',
+    color: '#387dac',
+    modules: HANDBOOK_MODULES,
   },
   {
     id: 'leads',

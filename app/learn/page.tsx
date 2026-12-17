@@ -8,7 +8,7 @@ import { HANDBOOK_PDF } from '@/lib/learning/handbook'
 import { supabase } from '@/lib/supabase'
 import { POINTS } from '@/lib/points'
 import { loadLearnPoints, levelFor, badgesFor, LEVELS, type LearnPointRow } from '@/lib/learning/rewards'
-import { activeSet } from '@/lib/learning/data'
+import { activeSet, autoStamped } from '@/lib/learning/data'
 import { PASSPORT_PAGES } from '@/lib/learning/passport'
 import { loadMe, loadLearnerData, passedSet, passportCount, isTrainer, type Me, type Ack, type Stamp } from '@/lib/learning/data'
 
@@ -55,8 +55,8 @@ export default function LearningZone() {
   const nextUp = allModules.find(m => moduleStatus(m, byId.get(m.id)) !== 'passed')
   // Onboarding order: Passport Systems + Regulatory first (the handbook items there come later), then the Handbook, then Cannabis modules.
   const stamped = new Set(stamps.map(s => s.task_id))
-  const firstSteps = PASSPORT_PAGES.filter(p => p.id === 'systems' || p.id === 'regulatory').flatMap(p => p.tasks).filter(t => !t.autoModules?.length && t.id !== 'reg-handbook-gna')
-  const firstStepsLeft = firstSteps.filter(t => !stamped.has(t.id)).length
+  const firstSteps = PASSPORT_PAGES.filter(p => ['systems', 'regulatory', 'handbook'].includes(p.id)).flatMap(p => p.tasks)
+  const firstStepsLeft = firstSteps.filter(t => !stamped.has(t.id) && !autoStamped(t, passed, acks)).length
   const myPts = lp.filter(p => p.team_member_id === me?.id)
   const myTotal = myPts.reduce((a, p) => a + p.points, 0)
   const lvl = levelFor(myTotal)
@@ -82,9 +82,9 @@ export default function LearningZone() {
           {firstStepsLeft > 0 ? (
             <div style={{ marginTop: 16 }}>
               <button onClick={() => router.push('/learn/passport')} style={{ background: '#ffcb1f', color: '#543c2d', border: 'none', borderRadius: 24, padding: '10px 20px', fontSize: 15, fontWeight: 700, cursor: 'pointer', fontFamily: 'Cooper Black, serif' }}>
-                Start here: Passport — Onboarding Systems &amp; Regulatory {'→'}
+                {firstStepsLeft === firstSteps.length ? 'Start here' : 'Continue'}: My Training Passport {'→'}
               </button>
-              <p style={{ margin: '8px 0 0', fontSize: 13, opacity: 0.85 }}>{firstStepsLeft} of {firstSteps.length} first-day tasks still need a trainer&rsquo;s stamp. The Employee Handbook comes next, then the Cannabis modules.</p>
+              <p style={{ margin: '8px 0 0', fontSize: 13, opacity: 0.85 }}>Onboarding Systems, Regulatory Trainings, and the Employee Handbook: {firstSteps.length - firstStepsLeft} of {firstSteps.length} done.</p>
             </div>
           ) : nextUp && (
             <button onClick={() => router.push(`/learn/${nextUp.id}`)} style={{ marginTop: 16, background: '#ffcb1f', color: '#543c2d', border: 'none', borderRadius: 24, padding: '10px 20px', fontSize: 15, fontWeight: 700, cursor: 'pointer', fontFamily: 'Cooper Black, serif' }}>
@@ -145,7 +145,7 @@ export default function LearningZone() {
               <i className="ti ti-plane-departure" style={{ fontSize: 30 }} />
             </div>
             <div style={{ flex: 1 }}>
-              <div style={stepTag('#387dac')}>Step 1 · Start here</div>
+              <div style={stepTag('#387dac')}>Step 1 · Onboarding (includes the Employee Handbook)</div>
               <h2 style={{ margin: 0, color: '#543c2d', fontSize: 22 }}>My Training Passport</h2>
               <p style={{ margin: '4px 0 8px', color: '#6b5a4c', fontSize: 14 }}>Your orientation journey. Trainers stamp each task as you complete it.</p>
               <Bar done={pp.done} total={pp.total} color="#387dac" />
@@ -168,7 +168,6 @@ export default function LearningZone() {
                 <span style={{ fontFamily: 'Cooper Black, serif', color: track.color, fontSize: 18 }}>{done}/{track.modules.length}</span>
               </div>
               <Bar done={done} total={track.modules.length} color={track.color} />
-              {track.id === 'handbook' && firstStepsLeft > 0 && <p style={{ margin: '8px 0 0', fontSize: 13, color: '#a07800' }}>Start after your Passport&rsquo;s Onboarding Systems &amp; Regulatory pages are stamped.</p>}
               {track.id === 'handbook' && <p style={{ margin: '8px 0 0', fontSize: 13 }}><a href={HANDBOOK_PDF} target="_blank" rel="noreferrer" style={{ color: '#387dac', fontWeight: 700 }}>Read the full official Employee Handbook (PDF) ↗</a></p>}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 10, marginTop: 14 }}>
                 {track.modules.map((m, i) => {
@@ -204,7 +203,7 @@ export default function LearningZone() {
   )
 }
 
-const STEP_LABEL: Record<string, string> = { handbook: 'Step 2', training: 'Step 3', onthejob: 'Step 4 · Ongoing', leads: 'Add-on · unlocked by an Admin' }
+const STEP_LABEL: Record<string, string> = { training: 'Step 2', onthejob: 'Ongoing', handbook: 'Ongoing · review & yearly refreshers', leads: 'Add-on · unlocked by an Admin' }
 const stepTag = (color: string): React.CSSProperties => ({ display: 'inline-block', fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', color, marginBottom: 2 })
 
 const pill: React.CSSProperties = {

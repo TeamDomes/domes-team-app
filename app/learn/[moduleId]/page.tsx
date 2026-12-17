@@ -54,7 +54,7 @@ export default function ModulePage() {
 
   const nextModule = useMemo(() => {
     if (!mod) return undefined
-    const list = visibleModules(me?.role, active)
+    const list = visibleModules(me?.role, active).filter(m => m.track === mod.track)
     const i = list.findIndex(m => m.id === mod.id)
     return i >= 0 ? list[i + 1] : undefined
   }, [mod, me, active])
@@ -285,6 +285,7 @@ function NextButtons({ next, router }: { next?: { id: string; title: string }; r
   return (
     <div style={{ display: 'flex', gap: 8, marginLeft: 'auto', justifyContent: 'center', flexWrap: 'wrap' }}>
       <button onClick={() => router.push('/learn')} style={btnO}>Learning Zone</button>
+      <button onClick={() => router.push('/learn/passport')} style={btnO}>My Passport</button>
       {next && <button onClick={() => router.push(`/learn/${next.id}`)} style={{ ...btn, background: '#3a7b3c' }}>Next: {next.title} {'→'}</button>}
     </div>
   )
