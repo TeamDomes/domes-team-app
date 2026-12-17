@@ -9,6 +9,7 @@ import { supabase } from '@/lib/supabase'
 import { POINTS } from '@/lib/points'
 import { loadLearnPoints, levelFor, badgesFor, LEVELS, type LearnPointRow } from '@/lib/learning/rewards'
 import { activeSet } from '@/lib/learning/data'
+import { PASSPORT_PAGES } from '@/lib/learning/passport'
 import { loadMe, loadLearnerData, passedSet, passportCount, isTrainer, type Me, type Ack, type Stamp } from '@/lib/learning/data'
 
 const card: React.CSSProperties = { background: 'rgba(255,255,255,0.95)', borderRadius: 16, padding: 20, boxShadow: '0 2px 10px rgba(0,0,0,0.08)' }
@@ -52,6 +53,10 @@ export default function LearningZone() {
   const allModules = tracks.flatMap(t => t.modules)
   const refreshDue = allModules.filter(m => moduleStatus(m, byId.get(m.id)) === 'refresh')
   const nextUp = allModules.find(m => moduleStatus(m, byId.get(m.id)) !== 'passed')
+  // Onboarding order: Passport Systems + Regulatory first (the handbook items there come later), then the Handbook, then Cannabis modules.
+  const stamped = new Set(stamps.map(s => s.task_id))
+  const firstSteps = PASSPORT_PAGES.filter(p => p.id === 'systems' || p.id === 'regulatory').flatMap(p => p.tasks).filter(t => !t.autoModules?.length && t.id !== 'reg-handbook-gna')
+  const firstStepsLeft = firstSteps.filter(t => !stamped.has(t.id)).length
   const myPts = lp.filter(p => p.team_member_id === me?.id)
   const myTotal = myPts.reduce((a, p) => a + p.points, 0)
   const lvl = levelFor(myTotal)
@@ -74,9 +79,16 @@ export default function LearningZone() {
           <p style={{ margin: 0, fontSize: 12, letterSpacing: 2, textTransform: 'uppercase', opacity: 0.8 }}>Domes Dispensary</p>
           <h1 style={{ margin: '4px 0 6px', fontSize: 32, fontFamily: 'Cooper Black, serif' }}>Learning Zone</h1>
           <p style={{ margin: 0, fontSize: 15, opacity: 0.9 }}>Onboarding, the Employee Handbook, cannabis training, and ongoing on-the-job learning — all in one place. Pass each quiz with {PASS_PERCENT}% to earn it.</p>
-          {nextUp && (
+          {firstStepsLeft > 0 ? (
+            <div style={{ marginTop: 16 }}>
+              <button onClick={() => router.push('/learn/passport')} style={{ background: '#ffcb1f', color: '#543c2d', border: 'none', borderRadius: 24, padding: '10px 20px', fontSize: 15, fontWeight: 700, cursor: 'pointer', fontFamily: 'Cooper Black, serif' }}>
+                Start here: Passport — Onboarding Systems &amp; Regulatory {'→'}
+              </button>
+              <p style={{ margin: '8px 0 0', fontSize: 13, opacity: 0.85 }}>{firstStepsLeft} of {firstSteps.length} first-day tasks still need a trainer&rsquo;s stamp. The Employee Handbook comes next, then the Cannabis modules.</p>
+            </div>
+          ) : nextUp && (
             <button onClick={() => router.push(`/learn/${nextUp.id}`)} style={{ marginTop: 16, background: '#ffcb1f', color: '#543c2d', border: 'none', borderRadius: 24, padding: '10px 20px', fontSize: 15, fontWeight: 700, cursor: 'pointer', fontFamily: 'Cooper Black, serif' }}>
-              {byId.size === 0 ? 'Start here' : 'Continue'}: {nextUp.title} {'→'}
+              {byId.size === 0 ? 'Next' : 'Continue'}: {nextUp.title} {'→'}
             </button>
           )}
         </div>
@@ -154,6 +166,7 @@ export default function LearningZone() {
                 <span style={{ fontFamily: 'Cooper Black, serif', color: track.color, fontSize: 18 }}>{done}/{track.modules.length}</span>
               </div>
               <Bar done={done} total={track.modules.length} color={track.color} />
+              {track.id === 'handbook' && firstStepsLeft > 0 && <p style={{ margin: '8px 0 0', fontSize: 13, color: '#a07800' }}>Start after your Passport&rsquo;s Onboarding Systems &amp; Regulatory pages are stamped.</p>}
               {track.id === 'handbook' && <p style={{ margin: '8px 0 0', fontSize: 13 }}><a href={HANDBOOK_PDF} target="_blank" rel="noreferrer" style={{ color: '#387dac', fontWeight: 700 }}>Read the full official Employee Handbook (PDF) ↗</a></p>}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 10, marginTop: 14 }}>
                 {track.modules.map((m, i) => {
