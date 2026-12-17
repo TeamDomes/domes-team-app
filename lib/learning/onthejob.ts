@@ -40,7 +40,7 @@ export const ONTHEJOB_MODULES: LearningModule[] = [
 
 - Distraction leads to **order-entry mistakes** that affect customers and create extra work.
 - It's unfair to teammates who stay engaged.
-- Phone use while **picking orders in the vault** is disrespectful to the people working hard on accuracy and speed.
+- **Budtender phone use near the vault** is disrespectful to the people working hard on accuracy and speed.
 - It weakens our ability to **respond quickly in a crisis.**
 - Over time, it erodes morale.
 
