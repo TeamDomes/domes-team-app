@@ -2,7 +2,7 @@
 // Lesson bodies use a tiny markup: blank line = new paragraph, "- " = bullet,
 // "> " = callout, **bold**. Rendered by components/learning/Lesson.tsx.
 
-export type TrackId = 'handbook' | 'training' | 'onthejob'
+export type TrackId = 'handbook' | 'training' | 'onthejob' | 'leads'
 
 export interface QuizQuestion {
   q: string
@@ -42,6 +42,7 @@ export interface LearningModule {
   quiz: QuizQuestion[]
   refreshMonths?: number // ongoing training: quiz must be re-passed this often
   audience?: string // e.g. 'Team Leads' (informational, not enforced)
+  passport?: string // add-on passport id; module is visible only when that passport is active (or to Leads/Admins)
   acknowledgment?: Acknowledgment
 }
 

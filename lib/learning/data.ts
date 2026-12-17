@@ -18,6 +18,15 @@ export interface Ack {
   signed_at: string
 }
 
+export interface Assignment {
+  team_member_id: string
+  passport_id: string
+  activated_by_name: string | null
+  activated_at: string
+}
+
+export const activeSet = (rows: Assignment[]) => new Set(rows.map(r => r.passport_id))
+
 export interface Me {
   id: string
   full_name: string
@@ -38,18 +47,21 @@ export async function loadMe(): Promise<Me | null> {
 }
 
 export async function loadLearnerData(memberId: string) {
-  const [p, s, a] = await Promise.all([
+  const [p, s, a, pa] = await Promise.all([
     supabase.from('learning_progress').select('*').eq('team_member_id', memberId),
     supabase.from('passport_stamps').select('*').eq('team_member_id', memberId),
     supabase.from('learning_acknowledgments').select('*').eq('team_member_id', memberId),
+    supabase.from('passport_assignments').select('*').eq('team_member_id', memberId),
   ])
   if (p.error) throw new Error('Could not load training progress: ' + p.error.message)
   if (s.error) throw new Error('Could not load passport: ' + s.error.message)
   if (a.error) throw new Error('Could not load acknowledgments: ' + a.error.message)
+  if (pa.error) throw new Error('Could not load add-on passports (has passport-addons.sql been run?): ' + pa.error.message)
   return {
     progress: (p.data || []) as ProgressRow[],
     stamps: (s.data || []) as Stamp[],
     acks: (a.data || []) as Ack[],
+    assignments: (pa.data || []) as Assignment[],
   }
 }
 

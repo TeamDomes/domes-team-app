@@ -194,3 +194,160 @@ export const RESOURCES = [
 ]
 
 export const ALL_PASSPORT_TASKS = PASSPORT_PAGES.flatMap(p => p.tasks)
+
+// ---------------------------------------------------------------------------
+// Add-on passports. Off by default; an Admin activates them per person
+// (e.g. when a Budtender starts training in the vault). Stamped like the main passport.
+
+export interface AddOnPassport {
+  id: string
+  title: string
+  journey: string
+  color: string
+  version: string
+  learnModule: string // Learning Zone module that teaches it (unlocked with the passport)
+  note?: string
+  pages: PassportPage[]
+}
+
+export const ADDON_PASSPORTS: AddOnPassport[] = [
+  {
+    id: 'inventory-room',
+    title: 'Inventory Room Training Passport',
+    journey: 'This passport will travel with you on your Inventory Room journey.',
+    color: '#2d9e75',
+    version: 'Inventory Room Training Passport 5.25.26',
+    learnModule: 'oj-fulfillment',
+    pages: [
+      { id: 'ir-start', title: 'Getting Started', color: '#2d9e75', intro: 'Make sure you select a Fulfillment register, not a sales register!', tasks: [
+        { id: 'ir-signin', label: 'Sign in to Dutchie (horizon.pos.dutchie.com)' },
+        { id: 'ir-register', label: 'Select fulfillment register (FF1 or FF2)' },
+      ] },
+      { id: 'ir-instore', title: 'In-Store Orders', color: '#2d9e75', intro: 'In-store orders are labeled "In-Store" on the receipt.', tasks: [
+        { id: 'ir-is-refresh', label: 'Refresh screen & select order from Fulfillment lane' },
+        { id: 'ir-is-print', label: 'Print pick ticket (Print dropdown if no auto-print)' },
+        { id: 'ir-is-scan', label: 'Scan each item barcode (green highlight = correct)' },
+        { id: 'ir-is-remove', label: 'Wrong item? 3 dots > Remove Item' },
+        { id: 'ir-is-release', label: 'All green? Click Release' },
+        { id: 'ir-is-drag', label: 'Drag order to Picked & Ready' },
+      ] },
+      { id: 'ir-online', title: 'Online Orders', color: '#2d9e75', intro: 'Move it back! Prevents confusion about which orders are ready.', tasks: [
+        { id: 'ir-on-identify', label: 'Identify unpicked orders (no bold $ amount)' },
+        { id: 'ir-on-scan', label: 'Scan & verify items (same as In-Store)' },
+        { id: 'ir-on-notify', label: 'Click Notify (NOT Release) to alert customer' },
+        { id: 'ir-on-back', label: 'Move order BACK to New Online Order lane' },
+      ] },
+      { id: 'ir-abf', title: 'Vault Maintenance: ABF — Always Be Filling', color: '#2d9e75', intro: 'A clean vault = faster fulfillment + fewer picking errors.', tasks: [
+        { id: 'ir-abf-restock', label: 'Restock shelves from backstock' },
+        { id: 'ir-abf-boxes', label: 'Break down empty boxes' },
+        { id: 'ir-abf-trash', label: 'Remove garbage and recycling' },
+        { id: 'ir-abf-clean', label: 'Keep all surfaces clean and vault tidy' },
+      ] },
+      { id: 'ir-refill', title: 'Refilling Product', color: '#2d9e75', intro: 'Look up product in Dutchie Backoffice > Inventory before restocking. ALWAYS update BOTH the Scan Label AND Metrc tag! Mismatched labels = compliance issues + scanning errors.', tasks: [
+        { id: 'ir-ra-move', label: 'Scenario A (same Package ID): Click 3 dots on product > Move' },
+        { id: 'ir-ra-qty', label: 'Scenario A: Enter quantity, select Fulfillment room' },
+        { id: 'ir-ra-shelf', label: 'Scenario A: Move product to shelf' },
+        { id: 'ir-rb-move', label: 'Scenario B (different Package ID): Same move process as Scenario A' },
+        { id: 'ir-rb-label', label: 'Scenario B: Print new Scan Label (3 dots > Print Labels)' },
+        { id: 'ir-rb-printer', label: 'Scenario B: Select Barcode label + correct printer (FF1/FF2)' },
+        { id: 'ir-rb-metrc', label: 'Scenario B: Replace Metrc tag with new package ID tag' },
+      ] },
+    ],
+  },
+  {
+    id: 'inventory-audit',
+    title: 'Inventory Audit Training Passport',
+    journey: 'This passport will travel with you on your audit journey. One category per day, each category 1x per week.',
+    color: '#387dac',
+    version: 'Inventory Audit Training Passport 5.25.26',
+    learnModule: 'oj-audit',
+    pages: [
+      { id: 'ia-create', title: 'Create the Audit', color: '#387dac', tasks: [
+        { id: 'ia-signin', label: 'Sign in to Dutchie Backoffice' },
+        { id: 'ia-path', label: 'Products > Audits > Create Audit' },
+        { id: 'ia-room', label: 'Room: select Fulfillment' },
+        { id: 'ia-subcats', label: "Select today's category subcategories" },
+        { id: 'ia-create-btn', label: 'Click Create' },
+        { id: 'ia-displaying', label: 'Increase "Displaying" to show ALL items' },
+      ] },
+      { id: 'ia-print', title: 'Print the Audit', color: '#387dac', intro: 'Tip: Selecting only 4 columns cuts the printout roughly in half!', tasks: [
+        { id: 'ia-actions', label: 'Actions > Print' },
+        { id: 'ia-columns', label: 'Select ONLY Batch, Product Name, Expected Qty, Counted Qty' },
+        { id: 'ia-print-btn', label: 'Print the audit report' },
+      ] },
+      { id: 'ia-count', title: 'Physical Count', color: '#387dac', tasks: [
+        { id: 'ia-count-all', label: 'Count every item for each batch' },
+        { id: 'ia-record', label: 'Record counts in Counted Qty column' },
+        { id: 'ia-circle', label: 'Circle any discrepancies on printout' },
+      ] },
+      { id: 'ia-investigate', title: 'Investigate Discrepancies', color: '#387dac', tasks: [
+        { id: 'ia-misplaced', label: 'Check for misplaced product (wrong bin)' },
+        { id: 'ia-compare', label: 'Compare Vault vs Fulfillment quantities' },
+        { id: 'ia-returns', label: 'Check returns: quarantine in Dutchie but on shelf?' },
+        { id: 'ia-fix', label: 'Fix issues, update your paper count' },
+      ] },
+      { id: 'ia-enter', title: 'Enter Counts into Dutchie', color: '#387dac', intro: 'Always refresh before entering counts! Sales during your count will change expected quantities. Do NOT confirm discrepancies. Leave for Jennie or David.', tasks: [
+        { id: 'ia-refresh', label: 'REFRESH audit page before entering!' },
+        { id: 'ia-enter-qty', label: 'Enter counted quantities into Counted Qty' },
+        { id: 'ia-confirm', label: 'Click Confirm for each matching item' },
+        { id: 'ia-leave', label: 'Leave discrepancies UNCONFIRMED for mgmt' },
+        { id: 'ia-handoff', label: 'Hand off to management to Adjust and Close' },
+      ] },
+    ],
+  },
+  {
+    id: 'closing',
+    title: 'Team Lead Closing SOP Training Passport',
+    journey: 'This passport will travel with you on your closing journey. Nightly, after closing all registers. Start at 9:00 PM.',
+    color: '#7b5ea7',
+    version: 'Team Lead Closing SOP Training Passport',
+    learnModule: 'oj-closing',
+    note: 'BLUE bag = Tips + deposit slip · GREEN bag = Cash deposit + deposit slip',
+    pages: [
+      { id: 'cl-lock', title: 'Lock the Store', color: '#7b5ea7', tasks: [
+        { id: 'cl-physical', label: 'Turn physical lock on front door' },
+        { id: 'cl-app', label: 'Lock door from app on computer' },
+      ] },
+      { id: 'cl-drawers', title: 'Collect Drawers', color: '#7b5ea7', tasks: [
+        { id: 'cl-stack', label: 'Bring all drawers to cash room, stack on safe in order' },
+        { id: 'cl-coins', label: 'Verify coin amounts for each drawer on wall chart' },
+      ] },
+      { id: 'cl-tips', title: 'Process Tips', color: '#7b5ea7', intro: 'Process tips first so the Cash Recycler is free for the cash deposit!', tasks: [
+        { id: 'cl-tips-bring', label: 'Bring tips (bills + coins) to cash room' },
+        { id: 'cl-tips-change', label: 'Buy Change: run bills through Cash Recycler' },
+        { id: 'cl-tips-total', label: 'Total: resulting bills + rejected bills + coins' },
+        { id: 'cl-tips-blue', label: 'Fill out deposit slip, put tips in BLUE bag' },
+        { id: 'cl-tips-recon', label: 'Enter tip amount on Daily Reconciliation Sheet' },
+      ] },
+      { id: 'cl-deposit', title: 'Cash Deposit', color: '#7b5ea7', intro: 'Don’t forget rejected bills and coins! They cause reconciliation discrepancies.', tasks: [
+        { id: 'cl-dep-record', label: 'Record Cash Deposit amount from Reconciliation Sheet' },
+        { id: 'cl-dep-calc', label: 'Calculate amount to Cash Out: Cash Deposit amount minus rejected bills minus coins' },
+        { id: 'cl-dep-out', label: 'Cash Out from recycler' },
+        { id: 'cl-dep-green', label: 'Fill out deposit slip, put in GREEN bag with bills, rejected bills and coins' },
+      ] },
+      { id: 'cl-count', title: 'Count Remaining Coin & Cash', color: '#7b5ea7', tasks: [
+        { id: 'cl-count-a', label: '(a) Count rolled coins: quarters, dimes, nickels' },
+        { id: 'cl-count-b', label: '(b) Total loose coins in register drawers and record on wall sheet' },
+        { id: 'cl-count-c', label: '(c) Note Cash Recycler total' },
+        { id: 'cl-count-enter', label: 'Enter (a), (b), (c) on Reconciliation Sheet' },
+      ] },
+      { id: 'cl-secure', title: 'Secure Cash Room', color: '#7b5ea7', intro: 'Safe locked + door closed BEFORE moving to front of house!', tasks: [
+        { id: 'cl-safe', label: 'Lock the safe' },
+        { id: 'cl-door', label: 'Close interior cash room door' },
+      ] },
+      { id: 'cl-foh', title: 'Front of House & Shutdown', color: '#7b5ea7', tasks: [
+        { id: 'cl-jars', label: 'Put tip jars back out front' },
+        { id: 'cl-bins', label: 'Green bin at each register (debit receipts)' },
+        { id: 'cl-online', label: 'Bring all online orders back to vault' },
+        { id: 'cl-cancel', label: 'Cancel unpicked orders from today' },
+        { id: 'cl-lights', label: 'Turn off front-of-house lights' },
+        { id: 'cl-restart', label: 'Restart vault computers' },
+        { id: 'cl-hatch', label: 'Close hatch to vault' },
+        { id: 'cl-dishwasher', label: 'Run dishwasher if needed' },
+        { id: 'cl-alarm', label: 'Set alarm to Away & go home!' },
+      ] },
+    ],
+  },
+]
+
+export const addonTasks = (p: AddOnPassport) => p.pages.flatMap(pg => pg.tasks)

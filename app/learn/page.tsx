@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import MoodWrapper from '@/components/MoodWrapper'
-import { TRACKS, moduleStatus, refreshDueDate, PASS_PERCENT, type ProgressRow } from '@/lib/learning'
+import { visibleTracks, moduleStatus, refreshDueDate, PASS_PERCENT, type ProgressRow } from '@/lib/learning'
 import { HANDBOOK_PDF } from '@/lib/learning/handbook'
 import { supabase } from '@/lib/supabase'
 import { POINTS } from '@/lib/points'
 import { loadLearnPoints, levelFor, badgesFor, LEVELS, type LearnPointRow } from '@/lib/learning/rewards'
+import { activeSet } from '@/lib/learning/data'
 import { loadMe, loadLearnerData, passedSet, passportCount, isTrainer, type Me, type Ack, type Stamp } from '@/lib/learning/data'
 
 const card: React.CSSProperties = { background: 'rgba(255,255,255,0.95)', borderRadius: 16, padding: 20, boxShadow: '0 2px 10px rgba(0,0,0,0.08)' }
@@ -18,6 +19,7 @@ export default function LearningZone() {
   const [progress, setProgress] = useState<ProgressRow[]>([])
   const [stamps, setStamps] = useState<Stamp[]>([])
   const [acks, setAcks] = useState<Ack[]>([])
+  const [active, setActive] = useState<Set<string>>(new Set())
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [lp, setLp] = useState<LearnPointRow[]>([])
@@ -30,7 +32,7 @@ export default function LearningZone() {
       setMe(m)
       try {
         const d = await loadLearnerData(m.id)
-        setProgress(d.progress); setStamps(d.stamps); setAcks(d.acks)
+        setProgress(d.progress); setStamps(d.stamps); setAcks(d.acks); setActive(activeSet(d.assignments))
         const [pts, team] = await Promise.all([loadLearnPoints(), supabase.from('team').select('id, full_name, first_name, is_active')])
         setLp(pts)
         const n: Record<string, string> = {}
@@ -46,7 +48,8 @@ export default function LearningZone() {
   const byId = new Map(progress.map(r => [r.module_id, r]))
   const passed = passedSet(progress)
   const pp = passportCount(stamps, passed, acks)
-  const allModules = TRACKS.flatMap(t => t.modules)
+  const tracks = visibleTracks(me?.role, active)
+  const allModules = tracks.flatMap(t => t.modules)
   const refreshDue = allModules.filter(m => moduleStatus(m, byId.get(m.id)) === 'refresh')
   const nextUp = allModules.find(m => moduleStatus(m, byId.get(m.id)) !== 'passed')
   const myPts = lp.filter(p => p.team_member_id === me?.id)
@@ -138,7 +141,7 @@ export default function LearningZone() {
           </div>
         </a>
 
-        {TRACKS.map(track => {
+        {tracks.map(track => {
           const done = track.modules.filter(m => passed.has(m.id)).length
           return (
             <div key={track.id} style={{ ...card, marginBottom: 18 }}>

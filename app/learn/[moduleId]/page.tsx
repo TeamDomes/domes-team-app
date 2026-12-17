@@ -5,8 +5,8 @@ import { useParams, useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import MoodWrapper from '@/components/MoodWrapper'
 import Lesson from '@/components/learning/Lesson'
-import { ALL_MODULES, getModule, getTrack, shuffle, moduleStatus, PASS_PERCENT, type ProgressRow, type QuizQuestion } from '@/lib/learning'
-import { loadMe, loadLearnerData, passedSet, type Me, type Ack } from '@/lib/learning/data'
+import { visibleModules, canSeeModule, getModule, getTrack, shuffle, moduleStatus, PASS_PERCENT, type ProgressRow, type QuizQuestion } from '@/lib/learning'
+import { loadMe, loadLearnerData, passedSet, activeSet, type Me, type Ack } from '@/lib/learning/data'
 import { awardForQuiz, type Earned } from '@/lib/learning/rewards'
 import { POINTS } from '@/lib/points'
 import { HANDBOOK_PDF } from '@/lib/learning/handbook'
@@ -23,6 +23,7 @@ export default function ModulePage() {
   const [me, setMe] = useState<Me | null>(null)
   const [row, setRow] = useState<ProgressRow | null>(null)
   const [acks, setAcks] = useState<Ack[]>([])
+  const [active, setActive] = useState<Set<string>>(new Set())
   const [loading, setLoading] = useState(true)
   const [step, setStep] = useState(0)
   const [phase, setPhase] = useState<Phase>('learn')
@@ -45,6 +46,7 @@ export default function ModulePage() {
         const d = await loadLearnerData(m.id)
         setRow(d.progress.find(p => p.module_id === moduleId) || null)
         setAcks(d.acks)
+        setActive(activeSet(d.assignments))
       } catch (e: any) { setError(e.message) }
       setLoading(false)
     })()
@@ -52,12 +54,14 @@ export default function ModulePage() {
 
   const nextModule = useMemo(() => {
     if (!mod) return undefined
-    const i = ALL_MODULES.findIndex(m => m.id === mod.id)
-    return ALL_MODULES[i + 1]
-  }, [mod])
+    const list = visibleModules(me?.role, active)
+    const i = list.findIndex(m => m.id === mod.id)
+    return i >= 0 ? list[i + 1] : undefined
+  }, [mod, me, active])
 
   if (!mod || !track) return <MoodWrapper><p style={{ textAlign: 'center', paddingTop: 120 }}>Module not found. <a href="/learn">Back to the Learning Zone</a></p></MoodWrapper>
   if (loading) return <MoodWrapper><p style={{ textAlign: 'center', paddingTop: 120, color: '#3a7b3c', fontSize: 18 }}>Loading...</p></MoodWrapper>
+  if (!canSeeModule(mod, me?.role, active)) return <MoodWrapper><p style={{ textAlign: 'center', paddingTop: 120 }}>This training unlocks when an Admin activates the matching passport for you. <a href="/learn">Back to the Learning Zone</a></p></MoodWrapper>
 
   const ackSigned = mod.acknowledgment ? acks.some(a => a.doc_id === mod.acknowledgment!.docId) : true
   const section = mod.sections[step]

@@ -4,9 +4,10 @@ import { Fragment, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import MoodWrapper from '@/components/MoodWrapper'
-import { TRACKS, ALL_MODULES, moduleStatus, type ProgressRow } from '@/lib/learning'
+import { TRACKS, ALL_MODULES, moduleStatus, canSeeModule, visibleModules, type ProgressRow } from '@/lib/learning'
+import { ADDON_PASSPORTS, addonTasks } from '@/lib/learning/passport'
 import { HANDBOOK_MODULES } from '@/lib/learning/handbook'
-import { loadMe, passedSet, passportCount, isTrainer, type Me, type Stamp, type Ack } from '@/lib/learning/data'
+import { loadMe, passedSet, passportCount, isTrainer, type Me, type Stamp, type Ack, type Assignment } from '@/lib/learning/data'
 
 // Supabase caps responses at 1,000 rows — page through everything.
 async function fetchAll<T>(table: string): Promise<T[]> {
@@ -27,6 +28,7 @@ export default function LearningAdmin() {
   const [progress, setProgress] = useState<ProgressRow[]>([])
   const [stamps, setStamps] = useState<Stamp[]>([])
   const [acks, setAcks] = useState<Ack[]>([])
+  const [assigns, setAssigns] = useState<Assignment[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [open, setOpen] = useState<string | null>(null)
@@ -37,9 +39,10 @@ export default function LearningAdmin() {
       if (!me) { router.push('/login'); return }
       if (!isTrainer(me.role)) { router.push('/learn'); return }
       try {
-        const [t, p, s, a] = await Promise.all([
-          fetchAll<Me>('team'), fetchAll<ProgressRow>('learning_progress'), fetchAll<Stamp>('passport_stamps'), fetchAll<Ack>('learning_acknowledgments'),
+        const [t, p, s, a, pa] = await Promise.all([
+          fetchAll<Me>('team'), fetchAll<ProgressRow>('learning_progress'), fetchAll<Stamp>('passport_stamps'), fetchAll<Ack>('learning_acknowledgments'), fetchAll<Assignment>('passport_assignments'),
         ])
+        setAssigns(pa)
         setTeam(t.filter(x => x.is_active !== false).sort((x, y) => x.full_name.localeCompare(y.full_name)))
         setProgress(p); setStamps(s); setAcks(a)
       } catch (e: any) { setError(e.message) }
@@ -70,6 +73,7 @@ export default function LearningAdmin() {
                 <th style={th}>Name</th>
                 {TRACKS.map(t => <th key={t.id} style={{ ...th, color: t.color }}>{t.title}</th>)}
                 <th style={th}>Passport</th>
+                <th style={th}>Add-on passports</th>
                 <th style={th}>Signed</th>
                 <th style={th}>Refresh due</th>
               </tr>
@@ -83,6 +87,8 @@ export default function LearningAdmin() {
                 const pp = passportCount(stamps.filter(s => s.team_member_id === person.id), passed, myAcks)
                 const due = ALL_MODULES.filter(m => moduleStatus(m, byId.get(m.id)) === 'refresh')
                 const isOpen = open === person.id
+                const myActive = new Set(assigns.filter(x => x.team_member_id === person.id).map(x => x.passport_id))
+                const myStamped = new Set(stamps.filter(s => s.team_member_id === person.id).map(s => s.task_id))
                 return (
                   <Fragment key={person.id}>
                     <tr style={{ borderTop: '1px solid #f0e9df', cursor: 'pointer', background: isOpen ? '#fbf8f2' : undefined }} onClick={() => setOpen(isOpen ? null : person.id)}>
@@ -91,10 +97,20 @@ export default function LearningAdmin() {
                         <div style={{ fontSize: 12, color: '#999' }}>{person.role}{person.hire_date ? ` · started ${new Date(person.hire_date + 'T12:00:00').toLocaleDateString()}` : ''}</div>
                       </td>
                       {TRACKS.map(t => {
-                        const n = t.modules.filter(m => passed.has(m.id)).length
-                        return <td key={t.id} style={td}><Mini n={n} total={t.modules.length} color={t.color} /></td>
+                        const mods = t.modules.filter(m => canSeeModule(m, person.role, myActive))
+                        if (mods.length === 0) return <td key={t.id} style={{ ...td, color: '#ccc' }}>—</td>
+                        const n = mods.filter(m => passed.has(m.id)).length
+                        return <td key={t.id} style={td}><Mini n={n} total={mods.length} color={t.color} /></td>
                       })}
                       <td style={td}><a href={`/learn/passport?member=${person.id}`} onClick={e => e.stopPropagation()} style={{ color: '#387dac', fontWeight: 700 }}>{pp.done}/{pp.total}</a></td>
+                      <td style={td}>
+                        {ADDON_PASSPORTS.filter(ap => myActive.has(ap.id)).map(ap => {
+                          const tasks = addonTasks(ap)
+                          const n = tasks.filter(x => myStamped.has(x.id)).length
+                          return <div key={ap.id} style={{ fontSize: 12, color: ap.color, fontWeight: 700 }}>{ap.title.replace(' Training Passport', '')}: {n}/{tasks.length}</div>
+                        })}
+                        {myActive.size === 0 && <span style={{ fontSize: 12, color: '#ccc' }}>—</span>}
+                      </td>
                       <td style={td}>
                         {ACK_DOCS.map(d => {
                           const ok = myAcks.some(a => a.doc_id === d.docId)
@@ -105,9 +121,9 @@ export default function LearningAdmin() {
                     </tr>
                     {isOpen && (
                       <tr>
-                        <td colSpan={TRACKS.length + 4} style={{ padding: '6px 16px 16px', background: '#fbf8f2' }}>
+                        <td colSpan={TRACKS.length + 5} style={{ padding: '6px 16px 16px', background: '#fbf8f2' }}>
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 4 }}>
-                            {ALL_MODULES.map(m => {
+                            {visibleModules(person.role, myActive).map(m => {
                               const r = byId.get(m.id)
                               const st = moduleStatus(m, r)
                               const color = st === 'passed' ? '#3a7b3c' : st === 'refresh' ? '#f37029' : st === 'started' ? '#a07800' : '#bbb'

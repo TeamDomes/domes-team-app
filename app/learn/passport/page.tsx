@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import MoodWrapper from '@/components/MoodWrapper'
-import { PASSPORT_PAGES, ALWAYS, NEVER, RESOURCES, PASSPORT_VERSION, type PassportTask } from '@/lib/learning/passport'
+import { PASSPORT_PAGES, ALWAYS, NEVER, RESOURCES, PASSPORT_VERSION, ADDON_PASSPORTS, addonTasks, type PassportTask, type PassportPage } from '@/lib/learning/passport'
 import { getModule } from '@/lib/learning'
-import { loadMe, loadLearnerData, passedSet, autoStamped, passportCount, isTrainer, type Me, type Stamp, type Ack } from '@/lib/learning/data'
+import { loadMe, loadLearnerData, passedSet, autoStamped, passportCount, isTrainer, activeSet, type Me, type Stamp, type Ack, type Assignment } from '@/lib/learning/data'
 
 export default function PassportPage() {
   const router = useRouter()
@@ -15,6 +15,7 @@ export default function PassportPage() {
   const [team, setTeam] = useState<Me[]>([])
   const [stamps, setStamps] = useState<Stamp[]>([])
   const [acks, setAcks] = useState<Ack[]>([])
+  const [assignments, setAssignments] = useState<Assignment[]>([])
   const [passed, setPassed] = useState<Set<string>>(new Set())
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -26,7 +27,7 @@ export default function PassportPage() {
     setOwner(member)
     try {
       const d = await loadLearnerData(member.id)
-      setStamps(d.stamps); setAcks(d.acks); setPassed(passedSet(d.progress)); setError('')
+      setStamps(d.stamps); setAcks(d.acks); setAssignments(d.assignments); setPassed(passedSet(d.progress)); setError('')
     } catch (e: any) { setError(e.message) }
   }
 
@@ -52,6 +53,27 @@ export default function PassportPage() {
   if (loading || !owner) return <MoodWrapper><p style={{ textAlign: 'center', paddingTop: 120, color: '#387dac', fontSize: 18 }}>Opening passport...</p></MoodWrapper>
 
   const canStamp = isTrainer(me?.role) && me?.id !== owner.id
+  const isAdmin = me?.role === 'Admin'
+  const activeAddons = activeSet(assignments)
+
+  async function toggleAddon(passportId: string, turnOn: boolean) {
+    if (!me || !owner) return
+    if (!turnOn && !confirm('Deactivate this passport? Stamps already earned are kept.')) return
+    setBusy(true)
+    if (turnOn) {
+      const { data, error: e } = await supabase.from('passport_assignments').upsert({
+        team_member_id: owner.id, passport_id: passportId, activated_by: me.id, activated_by_name: me.full_name, activated_at: new Date().toISOString(),
+      }, { onConflict: 'team_member_id,passport_id' }).select().single()
+      setBusy(false)
+      if (e || !data) { setError('Could not activate: ' + (e?.message || 'no row returned')); return }
+      setAssignments([...assignments.filter(a => a.passport_id !== passportId), data as Assignment])
+    } else {
+      const { error: e } = await supabase.from('passport_assignments').delete().eq('team_member_id', owner.id).eq('passport_id', passportId)
+      setBusy(false)
+      if (e) { setError('Could not deactivate: ' + e.message); return }
+      setAssignments(assignments.filter(a => a.passport_id !== passportId))
+    }
+  }
   const stampMap = new Map(stamps.map(s => [s.task_id, s]))
   const pp = passportCount(stamps, passed, acks)
 
@@ -73,6 +95,59 @@ export default function PassportPage() {
     setBusy(false)
     if (e) { setError('Could not remove stamp: ' + e.message); return }
     setStamps(stamps.filter(s => s.task_id !== task.id))
+  }
+
+  const renderPage = (page: PassportPage) => {
+        const done = page.tasks.filter(t => stampMap.has(t.id) || autoStamped(t, passed, acks)).length
+        return (
+          <div key={page.id} style={{ ...card, padding: 0, overflow: 'hidden', marginBottom: 16 }}>
+            <div style={{ background: page.color, color: page.color === '#ffcb1f' ? '#543c2d' : '#fff', padding: '12px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+              <h2 style={{ margin: 0, fontSize: 19, textTransform: 'uppercase', letterSpacing: 0.5 }}>{page.title}</h2>
+              <span style={{ fontSize: 13, opacity: 0.9 }}>{done}/{page.tasks.length}{page.totalTime ? ` · ${page.totalTime}` : ''}</span>
+            </div>
+            {page.id === 'always-never' && (
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, padding: '14px 18px 0' }}>
+                <div><strong style={{ color: '#3a7b3c', letterSpacing: 1 }}>ALWAYS</strong><ul style={{ margin: '6px 0', paddingLeft: 18, fontSize: 14 }}>{ALWAYS.map(a => <li key={a}>{a}</li>)}</ul></div>
+                <div><strong style={{ color: '#d32f2f', letterSpacing: 1 }}>NEVER</strong><ul style={{ margin: '6px 0', paddingLeft: 18, fontSize: 14 }}>{NEVER.map(a => <li key={a}>{a}</li>)}</ul></div>
+              </div>
+            )}
+            {page.intro && <p style={{ margin: '12px 18px 0', fontSize: 13, color: '#7a6a5c' }}>{page.intro}</p>}
+            <div style={{ padding: '6px 18px 14px' }}>
+              {page.tasks.map(task => {
+                const s = stampMap.get(task.id)
+                const auto = !s && autoStamped(task, passed, acks)
+                const lm = task.learnModule ? getModule(task.learnModule) : undefined
+                return (
+                  <div key={task.id} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '12px 0', borderBottom: '1px dashed #e8dfd2' }}>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontWeight: 700, color: '#2b2118', fontSize: 15 }}>{task.label}{task.minutes ? <span style={{ fontWeight: 400, color: '#aaa', fontSize: 12 }}> · {task.minutes} min</span> : null}</div>
+                      {task.detail && <div style={{ fontSize: 13, color: '#6b5a4c', marginTop: 2 }}>{task.detail}</div>}
+                      <div style={{ display: 'flex', gap: 12, marginTop: 4, flexWrap: 'wrap' }}>
+                        {lm && <a href={`/learn/${lm.id}`} style={{ fontSize: 12, color: '#3a7b3c' }}>{passed.has(lm.id) ? '✓ ' : ''}Learn: {lm.title}</a>}
+                        {task.link && <a href={task.link} target="_blank" rel="noreferrer" style={{ fontSize: 12, color: '#387dac' }}>Open training <i className="ti ti-external-link" /></a>}
+                      </div>
+                      {s?.notes && <div style={{ fontSize: 13, color: '#543c2d', marginTop: 4, fontStyle: 'italic' }}>“{s.notes}”</div>}
+                      {editing === task.id && (
+                        <div style={{ marginTop: 8, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                          <input value={note} onChange={e => setNote(e.target.value)} placeholder="Notes / example (optional)" style={{ flex: 1, minWidth: 180, padding: '7px 10px', border: '1px solid #ccc', borderRadius: 8, fontSize: 14 }} />
+                          <button disabled={busy} onClick={() => stamp(task)} style={{ ...sbtn, background: page.color === '#ffcb1f' ? '#543c2d' : page.color }}>Stamp it</button>
+                          <button onClick={() => { setEditing(null); setNote('') }} style={{ ...sbtn, background: '#999' }}>Cancel</button>
+                        </div>
+                      )}
+                    </div>
+                    {s || auto ? (
+                      <StampMark color={page.color === '#ffcb1f' ? '#c8a84e' : page.color} date={s ? s.stamped_at : null} by={s ? s.signed_by_name : 'Learning Zone'} onRemove={canStamp && s ? () => unstamp(task) : undefined} />
+                    ) : canStamp && !task.autoModules?.length ? (
+                      editing !== task.id && <button onClick={() => { setEditing(task.id); setNote('') }} style={{ ...sbtn, background: '#fff', color: '#543c2d', border: '1px dashed #c8a84e' }}><i className="ti ti-stamp" /> Stamp</button>
+                    ) : (
+                      <div style={{ width: 70, height: 70, borderRadius: '50%', border: '2px dashed #e0d6c8', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, color: '#c9bdae', textAlign: 'center' }}>{task.autoModules?.length ? 'auto' : ''}</div>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )
   }
 
   return (
@@ -105,55 +180,35 @@ export default function PassportPage() {
         {canStamp && <div style={{ ...card, background: '#eef5fb', marginBottom: 14, fontSize: 14 }}><i className="ti ti-stamp" /> You&rsquo;re signing as <strong>{me?.full_name}</strong>. Tap <strong>Stamp</strong> once {owner.first_name || owner.full_name.split(' ')[0]} has completed a task with you.</div>}
         {error && <div style={{ ...card, background: '#fdecea', color: '#b71c1c', marginBottom: 14 }}>{error}</div>}
 
-        {PASSPORT_PAGES.map(page => {
-          const done = page.tasks.filter(t => stampMap.has(t.id) || autoStamped(t, passed, acks)).length
+        {PASSPORT_PAGES.map(page => renderPage(page))}
+
+        {ADDON_PASSPORTS.map(ap => {
+          const on = activeAddons.has(ap.id)
+          if (!on && !isAdmin) return null
+          const tasks = addonTasks(ap)
+          const n = tasks.filter(t => stampMap.has(t.id)).length
+          const lm = getModule(ap.learnModule)
+          const info = assignments.find(a => a.passport_id === ap.id)
           return (
-            <div key={page.id} style={{ ...card, padding: 0, overflow: 'hidden', marginBottom: 16 }}>
-              <div style={{ background: page.color, color: page.color === '#ffcb1f' ? '#543c2d' : '#fff', padding: '12px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <h2 style={{ margin: 0, fontSize: 19, textTransform: 'uppercase', letterSpacing: 0.5 }}>{page.title}</h2>
-                <span style={{ fontSize: 13, opacity: 0.9 }}>{done}/{page.tasks.length}{page.totalTime ? ` · ${page.totalTime}` : ''}</span>
-              </div>
-              {page.id === 'always-never' && (
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, padding: '14px 18px 0' }}>
-                  <div><strong style={{ color: '#3a7b3c', letterSpacing: 1 }}>ALWAYS</strong><ul style={{ margin: '6px 0', paddingLeft: 18, fontSize: 14 }}>{ALWAYS.map(a => <li key={a}>{a}</li>)}</ul></div>
-                  <div><strong style={{ color: '#d32f2f', letterSpacing: 1 }}>NEVER</strong><ul style={{ margin: '6px 0', paddingLeft: 18, fontSize: 14 }}>{NEVER.map(a => <li key={a}>{a}</li>)}</ul></div>
+            <div key={ap.id} style={{ marginTop: 26 }}>
+              <div style={{ background: on ? ap.color : '#e9e3d8', color: on ? '#fff' : '#7a6a5c', borderRadius: 16, padding: '18px 20px', marginBottom: 14, boxShadow: on ? '0 4px 12px rgba(0,0,0,0.2)' : 'none', border: on ? 'none' : '2px dashed #c9bdae' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+                  <div style={{ flex: 1, minWidth: 220 }}>
+                    <div style={{ fontSize: 11, letterSpacing: 2, textTransform: 'uppercase', opacity: 0.8 }}>Add-on passport{on ? '' : ' · not active'}</div>
+                    <h2 style={{ margin: '4px 0', fontFamily: 'Cooper Black, serif', fontSize: 24 }}>{ap.title}</h2>
+                    <div style={{ fontSize: 13, opacity: 0.9 }}>{ap.journey}</div>
+                    {on && <div style={{ fontSize: 13, marginTop: 6 }}>Stamps: <strong>{n} / {tasks.length}</strong>{info?.activated_by_name ? ` · activated by ${info.activated_by_name} on ${new Date(info.activated_at).toLocaleDateString()}` : ''}</div>}
+                    {on && lm && <a href={`/learn/${lm.id}`} style={{ display: 'inline-block', marginTop: 8, fontSize: 13, color: '#fff', fontWeight: 700 }}>{passed.has(lm.id) ? '✓ ' : ''}Learn: {lm.title} ↗</a>}
+                  </div>
+                  {isAdmin && owner.id !== me?.id && (
+                    <button disabled={busy} onClick={() => toggleAddon(ap.id, !on)} style={{ ...sbtn, background: on ? 'rgba(255,255,255,0.9)' : ap.color, color: on ? '#b71c1c' : '#fff' }}>
+                      {on ? 'Deactivate' : `Activate for ${owner.first_name || owner.full_name.split(' ')[0]}`}
+                    </button>
+                  )}
                 </div>
-              )}
-              {page.intro && <p style={{ margin: '12px 18px 0', fontSize: 13, color: '#7a6a5c' }}>{page.intro}</p>}
-              <div style={{ padding: '6px 18px 14px' }}>
-                {page.tasks.map(task => {
-                  const s = stampMap.get(task.id)
-                  const auto = !s && autoStamped(task, passed, acks)
-                  const lm = task.learnModule ? getModule(task.learnModule) : undefined
-                  return (
-                    <div key={task.id} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '12px 0', borderBottom: '1px dashed #e8dfd2' }}>
-                      <div style={{ flex: 1 }}>
-                        <div style={{ fontWeight: 700, color: '#2b2118', fontSize: 15 }}>{task.label}{task.minutes ? <span style={{ fontWeight: 400, color: '#aaa', fontSize: 12 }}> · {task.minutes} min</span> : null}</div>
-                        {task.detail && <div style={{ fontSize: 13, color: '#6b5a4c', marginTop: 2 }}>{task.detail}</div>}
-                        <div style={{ display: 'flex', gap: 12, marginTop: 4, flexWrap: 'wrap' }}>
-                          {lm && <a href={`/learn/${lm.id}`} style={{ fontSize: 12, color: '#3a7b3c' }}>{passed.has(lm.id) ? '✓ ' : ''}Learn: {lm.title}</a>}
-                          {task.link && <a href={task.link} target="_blank" rel="noreferrer" style={{ fontSize: 12, color: '#387dac' }}>Open training <i className="ti ti-external-link" /></a>}
-                        </div>
-                        {s?.notes && <div style={{ fontSize: 13, color: '#543c2d', marginTop: 4, fontStyle: 'italic' }}>“{s.notes}”</div>}
-                        {editing === task.id && (
-                          <div style={{ marginTop: 8, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                            <input value={note} onChange={e => setNote(e.target.value)} placeholder="Notes / example (optional)" style={{ flex: 1, minWidth: 180, padding: '7px 10px', border: '1px solid #ccc', borderRadius: 8, fontSize: 14 }} />
-                            <button disabled={busy} onClick={() => stamp(task)} style={{ ...sbtn, background: page.color === '#ffcb1f' ? '#543c2d' : page.color }}>Stamp it</button>
-                            <button onClick={() => { setEditing(null); setNote('') }} style={{ ...sbtn, background: '#999' }}>Cancel</button>
-                          </div>
-                        )}
-                      </div>
-                      {s || auto ? (
-                        <StampMark color={page.color === '#ffcb1f' ? '#c8a84e' : page.color} date={s ? s.stamped_at : null} by={s ? s.signed_by_name : 'Learning Zone'} onRemove={canStamp && s ? () => unstamp(task) : undefined} />
-                      ) : canStamp && !task.autoModules?.length ? (
-                        editing !== task.id && <button onClick={() => { setEditing(task.id); setNote('') }} style={{ ...sbtn, background: '#fff', color: '#543c2d', border: '1px dashed #c8a84e' }}><i className="ti ti-stamp" /> Stamp</button>
-                      ) : (
-                        <div style={{ width: 70, height: 70, borderRadius: '50%', border: '2px dashed #e0d6c8', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, color: '#c9bdae', textAlign: 'center' }}>{task.autoModules?.length ? 'auto' : ''}</div>
-                      )}
-                    </div>
-                  )
-                })}
               </div>
+              {on && ap.pages.map(page => renderPage(page))}
+              {on && ap.note && <div style={{ ...card, marginBottom: 16, fontSize: 14, fontWeight: 700, color: ap.color, textAlign: 'center' }}>{ap.note}</div>}
             </div>
           )
         })}

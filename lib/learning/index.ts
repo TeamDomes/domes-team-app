@@ -28,9 +28,34 @@ export const TRACKS: Track[] = [
     tagline: 'Store policies, SOPs, and refreshers for as long as you\'re here.',
     icon: 'ti-tools',
     color: '#f37029',
-    modules: ONTHEJOB_MODULES,
+    modules: ONTHEJOB_MODULES.filter(m => m.track === 'onthejob'),
+  },
+  {
+    id: 'leads',
+    title: 'Vault & Closing Training',
+    tagline: 'Unlocks when an Admin activates your Inventory Room, Inventory Audit, or Closing passport.',
+    icon: 'ti-key',
+    color: '#7b5ea7',
+    modules: ONTHEJOB_MODULES.filter(m => m.track === 'leads'),
   },
 ]
+
+/** Modules tied to an add-on passport are visible only when it's active for this person (Leads/Admins always see them). */
+export function canSeeModule(mod: LearningModule, role?: string, activePassports?: Set<string>): boolean {
+  if (!mod.passport) return true
+  if (role === 'Lead' || role === 'Admin') return true
+  return !!activePassports?.has(mod.passport)
+}
+
+export function visibleTracks(role?: string, activePassports?: Set<string>): Track[] {
+  return TRACKS
+    .map(t => ({ ...t, modules: t.modules.filter(m => canSeeModule(m, role, activePassports)) }))
+    .filter(t => t.modules.length > 0)
+}
+
+export function visibleModules(role?: string, activePassports?: Set<string>): LearningModule[] {
+  return visibleTracks(role, activePassports).flatMap(t => t.modules)
+}
 
 export const ALL_MODULES: LearningModule[] = TRACKS.flatMap(t => t.modules)
 

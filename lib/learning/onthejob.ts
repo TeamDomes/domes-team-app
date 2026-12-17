@@ -251,7 +251,8 @@ Once enrolled, eligibility is saved in our system — they **don't need to show 
 
   {
     id: 'oj-fulfillment',
-    track: 'onthejob',
+    track: 'leads',
+    passport: 'inventory-room',
     title: 'Fulfillment & Vault Procedures',
     minutes: 7,
     icon: 'ti-packages',
@@ -320,7 +321,8 @@ Questions? Ask Craig, Eric, or Jerome for a hands-on walkthrough.`,
 
   {
     id: 'oj-audit',
-    track: 'onthejob',
+    track: 'leads',
+    passport: 'inventory-audit',
     title: 'Daily Inventory Audits',
     minutes: 6,
     icon: 'ti-clipboard-check',
@@ -382,11 +384,11 @@ Fix what you can (move product to the right bin, finish a partial move) and upda
 
   {
     id: 'oj-closing',
-    track: 'onthejob',
+    track: 'leads',
+    passport: 'closing',
     title: 'Team Lead Closing SOP',
     minutes: 6,
     icon: 'ti-lock',
-    audience: 'Team Leads',
     summary: 'The nightly close after all registers are closed: lock up, drawers, tips, cash deposit, counts, cash room, and shutdown.',
     source: 'Team Lead Closing SOP Training Passport',
     sections: [
