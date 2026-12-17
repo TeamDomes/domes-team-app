@@ -5,8 +5,10 @@ import { useParams, useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import MoodWrapper from '@/components/MoodWrapper'
 import Lesson from '@/components/learning/Lesson'
-import { ALL_MODULES, getModule, getTrack, shuffle, PASS_PERCENT, type ProgressRow, type QuizQuestion } from '@/lib/learning'
-import { loadMe, loadLearnerData, type Me, type Ack } from '@/lib/learning/data'
+import { ALL_MODULES, getModule, getTrack, shuffle, moduleStatus, PASS_PERCENT, type ProgressRow, type QuizQuestion } from '@/lib/learning'
+import { loadMe, loadLearnerData, passedSet, type Me, type Ack } from '@/lib/learning/data'
+import { awardForQuiz, type Earned } from '@/lib/learning/rewards'
+import { POINTS } from '@/lib/points'
 import { HANDBOOK_PDF } from '@/lib/learning/handbook'
 
 type Phase = 'learn' | 'quiz' | 'result' | 'ack' | 'done'
@@ -32,6 +34,7 @@ export default function ModulePage() {
   const [typedName, setTypedName] = useState('')
   const [agree, setAgree] = useState(false)
   const [openedDoc, setOpenedDoc] = useState(false)
+  const [earned, setEarned] = useState<Earned[]>([])
 
   useEffect(() => {
     ;(async () => {
@@ -84,9 +87,19 @@ export default function ModulePage() {
       updated_at: now,
     }
     const { data: saved, error: pErr } = await supabase.from('learning_progress').upsert(next, { onConflict: 'team_member_id,module_id' }).select().single()
-    setSaving(false)
+    setEarned([])
     if (aErr || pErr || !saved) { setError('Your answers were graded but NOT saved: ' + (aErr?.message || pErr?.message || 'no row returned') + '. Tell a Lead.'); }
-    else setRow(saved as ProgressRow)
+    else {
+      setRow(saved as ProgressRow)
+      if (passed) {
+        try {
+          const d = await loadLearnerData(me.id)
+          const got = await awardForQuiz({ memberId: me.id, mod: mod!, pct, passed, before: row, wasDue: moduleStatus(mod!, row || undefined) === 'refresh', passedAfter: passedSet(d.progress) })
+          setEarned(got)
+        } catch (e: any) { setError('Quiz saved, but points could not be awarded: ' + e.message + '. Tell a Lead.') }
+      }
+    }
+    setSaving(false)
     setScore(pct); setPhase('result'); window.scrollTo(0, 0)
   }
 
@@ -117,6 +130,7 @@ export default function ModulePage() {
             <div>
               <h1 style={{ margin: 0, fontSize: 26, color: '#2b2118', lineHeight: 1.2 }}>{mod.title}</h1>
               <p style={{ margin: '4px 0 0', color: '#7a6a5c', fontSize: 13 }}>{mod.minutes} min · {mod.source}{mod.audience ? ` · ${mod.audience}` : ''}</p>
+              {!row?.passed_at && <p style={{ margin: '6px 0 0', fontSize: 13, color: '#a07800', fontWeight: 700 }}>Pass to earn {POINTS.LEARN_MODULE_PASS} DomeZapp points · +{POINTS.LEARN_PERFECT} for a perfect score</p>}
             </div>
           </div>
           {mod.track === 'handbook' && (
@@ -194,6 +208,13 @@ export default function ModulePage() {
             <div style={{ ...card, textAlign: 'center', marginBottom: 14, border: `3px solid ${passed ? '#3a7b3c' : '#f37029'}` }}>
               <div style={{ fontSize: 54, fontFamily: 'Cooper Black, serif', color: passed ? '#3a7b3c' : '#f37029' }}>{score}%</div>
               <h2 style={{ margin: '0 0 6px', color: '#2b2118' }}>{passed ? 'Passed! Nice work.' : 'Not quite — review and try again.'}</h2>
+              {earned.length > 0 && (
+                <div style={{ margin: '10px 0 14px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+                  {earned.map((e, i) => (
+                    <span key={i} style={{ background: '#ffcb1f', color: '#543c2d', borderRadius: 20, padding: '6px 16px', fontWeight: 700, fontFamily: 'Cooper Black, serif', fontSize: 16 }}>+{e.points} DomeZapp points · {e.label}</span>
+                  ))}
+                </div>
+              )}
               <p style={{ margin: 0, color: '#7a6a5c' }}>{passed ? (mod.acknowledgment && !ackSigned ? 'One more step: sign the acknowledgment below.' : 'This module is complete.') : `You need ${PASS_PERCENT}% to pass. Check the explanations below.`}</p>
             </div>
             {questions.map((q, qi) => {

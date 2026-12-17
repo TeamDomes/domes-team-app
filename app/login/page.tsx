@@ -59,7 +59,7 @@ export default function LoginPage() {
           style={{ width: 220, objectFit: 'contain', margin: '0 auto 8px', display: 'block', borderRadius: 0 }}
         />
         <p style={{ fontFamily: 'Hanley Script, Cooper Light, serif', color: '#543c2d', fontSize: '20px', margin: '0 0 28px' }}>
-          Team App
+          DomeZapp
         </p>
 
         {mode === 'login' ? (

@@ -71,9 +71,85 @@ This isn't about distrust — it's about doing our best work.`,
   },
 
   {
+    id: 'oj-etiquette',
+    track: 'onthejob',
+    title: "Retail Etiquette: Do's & Don'ts",
+    minutes: 5,
+    icon: 'ti-mood-smile',
+    summary: 'How we carry ourselves on the floor: posture, facing the door, greeting, the counter, and what customers notice.',
+    source: 'Domes store standards',
+    sections: [
+      {
+        heading: 'Face the door',
+        body: `**Whenever you can, stand facing the front door.**
+
+- **Safety:** you see who's coming in, how they're acting, and anything that looks off — before it's at the counter.
+- **Politeness:** customers are greeted by a face, not a back. It tells people we're glad they're here.
+- Restocking, cleaning, or chatting with a teammate? Position yourself so you can still see the door.
+- **Don't huddle** with coworkers with your backs to the floor.`,
+      },
+      {
+        heading: 'The counter is not furniture',
+        body: `- **Never put your feet up on the counter.**
+- **Never sit on the counter.**
+- Don't lean or sprawl across it, or rest your head on it.
+- **Nothing personal on the counter:** no phones, bags, keys, food, or drinks. Keep a water bottle in the designated spot, closed.
+- **No eating on the sales floor** — eat in the break area on your break. Gum: no visible chewing or popping.
+- Downtime? Grab the cleaning list. A clean counter is part of the experience.`,
+      },
+      {
+        heading: 'Body language',
+        body: `Customers read you before you say a word.
+
+- **Stand up straight.** Hands out of your pockets, arms uncrossed.
+- **No earbuds or headphones** on the floor — not even one.
+- **Look up and look alive.** Staring at a screen or the floor reads as "don't bother me."
+- Smile. It's free and it works.`,
+      },
+      {
+        heading: 'Greet, acknowledge, thank',
+        body: `- **Greet every customer** as they walk in — eye contact, a smile, "Hi, welcome to Domes!"
+- **Busy with someone else?** Still acknowledge the next person: *"Hi! I'll be right with you."* Nobody should stand there wondering if they've been seen.
+- **Don't make a customer wait** while you finish a non-urgent task. Customers come first.
+- Say **please** and **thank you**. Always say goodbye: *"Thanks for coming in — have a great night!"*
+- **Answering the phone:** *"Thanks for calling Domes Dispensary, this is ___. How can I help?"* Never just "Hello?"`,
+      },
+      {
+        heading: 'What customers can hear',
+        body: `The floor is a stage. Assume every customer hears everything.
+
+- **No gossip** and no complaining — about customers, coworkers, shifts, or management — on the floor.
+- **Don't comment on someone's purchase** ("Whoa, that's a lot!"). No judgment, ever.
+- Keep swearing and personal stories out of earshot.
+- **Don't talk about getting high** or how high you were last night. It undermines trust.
+- Keep conversations with teammates short when customers are around, and include customers rather than talking over them.`,
+      },
+      {
+        heading: 'Your workstation',
+        body: `Browser access is open on your workstation **because we trust you.**
+
+- **Workstations are for work purposes only.**
+- Appropriate uses: **Slack, DomeZapp, the Domes website, and research on brands we carry.**
+- Not appropriate: social media, streaming, shopping, games, or personal browsing — even when it's slow.
+
+> Covered elsewhere and still true on the floor: phones on breaks only, never leave the floor uncovered, on time means clocked in and ready, and when a customer's upset, get your Lead.`,
+      },
+    ],
+    quiz: [
+      { q: 'Why do we try to stay facing the front door?', options: ['It\'s better lighting', 'For safety and so customers are greeted by a face, not a back', 'So we can watch the parking lot for friends', 'It doesn\'t matter where you face'], answer: 1, why: 'Facing the door lets you see who\'s coming in (safety) and greet them (politeness).' },
+      { q: 'It\'s slow. Where can you rest your feet?', options: ['On the counter', 'On the display case', 'On the floor — feet never go on the counter, and never sit on it', 'On a customer stool on the counter'], answer: 2, why: 'Never put your feet up on the counter and never sit on the counter.' },
+      { q: 'You\'re helping a customer and someone else walks in. What do you do?', options: ['Ignore them until you\'re done', 'Acknowledge them right away: "Hi! I\'ll be right with you."', 'Wave them to the kiosk without speaking', 'Ask your current customer to hurry'], answer: 1, why: 'Every customer should be acknowledged so they know they\'ve been seen.' },
+      { q: 'A customer buys a lot of flower. A teammate jokes "Big weekend, huh?" in front of them. This is…', options: ['Good rapport', 'Not OK — never comment on or judge someone\'s purchase', 'Fine if they laugh', 'Required upselling'], answer: 1, why: 'No judgment, ever. Don\'t comment on what someone buys.' },
+      { q: 'Which is OK on the sales floor?', options: ['One earbud in, low volume', 'Eating a snack behind the register', 'Standing up straight, hands out of pockets, facing the door', 'Your phone face-down on the counter'], answer: 2, why: 'No earbuds, no eating on the floor, nothing personal on the counter. Good posture and facing the door are the standard.' },
+      { q: 'It\'s slow. Which is an appropriate use of the workstation browser?', options: ['Scrolling Instagram', 'Researching a brand we carry', 'Online shopping', 'Watching YouTube'], answer: 1, why: 'Workstations are for work: Slack, DomeZapp, the Domes website, and research on brands we carry.' },
+      { q: 'How should you answer the store phone?', options: ['"Hello?"', '"Yeah?"', '"Thanks for calling Domes Dispensary, this is ___. How can I help?"', 'Let it ring if you\'re busy'], answer: 2, why: 'Answer with the store name, your name, and an offer to help.' },
+    ],
+  },
+
+  {
     id: 'oj-team-app',
     track: 'onthejob',
-    title: 'The Domes Team App & BINGO',
+    title: 'DomeZapp & BINGO',
     minutes: 5,
     icon: 'ti-trophy',
     summary: 'What this app does and doesn\'t do, who sees your data, how points work, and when points are forfeited.',
@@ -81,7 +157,7 @@ This isn't about distrust — it's about doing our best work.`,
     sections: [
       {
         heading: 'What the app is',
-        body: `The Domes Team App is a **motivational** tool to recognize and reward your contributions. It:
+        body: `**DomeZapp** (officially, the Domes Team App) is a **motivational** tool to recognize and reward your contributions. It:
 - shows weekly performance metrics (sales per hour, average basket, upsell %, etc.) from Dutchie reports
 - runs leaderboards and **BINGO**-style achievements tied to our performance standards
 - shares product summaries and talking points for new inventory
@@ -107,7 +183,7 @@ Points already credited to AIQ before you leave are not affected. Domes may modi
       },
     ],
     quiz: [
-      { q: 'Where do your Team App points end up?', options: ['On a gift card', 'Your AIQ Loyalty account', 'Your paycheck', 'Nowhere'], answer: 1, why: 'Points earned through the app are credited to the employee\'s AIQ Loyalty account.' },
+      { q: 'Where do your DomeZapp points end up?', options: ['On a gift card', 'Your AIQ Loyalty account', 'Your paycheck', 'Nowhere'], answer: 1, why: 'Points earned through the app are credited to the employee\'s AIQ Loyalty account.' },
       { q: 'When are uncredited points forfeited?', options: ['Every month', 'If you resign without 2 weeks\' written notice or are terminated for cause', 'If you take PTO', 'Never'], answer: 1, why: 'Forfeiture applies to voluntary resignation without two weeks\' written notice and termination for cause.' },
       { q: 'Can a teammate see your exact sales dollars on the leaderboard?', options: ['Yes', 'No — teammates see names and rankings, not raw sales figures', 'Only Leads can', 'Only on Mondays'], answer: 1, why: 'Team members see the public leaderboard (names and ranking only, not raw sales figures).' },
       { q: 'Are you expected to use the app on your day off?', options: ['Yes, to keep up your streak', 'No — only during scheduled paid shifts', 'Only for BINGO', 'Only for Trivia'], answer: 1, why: 'Employees are not expected or required to access the app during off-hours, days off, or leave.' },

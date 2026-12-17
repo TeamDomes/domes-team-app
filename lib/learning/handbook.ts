@@ -325,7 +325,7 @@ Domes may adjust schedules based on business needs.`,
       {
         heading: 'Leaving Domes',
         refs: [{ label: '§5.7–5.8 Resignation, Verification', page: 19 }],
-        body: `**Resigning:** please give **at least two weeks' notice, in writing.** It gives the team time to cover your shifts. (Your PTO payout and Team App points depend on it — see Benefits and the Team App module.)
+        body: `**Resigning:** please give **at least two weeks' notice, in writing.** It gives the team time to cover your shifts. (Your PTO payout and DomeZapp points depend on it — see Benefits and the DomeZapp module.)
 
 Voluntary termination also includes being absent **more than two consecutive workdays without notice** or not returning after an approved leave.
 

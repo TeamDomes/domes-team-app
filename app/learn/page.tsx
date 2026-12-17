@@ -5,6 +5,9 @@ import { useRouter } from 'next/navigation'
 import MoodWrapper from '@/components/MoodWrapper'
 import { TRACKS, moduleStatus, refreshDueDate, PASS_PERCENT, type ProgressRow } from '@/lib/learning'
 import { HANDBOOK_PDF } from '@/lib/learning/handbook'
+import { supabase } from '@/lib/supabase'
+import { POINTS } from '@/lib/points'
+import { loadLearnPoints, levelFor, badgesFor, LEVELS, type LearnPointRow } from '@/lib/learning/rewards'
 import { loadMe, loadLearnerData, passedSet, passportCount, isTrainer, type Me, type Ack, type Stamp } from '@/lib/learning/data'
 
 const card: React.CSSProperties = { background: 'rgba(255,255,255,0.95)', borderRadius: 16, padding: 20, boxShadow: '0 2px 10px rgba(0,0,0,0.08)' }
@@ -17,6 +20,8 @@ export default function LearningZone() {
   const [acks, setAcks] = useState<Ack[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [lp, setLp] = useState<LearnPointRow[]>([])
+  const [names, setNames] = useState<Record<string, string>>({})
 
   useEffect(() => {
     ;(async () => {
@@ -26,6 +31,11 @@ export default function LearningZone() {
       try {
         const d = await loadLearnerData(m.id)
         setProgress(d.progress); setStamps(d.stamps); setAcks(d.acks)
+        const [pts, team] = await Promise.all([loadLearnPoints(), supabase.from('team').select('id, full_name, first_name, is_active')])
+        setLp(pts)
+        const n: Record<string, string> = {}
+        for (const t of (team.data || []) as any[]) if (t.is_active !== false) n[t.id] = t.first_name || t.full_name
+        setNames(n)
       } catch (e: any) { setError(e.message) }
       setLoading(false)
     })()
@@ -39,6 +49,14 @@ export default function LearningZone() {
   const allModules = TRACKS.flatMap(t => t.modules)
   const refreshDue = allModules.filter(m => moduleStatus(m, byId.get(m.id)) === 'refresh')
   const nextUp = allModules.find(m => moduleStatus(m, byId.get(m.id)) !== 'passed')
+  const myPts = lp.filter(p => p.team_member_id === me?.id)
+  const myTotal = myPts.reduce((a, p) => a + p.points, 0)
+  const lvl = levelFor(myTotal)
+  const badges = badgesFor(passed, progress, myPts)
+  const totals = new Map<string, number>()
+  for (const p of lp) if (names[p.team_member_id]) totals.set(p.team_member_id, (totals.get(p.team_member_id) || 0) + p.points)
+  const board = [...totals.entries()].sort((a, b) => b[1] - a[1])
+  const myRank = board.findIndex(([id]) => id === me?.id) + 1
 
   return (
     <MoodWrapper>
@@ -68,6 +86,43 @@ export default function LearningZone() {
             {refreshDue.map((m, i) => <span key={m.id}>{i > 0 && ', '}<a href={`/learn/${m.id}`} style={{ color: '#543c2d' }}>{m.title}</a></span>)}
           </div>
         )}
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, marginBottom: 18 }}>
+          <div style={card}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <div style={{ width: 58, height: 58, borderRadius: '50%', background: '#3a7b3c', color: '#ffcb1f', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <i className={`ti ${lvl.icon}`} style={{ fontSize: 30 }} />
+              </div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 11, letterSpacing: 2, textTransform: 'uppercase', color: '#999' }}>Level {LEVELS.findIndex(l => l.name === lvl.name) + 1}</div>
+                <div style={{ fontFamily: 'Cooper Black, serif', fontSize: 24, color: '#2b2118' }}>{lvl.name}</div>
+                <div style={{ fontSize: 13, color: '#7a6a5c' }}><strong style={{ color: '#a07800' }}>{myTotal.toLocaleString()}</strong> learning points{lvl.next ? ` · ${(lvl.next.min - myTotal).toLocaleString()} to ${lvl.next.name}` : ' · top level!'}</div>
+              </div>
+            </div>
+            <div style={{ height: 8, background: '#eee6da', borderRadius: 4, overflow: 'hidden', marginTop: 12 }}>
+              <div style={{ width: `${lvl.pct}%`, height: '100%', background: '#ffcb1f' }} />
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
+              {badges.map(b => (
+                <div key={b.id} title={`${b.name}: ${b.desc}`} style={{ width: 44, height: 44, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: b.earned ? b.color : '#f0ebe3', color: b.earned ? '#fff' : '#c9bdae', border: b.earned ? 'none' : '1px dashed #d8cfc2' }}>
+                  <i className={`ti ${b.icon}`} style={{ fontSize: 22 }} />
+                </div>
+              ))}
+            </div>
+            <p style={{ margin: '10px 0 0', fontSize: 12, color: '#999' }}>Earn {POINTS.LEARN_MODULE_PASS} DomeZapp points per module, +{POINTS.LEARN_PERFECT} for 100%, +{POINTS.LEARN_TRACK_COMPLETE} for finishing a section. Hover a badge to see how to earn it.</p>
+          </div>
+          <div style={card}>
+            <h3 style={{ margin: '0 0 10px', color: '#543c2d', fontSize: 18 }}><i className="ti ti-trophy" style={{ color: '#ffcb1f' }} /> Top Learners</h3>
+            {board.length === 0 && <p style={{ fontSize: 14, color: '#999', margin: 0 }}>No one on the board yet. Be first!</p>}
+            {board.slice(0, 5).map(([id, pts], i) => (
+              <div key={id} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px dotted #eee', fontSize: 15, fontWeight: id === me?.id ? 700 : 400, color: id === me?.id ? '#3a7b3c' : '#3d3229' }}>
+                <span><span style={{ fontFamily: 'Cooper Black, serif', color: ['#c8a84e', '#9e9e9e', '#b87333'][i] || '#bbb', marginRight: 8 }}>{i + 1}</span>{names[id]}</span>
+                <span>{pts.toLocaleString()}</span>
+              </div>
+            ))}
+            {myRank > 5 && <div style={{ fontSize: 14, color: '#3a7b3c', fontWeight: 700, marginTop: 8 }}>You: #{myRank} · {myTotal.toLocaleString()}</div>}
+          </div>
+        </div>
 
         <a href="/learn/passport" style={{ textDecoration: 'none' }}>
           <div style={{ ...card, display: 'flex', alignItems: 'center', gap: 18, marginBottom: 18, border: '2px dashed #c8a84e', background: '#fdf8ea' }}>
@@ -105,7 +160,7 @@ export default function LearningZone() {
                   const badge = st === 'passed' ? { t: `✓ ${row?.best_score}%`, bg: '#e6f2e6', c: '#3a7b3c' }
                     : st === 'refresh' ? { t: 'Refresh due', bg: '#fff0e6', c: '#f37029' }
                     : st === 'started' ? { t: 'Try again', bg: '#fff7e0', c: '#a07800' }
-                    : { t: `${m.minutes} min`, bg: '#f2eee8', c: '#7a6a5c' }
+                    : { t: `${m.minutes} min · +${POINTS.LEARN_MODULE_PASS} pts`, bg: '#f2eee8', c: '#7a6a5c' }
                   return (
                     <a key={m.id} href={`/learn/${m.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
                       <div style={{ border: '1px solid #ece4d8', borderRadius: 12, padding: '12px 14px', height: '100%', boxSizing: 'border-box', background: st === 'passed' ? '#fbfdfb' : '#fff', display: 'flex', gap: 10 }}>

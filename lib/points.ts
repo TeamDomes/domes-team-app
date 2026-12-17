@@ -17,10 +17,15 @@ export const POINTS = {
   BINGO_GOOGLE_REVIEW: 0,  // O square marked but no separate points — 250 comes from Wall of Love
   BINGO_SQUARE: 15,       // all other squares
   BINGO_WIN: 1500,         // winning BINGO
+  // Learning Zone
+  LEARN_MODULE_PASS: 50,    // first time passing a module
+  LEARN_PERFECT: 25,        // first 100% on a module
+  LEARN_TRACK_COMPLETE: 150, // finishing every module in a track
+  LEARN_REFRESHER: 50,      // re-passing a yearly refresher when it comes due
 }
 
 // Activities exempt from weekly cap (budtenders)
-const CAP_EXEMPT = ['bingo_win', 'bingo_square', 'bingo_on_time', 'bingo_drawer', 'bingo_google_review', 'google_review_mention', 'points_adjustment']
+const CAP_EXEMPT = ['bingo_win', 'bingo_square', 'bingo_on_time', 'bingo_drawer', 'bingo_google_review', 'google_review_mention', 'points_adjustment', 'learn_module', 'learn_perfect', 'learn_track', 'learn_refresher']
 
 // Weekly cap for budtender game points
 const BUDTENDER_WEEKLY_CAP = 500
