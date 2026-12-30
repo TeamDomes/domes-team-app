@@ -223,20 +223,38 @@ export default function Dashboard() {
           0%, 100% { box-shadow: 0 0 0 0 rgba(200,168,78,0.4); }
           50% { box-shadow: 0 0 20px 8px rgba(200,168,78,0.15); }
         }
+        /* Phones: inline styles below are the desktop layout, so these need !important */
+        @media (max-width: 640px) {
+          .dash-page { padding: 14px !important; }
+          .dash-header h1 { font-size: 19px !important; }
+          .dash-header button { white-space: nowrap; padding: 8px 10px !important; }
+          .dash-points { flex-direction: column; align-items: stretch !important; gap: 12px; }
+          .dash-points-next { text-align: left !important; }
+          .dash-points-bar { width: 100% !important; }
+          .dash-admin-links { gap: 8px !important; margin-top: 12px !important; }
+          .dash-admin-links a { font-size: 13px !important; }
+          .dash-leaders { grid-template-columns: 1fr !important; }
+          .dash-tiles .tile-hover {
+            flex-direction: column !important; align-items: flex-start !important;
+            padding: 14px !important; gap: 8px !important; min-width: 0;
+          }
+          .dash-tiles .tile-label { font-size: 15px !important; }
+          .dash-tiles .tile-desc { display: none; }
+        }
       `}</style>
 
       {/* ── Theme background ── */}
       <div style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none', ...moodBackground(activeMood) }} />
 
       {/* ── Content ── */}
-      <div style={{ position: 'relative', zIndex: 3, padding: 20 }}>
+      <div className="dash-page" style={{ position: 'relative', zIndex: 3, padding: 20 }}>
         <div style={{ maxWidth: 960, margin: '0 auto' }}>
 
           {/* Header */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+          <div className="dash-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 20 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               <div style={{
-                width: 48, height: 48, borderRadius: '50%', background: 'rgba(255,255,255,0.9)',
+                width: 48, height: 48, flexShrink: 0, borderRadius: '50%', background: 'rgba(255,255,255,0.9)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 border: '2px solid rgba(200,168,78,0.5)', overflow: 'hidden',
               }}>
@@ -324,7 +342,7 @@ export default function Dashboard() {
           ))}
 
           {/* Points strip */}
-          <div style={{
+          <div className="dash-points" style={{
             margin: '0 0 16px', padding: '18px 22px',
             background: '#f4e6b4', borderRadius: 14,
             border: '1px solid rgba(200,168,78,0.4)',
@@ -336,13 +354,13 @@ export default function Dashboard() {
               <a href="/points-guide" style={{ fontSize: 13, color: '#543c2d', textDecoration: 'none', borderBottom: '1px dashed #543c2d' }}>points</a>
               <span style={{ fontSize: 11, color: '#888', marginLeft: 4 }}>+{weekPoints} this week</span>
             </div>
-            <div style={{ textAlign: 'right' }}>
+            <div className="dash-points-next" style={{ textAlign: 'right' }}>
               <p style={{ margin: 0, fontSize: 11, color: '#888' }}>Next: {tierLabel}{nextTier ? ` at ${nextTier}` : ''}</p>
-              <div style={{ width: 130, height: 5, background: 'rgba(0,0,0,0.1)', borderRadius: 4, marginTop: 5 }}>
+              <div className="dash-points-bar" style={{ width: 130, height: 5, background: 'rgba(0,0,0,0.1)', borderRadius: 4, marginTop: 5 }}>
                 <div style={{ width: progress + '%', height: '100%', background: 'linear-gradient(90deg, #c8a84e, #e0bc50)', borderRadius: 4 }} />
               </div>
               {(role === 'Admin' || role === 'Lead') && (
-                <div style={{ marginTop: 6, display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                <div className="dash-admin-links" style={{ marginTop: 6, display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                   <a href="/admin/points" style={{ color: '#3a7b3c', fontSize: 11, textDecoration: 'none' }}>Points Report</a>
                   <span style={{ color: '#ccc', fontSize: 11 }}>|</span>
                   <a href="/admin/stats-overview" style={{ color: '#3a7b3c', fontSize: 11, textDecoration: 'none' }}>Team Stats</a>
@@ -375,7 +393,7 @@ export default function Dashboard() {
                   Week ending {lbWeek ? new Date(lbWeek + 'T12:00:00').toLocaleDateString() : ''}
                 </span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
+              <div className="dash-leaders" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
                 {Object.entries(leaderboard).map(([label, rankings]) => {
                   const color = lbColors[label] || '#fff'
                   return (
@@ -435,7 +453,7 @@ export default function Dashboard() {
                 letterSpacing: 0.8,
                 textTransform: 'uppercase',
               }}>{section.title}</p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
+              <div className="dash-tiles" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
                 {section.items.map((item) => (
                   <button
                     key={item.href}
@@ -457,7 +475,7 @@ export default function Dashboard() {
                       opacity: 0.85,
                     }} aria-hidden="true" />
                     <div>
-                      <p style={{
+                      <p className="tile-label" style={{
                         margin: 0, fontFamily: 'TAY Bone Quixote, Cooper Black, serif', fontSize: 18,
                         color: item.text,
                       }}>{item.label}</p>

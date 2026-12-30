@@ -288,7 +288,7 @@ export default function StaffReviews() {
 
         {/* All Reviews */}
         <div>
-          <h2 style={{ fontFamily: 'Cooper Black, serif', fontSize: 18, margin: '0 0 16px', color: '#333' }}>
+          <h2 style={{ fontFamily: 'Cooper Black, serif', fontSize: 18, margin: '0 0 16px', color: '#fff', background: 'rgba(0,0,0,0.45)', padding: '4px 14px', borderRadius: 20, display: 'inline-block' }}>
             Team Reviews ({reviews.length})
           </h2>
 

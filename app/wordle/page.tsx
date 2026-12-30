@@ -247,7 +247,7 @@ export default function WordlePage() {
             const isGuessed = ri < guesses.length
             return (
               <div key={ri} style={{
-                display: 'flex', gap: 5,
+                display: 'flex', gap: 5, width: '100%', justifyContent: 'center',
                 animation: isCurrentRow && shake ? 'shake 0.3s' : undefined,
               }}>
                 {row.map((letter, ci) => {
@@ -265,7 +265,8 @@ export default function WordlePage() {
                   const size = Math.min(58, Math.floor((480 - (wordLen - 1) * 5) / wordLen))
                   return (
                     <div key={ci} style={{
-                      width: size, height: size,
+                      // Shrinks to fit phones; never larger than size
+                      flex: '1 1 0', minWidth: 0, maxWidth: size, aspectRatio: '1', boxSizing: 'border-box',
                       border: `2px solid ${borderColor}`,
                       borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center',
                       fontFamily: 'Cooper Black, serif', fontSize: size > 40 ? 24 : 18,
@@ -302,7 +303,7 @@ export default function WordlePage() {
         {/* Keyboard */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center' }}>
           {keyboard.map((row, ri) => (
-            <div key={ri} style={{ display: 'flex', gap: 4 }}>
+            <div key={ri} style={{ display: 'flex', gap: 4, width: '100%', justifyContent: 'center' }}>
               {row.map(key => {
                 const isSpecial = key === 'ENTER' || key === 'BACKSPACE'
                 const kc = keyColors[key]
@@ -318,8 +319,9 @@ export default function WordlePage() {
                     onClick={() => handleKey(key)}
                     style={{
                       background: bg, color: textColor, border: 'none',
-                      borderRadius: 6, padding: isSpecial ? '12px 10px' : '12px 0',
-                      width: isSpecial ? 65 : 36, height: 50,
+                      borderRadius: 6, padding: '12px 0',
+                      flex: isSpecial ? '1.6 1 0' : '1 1 0', minWidth: 0,
+                      maxWidth: isSpecial ? 65 : 36, height: 50,
                       fontFamily: 'Cooper Black, serif',
                       fontSize: isSpecial ? 10 : 16,
                       cursor: 'pointer', transition: 'all 0.15s',
