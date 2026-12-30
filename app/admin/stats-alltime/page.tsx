@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
+import { memberForTag } from '@/lib/names'
 
 export default function AllTimeStatsPage() {
   const [isAdmin, setIsAdmin] = useState(false)
@@ -98,9 +99,7 @@ export default function AllTimeStatsPage() {
     // Aggregate reviews
     ;(allReviews || []).forEach((r: any) => {
       ;(r.mentioned_staff || []).forEach((name: string) => {
-        const member = (teamData || []).find((t: any) =>
-          t.full_name.split(' ')[0].toLowerCase() === name.toLowerCase()
-        )
+        const member = memberForTag<any>(name, teamData || [])
         if (member && memberStats[member.id]) memberStats[member.id].reviewMentions++
       })
     })

@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import { awardPoints } from '@/lib/points'
+import { firstAndLastMatch } from '@/lib/names'
 
 function parseCSVLine(line: string): string[] {
   const result: string[] = []
@@ -38,6 +39,7 @@ function parseVariance(val: any): number {
 }
 
 function namesMatch(dbFirst: string, dbFull: string, report: string, aliases?: string[] | string | null): boolean {
+  if (firstAndLastMatch(dbFull, report)) return true
   const a = (dbFirst || dbFull.split(' ')[0]).toLowerCase()
   const b = report.split(' ')[0].toLowerCase()
   if (a === b || a.startsWith(b) || b.startsWith(a)) return true

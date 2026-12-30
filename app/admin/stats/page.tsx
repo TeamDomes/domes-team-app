@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { awardPoints } from '@/lib/points'
 import * as XLSX from 'xlsx'
+import { firstAndLastMatch } from '@/lib/names'
 
 const BIG_BASKET_THRESHOLD = 250
 
@@ -32,6 +33,10 @@ function findMember(reportName: string, team: any[]): any | null {
   // Try exact full_name match first
   for (const t of team) {
     if (t.full_name?.toLowerCase() === rLow) return t
+  }
+  // First name + last name/initial, so two people with the same first name don't get mixed up
+  for (const t of team) {
+    if (firstAndLastMatch(t.full_name || '', rLow)) return t
   }
   // Try first-name match (handles "Aud M.", "Craig P.", "Amanda Perez", etc.)
   const rFirst = rLow.split(/[\s.]/)[0]

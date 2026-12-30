@@ -4,6 +4,7 @@ import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import { awardPoints, POINTS } from '@/lib/points'
 import { MOODS, MOOD_KEYS, DEFAULT_MOOD, moodBackground, type MoodKey } from '@/lib/moods'
+import { goesBy } from '@/lib/names'
 
 /* ── nav sections with headers ── */
 const navSections = [
@@ -174,7 +175,7 @@ export default function Dashboard() {
     </div>
   )
 
-  const displayName = teamMember ? teamMember.full_name.split(' ')[0] : userEmail
+  const displayName = teamMember ? goesBy(teamMember) : userEmail
   const role = teamMember?.role || 'Admin'
   const type = teamMember?.type || ''
   const activeMood = MOODS[currentMood]

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
+import { memberForTag } from '@/lib/names'
 
 export default function StatsOverviewPage() {
   const [isAdmin, setIsAdmin] = useState(false)
@@ -67,13 +68,12 @@ export default function StatsOverviewPage() {
 
   // Build review counts per team member (this week + all-time)
   function getReviewCounts(memberId: string) {
-    const memberName = teamMap[memberId]?.full_name?.split(' ')[0]?.toLowerCase()
-    if (!memberName) return { week: 0, total: 0 }
+    if (!teamMap[memberId]) return { week: 0, total: 0 }
     let week = 0, total = 0
     const weekEnd = selectedWeek ? new Date(selectedWeek + 'T23:59:59') : null
     const weekStart = weekEnd ? new Date(weekEnd.getTime() - 6 * 24 * 60 * 60 * 1000) : null
     allReviews.forEach((r: any) => {
-      const mentioned = (r.mentioned_staff || []).some((n: string) => n.toLowerCase() === memberName)
+      const mentioned = (r.mentioned_staff || []).some((n: string) => memberForTag<any>(n, Object.values(teamMap))?.id === memberId)
       if (!mentioned) return
       total++
       if (weekStart && weekEnd && r.review_date) {
