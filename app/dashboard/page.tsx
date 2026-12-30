@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import { awardPoints, POINTS } from '@/lib/points'
-import { MOODS, MOOD_KEYS, DEFAULT_MOOD, type MoodKey } from '@/lib/moods'
+import { MOODS, MOOD_KEYS, DEFAULT_MOOD, moodBackground, type MoodKey } from '@/lib/moods'
 
 /* ── nav sections with headers ── */
 const navSections = [
@@ -29,36 +29,6 @@ const navSections = [
     { label: 'Wordle',        href: '/wordle',         icon: 'ti-vocabulary',       desc: 'Word puzzle',       bg: '#2d9e75', text: '#fff' },
   ]},
 ]
-
-/* ── scattered dome triangles (SVG) ── */
-function DomeTriangles() {
-  return (
-    <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 1 }}>
-      {/* gold clusters */}
-      <polygon points="80,40 105,80 55,80"   fill="#c8a84e" opacity="0.18" transform="rotate(10,80,60)"/>
-      <polygon points="820,90 850,140 790,140" fill="#c8a84e" opacity="0.14" transform="rotate(-20,820,115)"/>
-      <polygon points="700,500 730,545 670,545" fill="#d4a830" opacity="0.12" transform="rotate(35,700,520)"/>
-      <polygon points="150,650 175,690 125,690" fill="#c8a84e" opacity="0.15" transform="rotate(-15,150,670)"/>
-      {/* teal */}
-      <polygon points="900,300 925,340 875,340" fill="#34d399" opacity="0.10" transform="rotate(25,900,320)"/>
-      <polygon points="50,380 72,415 28,415"   fill="#2d9e75" opacity="0.09" transform="rotate(-30,50,398)"/>
-      <polygon points="500,100 522,135 478,135" fill="#34d399" opacity="0.08" transform="rotate(15,500,118)"/>
-      {/* purple */}
-      <polygon points="780,400 802,435 758,435" fill="#a855f7" opacity="0.09" transform="rotate(40,780,418)"/>
-      <polygon points="300,50 318,80 282,80"    fill="#c084fc" opacity="0.10" transform="rotate(-10,300,65)"/>
-      <polygon points="600,700 622,735 578,735" fill="#a855f7" opacity="0.08" transform="rotate(20,600,718)"/>
-      {/* small accents */}
-      <polygon points="200,200 212,218 188,218" fill="#c8a84e" opacity="0.15" transform="rotate(5,200,209)"/>
-      <polygon points="650,250 662,268 638,268" fill="#e84593" opacity="0.08" transform="rotate(-25,650,259)"/>
-      <polygon points="400,450 412,468 388,468" fill="#34d399" opacity="0.10" transform="rotate(30,400,459)"/>
-      <polygon points="100,550 112,568 88,568"  fill="#c084fc" opacity="0.09" transform="rotate(-40,100,559)"/>
-      <polygon points="850,600 862,618 838,618" fill="#c8a84e" opacity="0.12" transform="rotate(15,850,609)"/>
-      {/* dome arc at top */}
-      <path d="M200,20 Q480,-30 760,20" stroke="#c8a84e" strokeWidth="1.5" fill="none" opacity="0.12"/>
-      <path d="M240,30 Q480,-10 720,30" stroke="#c8a84e" strokeWidth="1" fill="none" opacity="0.08"/>
-    </svg>
-  )
-}
 
 export default function Dashboard() {
   const [userEmail, setUserEmail] = useState('')
@@ -208,9 +178,8 @@ export default function Dashboard() {
   const role = teamMember?.role || 'Admin'
   const type = teamMember?.type || ''
   const activeMood = MOODS[currentMood]
-  const isHerb = currentMood === 'herb'
-  const headerColor = isHerb ? '#fff' : activeMood.textColor
-  const headerMuted = isHerb ? 'rgba(255,255,255,0.4)' : activeMood.mutedColor
+  const headerColor = activeMood.textColor
+  const headerMuted = activeMood.mutedColor
   const btnBg = 'rgba(255,255,255,0.92)'
   const btnBorder = 'rgba(0,0,0,0.12)'
   const btnText = '#333'
@@ -256,24 +225,8 @@ export default function Dashboard() {
         }
       `}</style>
 
-      {/* ── Wallpaper background ── */}
-      <div style={{ position: 'fixed', inset: 0, zIndex: 0, background: activeMood.bg }} />
-      <div style={{
-        position: 'fixed', inset: 0, zIndex: 1,
-        backgroundImage: `url(${activeMood.wallpaper})`,
-        backgroundSize: currentMood === 'herb' ? '340px' : (activeMood.wallpaperSize || '400px'),
-        backgroundRepeat: 'repeat',
-        backgroundPosition: activeMood.wallpaperPosition || '0 0',
-        opacity: currentMood === 'herb' ? 0.45 : 0.40,
-        filter: currentMood === 'herb' ? 'saturate(1.2) brightness(1.1)' : 'saturate(1.4) brightness(1.05)',
-      }} />
-
-      {/* ── Dome triangles overlay (herb only) ── */}
-      {currentMood === 'herb' && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 2, pointerEvents: 'none' }}>
-          <DomeTriangles />
-        </div>
-      )}
+      {/* ── Theme background ── */}
+      <div style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none', ...moodBackground(activeMood) }} />
 
       {/* ── Content ── */}
       <div style={{ position: 'relative', zIndex: 3, padding: 20 }}>
@@ -301,7 +254,7 @@ export default function Dashboard() {
                 background: btnBg, border: `0.5px solid ${btnBorder}`,
                 color: btnText, padding: '7px 12px', borderRadius: 8, fontSize: 12, cursor: 'pointer',
                 fontFamily: 'Cooper Light, system-ui, sans-serif',
-              }}>{activeMood.emoji} Mood</button>
+              }}><i className="ti ti-palette" aria-hidden="true" /> Theme</button>
               <button onClick={handleSignOut} style={{
                 background: btnBg, border: `0.5px solid ${btnBorder}`,
                 color: btnText, padding: '7px 16px', borderRadius: 8, fontSize: 12, cursor: 'pointer',
@@ -310,24 +263,23 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {/* Mood Picker */}
+          {/* Theme Picker */}
           {showMoodPicker && (
             <div style={{
-              background: isHerb ? 'rgba(20,40,32,0.95)' : 'rgba(255,255,255,0.95)',
-              borderRadius: 14, padding: 20, marginBottom: 16,
-              backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
-              border: isHerb ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.08)',
+              background: '#fff', borderRadius: 14, padding: 20, marginBottom: 16,
+              border: '1px solid rgba(84,60,45,0.15)', boxShadow: '0 4px 15px rgba(0,0,0,0.15)',
             }}>
-              <p style={{ margin: '0 0 12px', fontSize: 11, fontWeight: 700, color: isHerb ? 'rgba(255,255,255,0.5)' : '#888', letterSpacing: 1.5, textTransform: 'uppercase' as const }}>
-                Current Mood
+              <p style={{ margin: '0 0 12px', fontSize: 14, color: '#543c2d', fontFamily: 'Cooper Black, serif' }}>
+                Pick your background
               </p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
                 {MOOD_KEYS.map(key => {
                   const mood = MOODS[key]
                   const isActive = key === currentMood
                   return (
                     <button
                       key={key}
+                      aria-pressed={isActive}
                       onClick={async () => {
                         setCurrentMood(key)
                         setShowMoodPicker(false)
@@ -336,18 +288,17 @@ export default function Dashboard() {
                         }
                       }}
                       style={{
-                        background: isActive ? mood.accent : mood.bg,
-                        border: isActive ? `2px solid ${mood.accent}` : '2px solid transparent',
-                        borderRadius: 10, padding: '12px 8px', cursor: 'pointer',
-                        textAlign: 'center', transition: 'transform 0.15s',
+                        background: '#fff', padding: 0, borderRadius: 10, overflow: 'hidden', cursor: 'pointer',
+                        border: `3px solid ${isActive ? '#f37029' : 'rgba(84,60,45,0.15)'}`,
                       }}
                     >
-                      <span style={{ fontSize: 24, display: 'block', marginBottom: 4 }}>{mood.emoji}</span>
                       <span style={{
-                        fontSize: 11, fontFamily: 'TAY Bone Quixote, Cooper Black, serif',
-                        color: isActive ? 'rgba(255,255,255,0.85)' : mood.mutedColor,
-                        display: 'block', marginTop: 3,
-                      }}>{mood.tagline}</span>
+                        display: 'block', height: 72, ...moodBackground(mood),
+                        backgroundSize: mood.imageRepeat === 'repeat' ? '192px auto' : 'cover',
+                      }} />
+                      <span style={{ display: 'block', padding: '8px 4px', fontSize: 13, color: '#543c2d', fontFamily: 'Cooper Light, system-ui, sans-serif' }}>
+                        {mood.label}
+                      </span>
                     </button>
                   )
                 })}

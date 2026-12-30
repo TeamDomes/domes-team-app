@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { supabase } from '@/lib/supabase'
-import { MOODS, DEFAULT_MOOD, type MoodKey } from '@/lib/moods'
+import { MOODS, DEFAULT_MOOD, moodBackground, type MoodKey } from '@/lib/moods'
 
 export default function MoodWrapper({ children }: { children: ReactNode }) {
   const [mood, setMood] = useState(MOODS[DEFAULT_MOOD])
@@ -22,23 +22,11 @@ export default function MoodWrapper({ children }: { children: ReactNode }) {
   return (
     <div style={{
       minHeight: '100vh',
-      background: mood.bgGradient,
       fontFamily: 'Cooper Light, system-ui, sans-serif',
-    }}>
-      {mood.wallpaper && (
-        <div style={{
-          position: 'fixed',
-          inset: 0,
-          zIndex: 0,
-          pointerEvents: 'none',
-          backgroundImage: `url(${mood.wallpaper})`,
-          backgroundSize: mood.wallpaperSize || '400px',
-          backgroundRepeat: 'repeat',
-          backgroundPosition: mood.wallpaperPosition || '0 0',
-          opacity: 0.40,
-          filter: mood.key !== 'herb' ? 'saturate(1.4) brightness(1.05)' : undefined,
-        }} />
-      )}
+      // For text that sits directly on the background instead of on a card
+      '--theme-text': mood.textColor,
+    } as CSSProperties}>
+      <div style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none', ...moodBackground(mood) }} />
       <div style={{ position: 'relative', zIndex: 1 }}>
         {children}
       </div>

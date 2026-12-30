@@ -175,10 +175,10 @@ export default function QuestionnairePage() {
           }}>{'←'} Dashboard</a>
         </div>
 
-        <h1 style={{ fontFamily: 'Cooper Black, serif', color: '#3a7b3c', fontSize: 28, margin: '8px 0 0' }}>
+        <h1 style={{ fontFamily: 'Cooper Black, serif', color: '#f37029', fontSize: 28, margin: '8px 0 0' }}>
           Get to Know You
         </h1>
-        <p style={{ color: '#543c2d', marginBottom: 24, fontSize: 15 }}>
+        <p style={{ color: 'var(--theme-text)', marginBottom: 24, fontSize: 15 }}>
           Help your teammates get to know you! Fill out at least 4 of these and your answers will become trivia questions for the team. No wrong answers here (except boring ones).
         </p>
 

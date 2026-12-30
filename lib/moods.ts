@@ -1,128 +1,91 @@
-export type MoodKey = 'herb' | 'bunny' | 'cat' | 'hound' | 'lion' | 'elephant' | 'owl' | 'aquatic'
+// Background themes for DomeZapp. (Called "moods" in the code and in team.current_mood
+// for historical reasons.) Anyone whose saved mood no longer exists gets DEFAULT_MOOD.
+export type MoodKey = 'mountains' | 'dome' | 'golden' | 'sage' | 'evergreen' | 'night'
 
 export interface Mood {
   key: MoodKey
   label: string
-  emoji: string
-  tagline: string
-  wallpaper: string
-  wallpaperPosition?: string
-  wallpaperSize?: string
   bg: string
-  bgGradient: string
+  /** CSS background-image layered over bg */
+  image: string
+  imageSize: string
+  imagePosition: string
+  imageRepeat: string
   textColor: string
   mutedColor: string
-  cardBg: string
   accent: string
 }
 
+/**
+ * The triangle lattice from the Domes logo as a repeating tile.
+ * `accents` colors a few individual triangles, as [row, column, color].
+ */
+function domePattern(fill: string, accents: [number, number, string][] = []): string {
+  const side = 64
+  const height = 56
+  const cols = 6
+  const rows = 6
+  const accentAt = new Map(accents.map(([r, c, color]) => [`${r},${c}`, color]))
+  let shapes = ''
+  for (let r = 0; r < rows; r++) {
+    const offset = r % 2 ? side / 2 : 0
+    // The extra column on odd rows wraps the triangle that crosses the tile edge
+    for (let c = r % 2 ? -1 : 0; c < cols; c++) {
+      const color = accentAt.get(`${r},${(c + cols) % cols}`) || fill
+      const x = c * side + offset
+      const y = r * height
+      shapes += `<path d="M${x + side / 2} ${y + 1.5}L${x + side - 1.5} ${y + height - 1}H${x + 1.5}Z" fill="${color}"/>`
+    }
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${cols * side}" height="${rows * height}">${shapes}</svg>`
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+}
+
+const TILE = { imageSize: 'auto', imagePosition: '50% 0', imageRepeat: 'repeat' }
+const LIGHT = { textColor: '#543c2d', mutedColor: '#7a6552' }
+const DARK = { textColor: '#ffffff', mutedColor: 'rgba(255,255,255,0.75)' }
+
 export const MOODS: Record<MoodKey, Mood> = {
-  herb: {
-    key: 'herb',
-    label: 'Lovin the Herb',
-    emoji: '\u{1F33F}',
-    tagline: 'The Classic Domes Vibe',
-    wallpaper: '/images/cannabis-botanical.png',
-    bg: '#2a4a3f',
-    bgGradient: 'linear-gradient(135deg, #2a4a3f 0%, #1e3a30 50%, #2e5244 100%)',
-    textColor: '#ffffff',
-    mutedColor: 'rgba(255,255,255,0.5)',
-    cardBg: 'rgba(255,255,255,0.9)',
-    accent: '#c8a84e',
+  mountains: {
+    key: 'mountains', label: 'The Mountains', bg: '#fceccb', accent: '#f37029',
+    image: 'url(/images/DomesMountainsDarkYellow.png)',
+    imageSize: 'max(100%, 900px) auto', imagePosition: '38% 100%', imageRepeat: 'no-repeat',
+    ...LIGHT,
   },
-  bunny: {
-    key: 'bunny',
-    label: 'Bunny',
-    emoji: '\u{1F430}',
-    tagline: 'Let\'s Play!',
-    wallpaper: '/images/mood-bunny.png',
-    bg: '#d6e8d4',
-    bgGradient: 'linear-gradient(135deg, #d6e8d4 0%, #c8dcc6 50%, #daecd8 100%)',
-    textColor: '#2a4a28',
-    mutedColor: '#5a7a5a',
-    cardBg: 'rgba(255,255,255,0.88)',
-    accent: '#5a8a4a',
+  dome: {
+    key: 'dome', label: 'The Dome', bg: '#fdf3df', accent: '#3a7b3c',
+    image: domePattern('#e7ebd0'), ...TILE, ...LIGHT,
   },
-  cat: {
-    key: 'cat',
-    label: 'Feline',
-    emoji: '\u{1F431}',
-    tagline: 'Cool Cat',
-    wallpaper: '/images/mood-cat.png',
-    bg: '#cce0cc',
-    bgGradient: 'linear-gradient(135deg, #cce0cc 0%, #c0d6c0 50%, #d4e8d4 100%)',
-    textColor: '#283828',
-    mutedColor: '#4a6a4a',
-    cardBg: 'rgba(255,255,255,0.85)',
-    accent: '#4a7a48',
+  golden: {
+    key: 'golden', label: 'Golden Hour', bg: '#fbe7ae', accent: '#c98a00',
+    image: domePattern('#f8dc8c'), ...TILE, ...LIGHT,
   },
-  hound: {
-    key: 'hound',
-    label: 'Hound',
-    emoji: '\u{1F436}',
-    tagline: 'Chillin',
-    wallpaper: '/images/mood-hound.png',
-    bg: '#d0e4ce',
-    bgGradient: 'linear-gradient(135deg, #d0e4ce 0%, #c4d8c2 50%, #d8ecd6 100%)',
-    textColor: '#2a3a1a',
-    mutedColor: '#5a7a4a',
-    cardBg: 'rgba(255,255,255,0.88)',
-    accent: '#6a8a4c',
+  sage: {
+    key: 'sage', label: 'Sage', bg: '#d3e6dd', accent: '#3f8372',
+    image: domePattern('#c3dcd1'), ...TILE, ...LIGHT,
   },
-  lion: {
-    key: 'lion',
-    label: 'Lion',
-    emoji: '\u{1F981}',
-    tagline: 'Royalty Today',
-    wallpaper: '/images/mood-lion.png',
-    wallpaperPosition: '-60px -40px',
-    bg: '#c8dcc6',
-    bgGradient: 'linear-gradient(135deg, #c8dcc6 0%, #bcd0ba 50%, #d0e4ce 100%)',
-    textColor: '#2a3c1a',
-    mutedColor: '#5a7a48',
-    cardBg: 'rgba(255,255,255,0.9)',
-    accent: '#6a9a50',
+  evergreen: {
+    key: 'evergreen', label: 'Evergreen', bg: '#24502c', accent: '#ffcb1f',
+    image: domePattern('#2b5b33', [[1, 1, '#3a7b3c'], [3, 4, '#3a7b3c'], [5, 2, '#3a7b3c']]),
+    ...TILE, ...DARK,
   },
-  elephant: {
-    key: 'elephant',
-    label: 'Elephant',
-    emoji: '\u{1F418}',
-    tagline: 'Patience',
-    wallpaper: '/images/mood-elephant.png',
-    bg: '#c4d8c2',
-    bgGradient: 'linear-gradient(135deg, #c4d8c2 0%, #b8ccb6 50%, #cce0ca 100%)',
-    textColor: '#243428',
-    mutedColor: '#4a7448',
-    cardBg: 'rgba(255,255,255,0.9)',
-    accent: '#5a8a5c',
-  },
-  owl: {
-    key: 'owl',
-    label: 'Owl',
-    emoji: '\u{1F989}',
-    tagline: 'Feeling The Wisdom',
-    wallpaper: '/images/mood-owl.png',
-    bg: '#c8e0cc',
-    bgGradient: 'linear-gradient(135deg, #c8e0cc 0%, #bcd4c0 50%, #d0e8d4 100%)',
-    textColor: '#1a3820',
-    mutedColor: '#3a7448',
-    cardBg: 'rgba(255,255,255,0.85)',
-    accent: '#3a7b3c',
-  },
-  aquatic: {
-    key: 'aquatic',
-    label: 'Aquatic',
-    emoji: '\u{1F420}',
-    tagline: 'In The Flow',
-    wallpaper: '/images/mood-aquatic.png',
-    bg: '#c0dce0',
-    bgGradient: 'linear-gradient(135deg, #c0dce0 0%, #b4d4d8 50%, #c8e4e8 100%)',
-    textColor: '#1a3a3a',
-    mutedColor: '#3a7a7a',
-    cardBg: 'rgba(255,255,255,0.88)',
-    accent: '#2d8a8a',
+  night: {
+    key: 'night', label: 'Night Sky', bg: '#14283d', accent: '#ffcb1f',
+    image: domePattern('#193149', [[0, 4, '#24496b'], [2, 1, '#24496b'], [4, 3, '#24496b']]),
+    ...TILE, ...DARK,
   },
 }
 
 export const MOOD_KEYS = Object.keys(MOODS) as MoodKey[]
-export const DEFAULT_MOOD: MoodKey = 'herb'
+export const DEFAULT_MOOD: MoodKey = 'mountains'
+
+/** Background styles for a theme; used for the page itself and the picker previews. */
+export function moodBackground(mood: Mood) {
+  return {
+    backgroundColor: mood.bg,
+    backgroundImage: mood.image,
+    backgroundSize: mood.imageSize,
+    backgroundPosition: mood.imagePosition,
+    backgroundRepeat: mood.imageRepeat,
+  }
+}
