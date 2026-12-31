@@ -11,7 +11,7 @@ const navSections = [
   { title: 'Leads', leadsOnly: true, items: [
     { label: 'Daily Mastermind', href: '/mastermind',    icon: 'ti-bulb',             desc: 'This shift’s huddle', bg: '#f37029', text: '#fff' },
     { label: 'Shift Notes',   href: '/shift-notes',     icon: 'ti-notes',            desc: 'Read first, write before you leave', bg: '#3a7b3c', text: '#fff' },
-    { label: 'Manager Meeting', href: '/meetings',      icon: 'ti-users-group',      desc: 'Weekly agenda, Admins only', bg: '#543c2d', text: '#f4e6b4', adminOnly: true },
+    { label: 'AGM Meeting',    href: '/meetings',      icon: 'ti-users-group',      desc: 'Weekly agenda', bg: '#543c2d', text: '#f4e6b4', agmOnly: true },
   ]},
   { title: 'Today', budtendersOnly: true, items: [
     { label: 'Daily Mastermind', href: '/mastermind',    icon: 'ti-bulb',             desc: 'This shift’s huddle', bg: '#f37029', text: '#fff' },
@@ -54,12 +54,14 @@ export default function Dashboard() {
   const [showMoodPicker, setShowMoodPicker] = useState(false)
   const [newProducts, setNewProducts] = useState<any[]>([])
   const [starterPassword, setStarterPassword] = useState(false)
+  const [inAgmMeeting, setInAgmMeeting] = useState(false)
 
   useEffect(() => {
     async function loadUser() {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) { router.push('/login'); return }
       setUserEmail(user.email || '')
+      supabase.rpc('in_agm_meeting').then(({ data }) => setInAgmMeeting(data === true))
       supabase.rpc('uses_starter_password').then(({ data }) => setStarterPassword(data === true))
       const { data: member } = await supabase.from('team').select('*').eq('email', user.email).single()
       if (member) {
@@ -474,7 +476,7 @@ export default function Dashboard() {
                 textTransform: 'uppercase',
               }}>{section.title}</p>
               <div className="dash-tiles" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
-                {section.items.filter(i => !('adminOnly' in i) || role === 'Admin').map((item) => (
+                {section.items.filter(i => !('agmOnly' in i) || inAgmMeeting).map((item) => (
                   <button
                     key={item.href}
                     className="tile-hover"

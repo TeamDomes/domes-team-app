@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 
@@ -12,6 +12,9 @@ export default function LoginPage() {
   const [mode, setMode] = useState('login')
   const [resetSent, setResetSent] = useState(false)
   const router = useRouter()
+  const [idle, setIdle] = useState(false)
+
+  useEffect(() => { setIdle(new URLSearchParams(window.location.search).has('idle')) }, [])
 
   async function handleLogin(e: any) {
     e.preventDefault()
@@ -61,6 +64,8 @@ export default function LoginPage() {
         <p style={{ fontFamily: 'Hanley Script, Cooper Light, serif', color: '#543c2d', fontSize: '20px', margin: '0 0 28px' }}>
           DomeZapp
         </p>
+
+        {idle && <p style={{ background: '#fff3cd', color: '#5f4700', borderRadius: 10, padding: '10px 14px', fontSize: 14, margin: '0 0 16px' }}>You were signed out because this screen wasn&rsquo;t being used.</p>}
 
         {mode === 'login' ? (
           <form onSubmit={handleLogin}>

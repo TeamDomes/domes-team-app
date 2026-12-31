@@ -250,7 +250,7 @@ export default function MeetingEditor({ meeting, prev, admins, team, onBack, onC
         <button type="button" onClick={back} style={pill}>{'←'} All meetings</button>
         {!done && <span role="status" style={{ ...pill, cursor: 'default', color: status === 'error' ? '#b71c1c' : '#333' }}>{statusText}</span>}
       </div>
-      <h1 style={{ margin: '0 0 4px', fontSize: 28, color: '#f37029' }}>Weekly Manager Meeting</h1>
+      <h1 style={{ margin: '0 0 4px', fontSize: 28, color: '#f37029' }}>Weekly AGM Meeting</h1>
       <p style={{ margin: '0 0 14px', color: 'var(--theme-text)', fontSize: 15 }}>{prettyDate(meeting.meeting_date)} · 45 minutes · leave with one focus</p>
       {error && <div role="alert" style={{ ...card, background: '#fdecea', color: '#b71c1c' }}>{error} {status === 'error' && <button type="button" onClick={save} style={{ ...linkBtn, color: '#b71c1c', textDecoration: 'underline' }}>Try again</button>}</div>}
       {done && <div style={{ ...card, background: '#e8f5e9' }}>This meeting is finished. <button type="button" disabled={busy} onClick={reopen} style={linkBtn}>Reopen to edit</button></div>}
@@ -267,7 +267,7 @@ export default function MeetingEditor({ meeting, prev, admins, team, onBack, onC
           <div><span style={lab}>Facilitator</span>{person(d.facilitator, v => change(x => ({ ...x, facilitator: v })), 'Who’s running it?', d.in_room.length ? d.in_room : admins)}</div>
           <div><span style={lab}>Covering the floor</span>{person(d.covering, v => change(x => ({ ...x, covering: v })), 'Who’s covering?')}</div>
         </div>
-        <p style={{ ...hint, margin: '14px 0 0' }}>Managers only. Staff conversations stay in this room. Only the weekly focus and problem-solving actions are shared outside this page.</p>
+        <p style={{ ...hint, margin: '14px 0 0' }}>Staff conversations stay in this room. Only the weekly focus and problem-solving actions are shared outside this page.</p>
       </div>
 
       <Section n="0" title="Daily Mastermind Reset" min={4}>

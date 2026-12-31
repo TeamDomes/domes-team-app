@@ -31,7 +31,9 @@ export default function MeetingsPage() {
     async function load() {
       const me = await loadMe()
       if (!me) { router.push('/login'); return }
-      if (me.role !== 'Admin') { setState('no'); return }
+      const { data: invited, error: e } = await supabase.rpc('in_agm_meeting')
+      if (e) setError(e.message)
+      if (invited !== true) { setState('no'); return }
       const { data: starter } = await supabase.rpc('uses_starter_password')
       if (starter === true) { setState('password'); return }
       const { data } = await supabase.from('team').select('full_name, role, is_active').order('full_name')
@@ -43,7 +45,7 @@ export default function MeetingsPage() {
   }, [router, refresh])
 
   if (state === 'loading') return <MoodWrapper><p style={{ textAlign: 'center', paddingTop: 120, color: 'var(--theme-text)', fontSize: 18 }}>Loading meetings...</p></MoodWrapper>
-  if (state === 'no') return <MoodWrapper><div style={{ maxWidth: 500, margin: '0 auto', padding: '80px 20px' }}><div style={card}>Manager meetings are for Admins only. <a href="/dashboard" style={{ color: '#2e6330' }}>Back to the dashboard</a></div></div></MoodWrapper>
+  if (state === 'no') return <MoodWrapper><div style={{ maxWidth: 500, margin: '0 auto', padding: '80px 20px' }}><div style={card}>{error ? `Could not check access: ${error}. ` : 'This meeting is only for the people in it. '}<a href="/dashboard" style={{ color: '#2e6330' }}>Back to the dashboard</a></div></div></MoodWrapper>
   if (state === 'password') return (
     <MoodWrapper><div style={{ maxWidth: 520, margin: '0 auto', padding: '80px 20px' }}><div style={card}>
       <h1 style={{ margin: '0 0 8px', fontSize: 24, color: '#543c2d' }}>Choose your own password first</h1>
@@ -83,7 +85,7 @@ export default function MeetingsPage() {
     <MoodWrapper>
       <div style={{ maxWidth: 700, margin: '0 auto', padding: 20 }}>
         <div style={{ textAlign: 'right', marginBottom: 10 }}><a href="/dashboard" style={pill}>{'←'} Dashboard</a></div>
-        <h1 style={{ margin: '0 0 14px', fontSize: 30, color: '#f37029' }}>Manager Meetings</h1>
+        <h1 style={{ margin: '0 0 14px', fontSize: 30, color: '#f37029' }}>AGM Meetings</h1>
         {error && <div role="alert" style={{ ...card, background: '#fdecea', color: '#b71c1c' }}>{error}</div>}
         <div style={{ ...card, background: '#f4e6b4' }}>
           {unfinished ? <>

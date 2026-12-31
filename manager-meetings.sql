@@ -1,5 +1,5 @@
--- Weekly Manager Meeting + password safety. Run once in the Supabase SQL Editor, after shift-notes.sql. Safe to run again.
--- Meetings are for Admins only, and only after they've replaced the shared starter password.
+-- Weekly AGM Meeting + password safety. Run once in the Supabase SQL Editor, after shift-notes.sql. Safe to run again.
+-- Only the people listed in agm_meeting_people() can open it, and only after they've replaced the shared starter password.
 
 -- 1. Who is asking?
 CREATE OR REPLACE FUNCTION is_admin() RETURNS boolean
@@ -19,9 +19,27 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, extensions AS $$
   ), false);
 $$;
 
+-- The people in the weekly AGM Meeting: owner, GM, both AGMs and the 30 Percent Rule coach.
+-- By name, not role, so making someone an Admin doesn't let them in. To add or remove someone, edit this list and run it again.
+CREATE OR REPLACE FUNCTION agm_meeting_people() RETURNS SETOF team
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT * FROM team WHERE is_active IS NOT FALSE AND role = 'Admin' AND lower(email) IN (
+    'jennifer@domesdispensary.com',
+    'david@domesdispensary.com',
+    'cpoplar@domesdispensary.com',
+    'ecichinsky@domesdispensary.com',
+    'josh@30percentrule.com'
+  );
+$$;
+
+CREATE OR REPLACE FUNCTION in_agm_meeting() RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT EXISTS (SELECT 1 FROM agm_meeting_people() WHERE lower(email) = lower(auth.jwt() ->> 'email'));
+$$;
+
 CREATE OR REPLACE FUNCTION can_see_meetings() RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, extensions AS $$
-  SELECT is_admin() AND NOT uses_starter_password();
+  SELECT in_agm_meeting() AND NOT uses_starter_password();
 $$;
 
 -- 2. Only an Admin can make someone an Admin, or change an Admin's role, email or active status.
@@ -77,7 +95,7 @@ CREATE OR REPLACE FUNCTION save_manager_meeting(p_id UUID, p_version INTEGER, p_
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE who TEXT; new_version INTEGER;
 BEGIN
-  IF NOT can_see_meetings() THEN RAISE EXCEPTION 'Manager meetings are for Admins only'; END IF;
+  IF NOT can_see_meetings() THEN RAISE EXCEPTION 'This meeting is only for the people in it'; END IF;
   SELECT full_name INTO who FROM team WHERE lower(email) = lower(auth.jwt() ->> 'email') AND is_active IS NOT FALSE LIMIT 1;
   IF p_version = 0 THEN
     INSERT INTO manager_meetings (id, meeting_date, data, created_by_name, updated_by_name)
@@ -96,7 +114,7 @@ CREATE OR REPLACE FUNCTION finish_manager_meeting(p_id UUID, p_finished BOOLEAN)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE m manager_meetings%ROWTYPE;
 BEGIN
-  IF NOT can_see_meetings() THEN RAISE EXCEPTION 'Manager meetings are for Admins only'; END IF;
+  IF NOT can_see_meetings() THEN RAISE EXCEPTION 'This meeting is only for the people in it'; END IF;
   UPDATE manager_meetings SET finished_at = CASE WHEN p_finished THEN now() END, version = version + 1
   WHERE id = p_id RETURNING * INTO m;
   IF NOT FOUND THEN RAISE EXCEPTION 'Meeting not found'; END IF;
@@ -119,15 +137,17 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
   FROM manager_meetings WHERE finished_at IS NOT NULL ORDER BY meeting_date DESC, finished_at DESC LIMIT 1;
 $$;
 
-REVOKE EXECUTE ON FUNCTION save_manager_meeting(UUID, INTEGER, DATE, JSONB), finish_manager_meeting(UUID, BOOLEAN), current_focus(), uses_starter_password(), can_see_meetings(), is_admin() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION save_manager_meeting(UUID, INTEGER, DATE, JSONB), finish_manager_meeting(UUID, BOOLEAN), current_focus(), uses_starter_password(), can_see_meetings(), is_admin() TO authenticated;
+REVOKE EXECUTE ON FUNCTION save_manager_meeting(UUID, INTEGER, DATE, JSONB), finish_manager_meeting(UUID, BOOLEAN), current_focus(), uses_starter_password(), can_see_meetings(), is_admin(), in_agm_meeting() FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION agm_meeting_people() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION save_manager_meeting(UUID, INTEGER, DATE, JSONB), finish_manager_meeting(UUID, BOOLEAN), current_focus(), uses_starter_password(), can_see_meetings(), is_admin(), in_agm_meeting() TO authenticated;
 
 NOTIFY pgrst, 'reload schema';
 
--- Who still has the shared starter password?
+-- Everyone's password status, and who is in the AGM Meeting
 SELECT t.full_name, t.role,
   CASE WHEN u.id IS NULL THEN 'no login yet'
        WHEN u.encrypted_password = extensions.crypt('Domes2026!', u.encrypted_password) THEN 'STARTER - needs to change'
-       ELSE 'own password' END AS password
+       ELSE 'own password' END AS password,
+  CASE WHEN t.id IN (SELECT id FROM agm_meeting_people()) THEN 'yes' ELSE '' END AS in_agm_meeting
 FROM team t LEFT JOIN auth.users u ON lower(u.email) = lower(t.email)
-WHERE t.is_active IS NOT FALSE ORDER BY t.role, t.full_name;
+WHERE t.is_active IS NOT FALSE ORDER BY in_agm_meeting DESC, t.role, t.full_name;

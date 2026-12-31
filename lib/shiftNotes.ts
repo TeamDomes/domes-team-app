@@ -29,7 +29,7 @@ export interface ShiftNote {
 
 export interface ActionItem {
   id: string
-  note_id: string | null // null when the item came from a manager meeting
+  note_id: string | null // null when the item came from an AGM meeting
   what: string
   owner_name: string
   due_date: string

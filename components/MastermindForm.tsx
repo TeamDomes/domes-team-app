@@ -26,10 +26,19 @@ export default function MastermindForm({ mine, existing, team, leads, all, onCan
   mine: string; existing: Mastermind | null; team: string[]; leads: string[]; all: Mastermind[]
   onCancel: () => void; onSaved: (id: string) => void
 }) {
-  const [id] = useState(() => existing?.id || crypto.randomUUID())
-  const [date, setDate] = useState(existing?.mm_date || localDate())
-  const [shift, setShift] = useState<Shift | ''>(existing?.shift || '')
-  const [d, setD] = useState<MastermindData>(() => existing?.data || { ...blank(), text: { lead_on_duty: leads.includes(mine) ? mine : '' } })
+  // An unfinished new sheet from earlier today, in case the Lead got pulled away or signed out
+  const draftKey = `mastermind-draft-${mine}`
+  const [draft] = useState(() => {
+    if (existing) return null
+    try {
+      const saved = JSON.parse(localStorage.getItem(draftKey) || 'null')
+      return saved?.day === localDate() && saved.d?.text ? saved as { id: string; date: string; shift: Shift | ''; d: MastermindData } : null
+    } catch { return null }
+  })
+  const [id] = useState(() => existing?.id || draft?.id || crypto.randomUUID())
+  const [date, setDate] = useState(existing?.mm_date || draft?.date || localDate())
+  const [shift, setShift] = useState<Shift | ''>(existing?.shift || draft?.shift || '')
+  const [d, setD] = useState<MastermindData>(() => existing?.data || draft?.d || { ...blank(), text: { lead_on_duty: leads.includes(mine) ? mine : '' } })
   const [weekly, setWeekly] = useState<{ focus?: string; great?: string } | null>(null)
   const [lastNote, setLastNote] = useState<ShiftNote | null>(null)
   const [concerns, setConcerns] = useState<ShiftNote[]>([])
@@ -46,6 +55,12 @@ export default function MastermindForm({ mine, existing, team, leads, all, onCan
       .then(([l, w]) => { setLastNote(l); setConcerns(w.filter(n => !isNone(n.team_concerns))) })
       .catch(e => setError(`Could not load the shift notes: ${e.message}`))
   }, [existing])
+
+  useEffect(() => {
+    if (existing) return
+    try { localStorage.setItem(draftKey, JSON.stringify({ day: localDate(), id, date, shift, d })) } catch { /* storage unavailable */ }
+  }, [existing, draftKey, id, date, shift, d])
+  const clearDraft = () => { try { localStorage.removeItem(draftKey) } catch { /* storage unavailable */ } }
 
   const set = (k: Field, v: string) => setD(x => ({ ...x, text: { ...x.text, [k]: v } }))
   const append = (k: Field, v: string) => setD(x => ({ ...x, text: { ...x.text, [k]: x.text[k]?.trim() ? `${x.text[k]!.trim()}\n${v}` : v } }))
@@ -69,7 +84,7 @@ export default function MastermindForm({ mine, existing, team, leads, all, onCan
     const { error: e } = await supabase.rpc('save_mastermind', { p_id: id, p_version: existing?.version || 0, p_date: date, p_shift: shift, p_data: d })
     setSaving(false)
     if (e) setError(`Not saved: ${e.message}. What you typed is still here.`)
-    else onSaved(id)
+    else { if (!existing) clearDraft(); onSaved(id) }
   }
 
   const private_ = (title: string, children: ReactNode) => (
@@ -103,7 +118,7 @@ export default function MastermindForm({ mine, existing, team, leads, all, onCan
         {lastNote && !isNone(lastNote.wins) && private_(`Wins from the last shift note (${prettyDate(lastNote.shift_date)}, ${lastNote.shift})`, <div style={{ marginTop: 4 }}>{lastNote.wins} <button type="button" aria-label="Use this win" onClick={() => append('win', lastNote.wins)} style={linkBtn}>Use</button></div>)}
       </Part>
 
-      <Part n="2" title="This Week’s Focus" min="2 min" hint={weekly?.focus ? 'This comes from the manager meeting. Translate it for your team. Do not replace it.' : 'No focus from the manager meeting yet, so add your own or use a starter.'}>
+      <Part n="2" title="This Week’s Focus" min="2 min" hint={weekly?.focus ? 'This comes from the weekly AGM meeting. Translate it for your team. Do not replace it.' : 'No focus from the AGM meeting yet, so add your own or use a starter.'}>
         {weekly?.focus ? <div><span style={lab}>The focus</span><p style={{ margin: 0, fontSize: 18, fontFamily: 'Cooper Black, serif', color: '#2e6330' }}>{d.text.focus || weekly.focus}</p></div> : f('focus', 'The focus')}
         {f('angle', 'Today’s angle', true)}{f('why', 'Why guests feel it', true)}{f('great', 'Great looks like', true)}
       </Part>
@@ -141,7 +156,7 @@ export default function MastermindForm({ mine, existing, team, leads, all, onCan
       {error && <div role="alert" style={{ ...card, background: '#fdecea', color: '#b71c1c' }}>{error}</div>}
       <div style={{ display: 'flex', gap: 10, marginBottom: 40 }}>
         <button type="button" disabled={saving} onClick={save} style={{ flex: 1, background: '#3a7b3c', color: '#fff', border: 'none', borderRadius: 10, padding: 15, fontSize: 17, fontFamily: 'Cooper Black, serif', cursor: 'pointer', opacity: saving ? 0.6 : 1 }}>{saving ? 'Saving...' : 'Save and share with the team'}</button>
-        <button type="button" disabled={saving} onClick={onCancel} style={{ background: '#fff', color: '#3d3229', border: '1px solid #c9bdae', borderRadius: 10, padding: '15px 18px', fontSize: 15, fontFamily: 'inherit', cursor: 'pointer' }}>Cancel</button>
+        <button type="button" disabled={saving} onClick={() => { if (!existing) clearDraft(); onCancel() }} style={{ background: '#fff', color: '#3d3229', border: '1px solid #c9bdae', borderRadius: 10, padding: '15px 18px', fontSize: 15, fontFamily: 'inherit', cursor: 'pointer' }}>Cancel</button>
       </div>
     </div>
   )
