@@ -33,7 +33,7 @@ export const TRACKS: Track[] = [
   {
     id: 'leads',
     title: 'Vault & Closing Training',
-    tagline: 'Unlocks when an Admin activates your Inventory Room, Inventory Audit, or Closing passport.',
+    tagline: 'Unlocks when an Admin activates your Inventory Room, Inventory Audit, Receiving, or Closing passport.',
     icon: 'ti-key',
     color: '#7b5ea7',
     modules: ONTHEJOB_MODULES.filter(m => m.track === 'leads'),

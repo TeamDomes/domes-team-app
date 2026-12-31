@@ -8,6 +8,9 @@ import { goesBy } from '@/lib/names'
 
 /* ── nav sections with headers ── */
 const navSections = [
+  { title: 'Leads', leadsOnly: true, items: [
+    { label: 'Shift Notes',   href: '/shift-notes',     icon: 'ti-notes',            desc: 'Read first, write before you leave', bg: '#3a7b3c', text: '#fff' },
+  ]},
   { title: 'Learn', items: [
     { label: 'Learning Zone', href: '/learn',           icon: 'ti-school',           desc: 'Training & Handbook', bg: '#1f3b57', text: '#f4e6b4' },
     { label: 'My Passport',   href: '/learn/passport',  icon: 'ti-plane-departure',  desc: 'Onboarding stamps',   bg: '#c8a84e', text: '#1a2f2a' },
@@ -442,7 +445,7 @@ export default function Dashboard() {
           )}
 
           {/* Nav Tiles by Section */}
-          {navSections.map((section) => (
+          {navSections.filter(s => !s.leadsOnly || role === 'Admin' || role === 'Lead').map((section) => (
             <div key={section.title} style={{ marginBottom: 8 }}>
               <p style={{
                 fontFamily: 'Cooper Black, serif', fontSize: 12, color: '#f4e6b4',

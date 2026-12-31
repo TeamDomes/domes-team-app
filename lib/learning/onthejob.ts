@@ -383,6 +383,141 @@ Fix what you can (move product to the right bin, finish a partial move) and upda
   },
 
   {
+    id: 'oj-receiving',
+    track: 'leads',
+    passport: 'receiving',
+    title: 'Receiving Deliveries',
+    minutes: 10,
+    icon: 'ti-truck-delivery',
+    summary: 'Checking in a delivery from the driver to the shelf: verify the shipment, receive it in Metrc, log it in Excel, receive it in Dutchie, then label and put it away.',
+    source: 'Product Receiving & Metrc Overview (Eric C., Dec 2026)',
+    sections: [
+      {
+        heading: 'The big picture',
+        body: `Every cannabis delivery goes through the same steps, **in this order:**
+
+1. **Verify the shipment** against the paperwork while the driver is here
+2. **Metrc:** receive the transfer
+3. **Excel:** log it on the inventory intake sheet and scan the paperwork
+4. **Dutchie:** enter every product, then receive it
+5. **Label it and put it away**
+
+> **The three have to agree.** What's physically here, what Metrc says and what Dutchie says should all match, down to the room.`,
+      },
+      {
+        heading: 'Verify the shipment',
+        body: `Do this **before you sign anything:**
+
+- **Right product?** Match each product to its **blue Metrc tag number**. Look closely: a 1g Sour Diesel *cart* and a 1g Sour Diesel *all-in-one* are different products.
+- **Keep each blue tag with its product.**
+- **Right quantity?** Count it and check off each line on the manifest.
+- **Write down the expiration dates.** You'll need them in Dutchie.
+- **Is there an invoice?** It should come with the delivery or by email.
+
+**If something's off:**
+- **Quantity is wrong:** correct it on the manifest **and** the invoice.
+- **A product didn't come at all:** reject that entire line, and correct the manifest and invoice.
+- Either way, **ask for a new invoice** to be sent to **david@domesdispensary.com**.
+
+Then **sign all copies** of the manifest and invoice. There are usually two: one for the driver, one for us.`,
+      },
+      {
+        heading: 'Receive it in Metrc',
+        body: `1. Log in at **ny.metrc.com**
+2. Click **Transfers → Incoming**
+3. Find the transfer by manifest or invoice number (first two columns), or by company name (origin) and number of products. **Click to highlight it.**
+4. Click **Receive**
+5. Under **Location**, enter the room name (**Holding** or **Samples**), and check the box to apply it to all products
+
+**Count was correct?** Scroll to the bottom and click **Receive**.
+
+**Count was off?**
+- Change the **receive quantity** on that line, or click **Reject** to reject the whole line.
+- Rejecting the entire order? Click the **Reject** box on the right side, then the check mark to apply it to all products.
+- Once every product is accounted for, **even the rejected ones**, click **Receive Transfer**.`,
+      },
+      {
+        heading: 'Log it in Excel and scan the paperwork',
+        body: `1. Open the Excel sheet to the **current inventory intake page**
+2. Fill out all fields. **Copy the vendor name from the "Domes Vendor list" page** so it matches exactly.
+3. **Get the invoice amount approved by David (GM), every time.** Ask in **Slack → #inventory-chat** whether it's correct or if more discounts need to come off
+4. Record the approved amount on the **Invoice Amount** line, and correct the paper invoice to match
+
+**Scan the manifest and invoice with your phone:**
+1. **OneDrive → Inventory Intake → current year → plus sign** to start scanning
+2. When all pages are scanned: **Review and edit → Finish**
+3. Rename the file using the **"file name" column** in Excel (for example, *2690761-Puff Products Group*)
+4. Save to OneDrive
+5. **Test the link** by clicking the "file link" column`,
+      },
+      {
+        heading: 'Enter it in Dutchie',
+        body: `1. Log in at **horizon.backoffice.dutchie.com** and click **Receive Inventory**
+2. **Pending transfer:** choose the correct transfer
+3. Choose the **Vendor**
+4. Copy and paste the **transaction ID** from the Excel page
+5. Choose the **same room you used in Metrc** (Holding or Samples)
+6. **Inventory status** is always **Ready**
+
+**Then click into each product:**
+- **Rename it to what we call it** by searching the **Catalog product** dropdown. Theirs: "sour diesel 510 1g." Ours: "mfny | sour diesel | 1g | cartridge."
+- **Not in the system?** Ask David (GM) to create a product card, or an AGM if he's not available.
+- **Check the expiration date** against the product, and change it if it doesn't match.
+- **Flower or concentrate:** make sure the **strain** is right.
+- **Cannabis products:** set **Get Metrc lab results** to **Yes**.
+- **Save package.** It turns from **red to green** when everything needed is filled out.`,
+      },
+      {
+        heading: 'Deliveries that aren\'t in Metrc',
+        body: `Some deliveries don't come through Metrc, so there's no pending transfer to choose. Enter them by hand:
+
+1. In Dutchie Backoffice, click **Receive Inventory**
+2. Fill out the **Vendor**, paste the **transaction ID** from Excel, choose the **room**, and set status to **Ready**
+3. Click **Add item** and fill out the catalog product, quantity, vendor, room, and expiration date if there is one
+4. Click **Generate** on the **Package ID** field to create a scanning ID for that item
+5. **Save item**`,
+      },
+      {
+        heading: 'Receive or save?',
+        body: `Once all packages are saved, compare the Dutchie total to the invoice amount David (GM) approved.
+
+**It matches:**
+- Click **Receive**
+- Print **one sticker per box, plus 2 extra** (3 boxes = 5 stickers)
+
+**It doesn't match, or you don't know what amount to receive it at:**
+- Click **Save**, not Receive
+- Message David (GM) with specifics: "Theirs is $1,100, ours is $950."
+- Once it's been adjusted, or David approves receiving it as is, reload the Receive Inventory screen and choose **Saved order** from the top dropdown
+- Check that every field is accurate, then click **Receive** and print the stickers
+
+> **Never receive an order that doesn't match the invoice unless David (GM) approves it.** An AGM or Lead can't approve it. When in doubt, Save.`,
+      },
+      {
+        heading: 'Put it away',
+        body: `After it's received in Dutchie, move the product to the right rooms (Fulfillment, Vault, etc.) **both ways:**
+- **physically**, and
+- **in Dutchie Backoffice**, on the Inventory tab
+
+**Splitting the blue Metrc tag:**
+- **Large portion** stays with the product in **Fulfillment**
+- **Small portion** stays with the product in the **Vault**`,
+      },
+    ],
+    quiz: [
+      { q: 'How do you confirm you received the right product?', options: ['Go by the driver\'s word', 'Match each product to its blue Metrc tag number', 'Check the box color', 'Compare it to last week\'s order'], answer: 1, why: 'Match each product to its blue Metrc tag number, and keep the tag with its product.' },
+      { q: 'The manifest says 50 units, but you count 48. What do you do?', options: ['Sign it and mention it later', 'Correct the manifest and invoice, and ask for a new invoice to be sent to David', 'Refuse the whole delivery', 'Enter 50 so the paperwork matches'], answer: 1, why: 'Correct the quantity on the manifest and invoice, and ask for a new invoice to be sent to david@domesdispensary.com.' },
+      { q: 'In Metrc, where do you find a delivery that just arrived?', options: ['Packages > Active', 'Transfers > Incoming', 'Sales > Receipts', 'Transfers > Rejected'], answer: 1, why: 'Go to Transfers > Incoming, then highlight the correct transfer and click Receive.' },
+      { q: 'Which room do you choose in Dutchie?', options: ['Always Fulfillment', 'The same room you used in Metrc', 'Always the Vault', 'Leave it blank'], answer: 1, why: 'Use the same room you gave Metrc: Holding or Samples.' },
+      { q: 'A package is still red in Dutchie after you save it. What does that mean?', options: ['It\'s ready to sell', 'A field still needs to be filled out', 'It\'s expired', 'It was rejected in Metrc'], answer: 1, why: 'A package turns from red to green when all the appropriate fields are filled out.' },
+      { q: 'The invoice says $1,100, but Dutchie adds up to $950. What do you click?', options: ['Receive', 'Save, then message David (GM) with both numbers', 'Reject', 'Delete the order'], answer: 1, why: 'Save it and message David (GM) with the specifics. Never receive an order that doesn\'t match unless he approves it.' },
+      { q: 'The total doesn\'t match the invoice and David isn\'t answering. Who else can approve receiving it?', options: ['An AGM', 'Any Team Lead', 'The delivery driver', 'No one. Leave it saved until David responds'], answer: 3, why: 'Only the GM can approve an order that doesn\'t match. An AGM can create product cards when David isn\'t available, but can\'t approve invoice amounts.' },
+      { q: 'You received 3 boxes of a product. How many stickers do you print?', options: ['3', '4', '5', '6'], answer: 2, why: 'One per box, plus 2 extra: 3 boxes = 5 stickers.' },
+      { q: 'You\'re splitting a product between Fulfillment and the Vault. Where does the large portion of the blue Metrc tag go?', options: ['With the product in Fulfillment', 'With the product in the Vault', 'In the recycling', 'Stapled to the invoice'], answer: 0, why: 'The large portion stays with the product in Fulfillment. The small portion stays with the product in the Vault.' },
+    ],
+  },
+
+  {
     id: 'oj-closing',
     track: 'leads',
     passport: 'closing',
