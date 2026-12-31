@@ -128,8 +128,10 @@ export default function ShiftNoteForm({ me, team, note, actions, onCancel, onSav
       )}
 
       <div style={{ ...card, background: '#b71c1c', color: '#fff', fontSize: 14, lineHeight: 1.5 }}>
-        <strong style={{ fontSize: 15 }}>Don&rsquo;t wait for the note. Call Jennie or David right away for:</strong><br />
-        suspected theft, an ID or underage sale concern, an injury or threat, an inspector at the door, or a count you can&rsquo;t explain. In an emergency, call 911 first.
+        <strong style={{ fontSize: 15 }}>Don&rsquo;t wait for the note. Call right away:</strong><br />
+        David <a href="tel:+19146198298" style={{ color: '#fff', fontWeight: 700, whiteSpace: 'nowrap' }}>914-619-8298</a>
+        {' · '}Jennie <a href="tel:+19176281150" style={{ color: '#fff', fontWeight: 700, whiteSpace: 'nowrap' }}>917-628-1150</a><br />
+        For suspected theft, an ID or underage sale concern, an injury or threat, an inspector at the door, or a count you can&rsquo;t explain. In an emergency, call 911 first.
       </div>
 
       <div style={card}>
