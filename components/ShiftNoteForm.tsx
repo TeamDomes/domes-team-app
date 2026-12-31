@@ -72,6 +72,9 @@ export default function ShiftNoteForm({ me, team, note, actions, onCancel, onSav
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [duplicate, setDuplicate] = useState('')
+  const [focus, setFocus] = useState<{ focus?: string; great?: string } | null>(null)
+
+  useEffect(() => { supabase.rpc('current_focus').then(({ data }) => setFocus(data || null)) }, [])
 
   // Keep an unfinished new note if the page is closed or refreshed
   useEffect(() => {
@@ -168,6 +171,7 @@ export default function ShiftNoteForm({ me, team, note, actions, onCancel, onSav
             <label htmlFor={`sn-${f.key}`} style={label}><i className={`ti ${f.icon}`} aria-hidden="true" /> {f.label}</label>
             <button type="button" aria-label={`None for ${f.label}`} aria-pressed={d.text[f.key] === 'None'} onClick={() => set({ text: { ...d.text, [f.key]: d.text[f.key] === 'None' ? '' : 'None' } })} style={{ ...chip(d.text[f.key] === 'None'), padding: '5px 14px', flexShrink: 0 }}>None</button>
           </div>
+          {f.key === 'focus' && focus?.focus && <p style={{ margin: '4px 0 6px', fontSize: 15 }}><strong>{focus.focus}</strong>{focus.great ? `: ${focus.great}` : ''}</p>}
           <p style={hint}>{f.hint}</p>
           <textarea id={`sn-${f.key}`} rows={2} placeholder={`Example: ${f.example}`} value={d.text[f.key]} onChange={e => set({ text: { ...d.text, [f.key]: e.target.value } })} style={{ ...input, resize: 'vertical', minHeight: 68 }} />
         </div>

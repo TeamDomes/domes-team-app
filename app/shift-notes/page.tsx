@@ -31,6 +31,7 @@ export default function ShiftNotesPage() {
   const [openId, setOpenId] = useState<string | null>(null)
   const [editing, setEditing] = useState<ShiftNote | 'new' | null>(null)
   const [busy, setBusy] = useState(false)
+  const [slackWarning, setSlackWarning] = useState('')
 
   const refresh = useCallback(async (monday: string) => {
     try {
@@ -69,6 +70,23 @@ export default function ShiftNotesPage() {
     setBusy(false)
   }
 
+  async function notifyOwners(id: string) {
+    setSlackWarning('')
+    let failed = ['Jennie', 'David']
+    try {
+      const { data: { session } } = await supabase.auth.getSession()
+      const res = await fetch('/api/shift-notes/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token}` },
+        body: JSON.stringify({ id }),
+      })
+      if (res.ok) return
+      const body = await res.json()
+      if (body.failed?.length) failed = body.failed
+    } catch { /* fall through to the warning */ }
+    setSlackWarning(`Your note is saved, but the Slack message to ${failed.join(' and ')} didn’t go out. Let them know it’s in.`)
+  }
+
   function changeWeek(monday: string) {
     setWeek(monday); setOpenId(null); refresh(monday)
   }
@@ -88,6 +106,7 @@ export default function ShiftNotesPage() {
         actions={editing === 'new' ? [] : actions.filter(a => a.note_id === editing.id)}
         onCancel={() => setEditing(null)}
         onSaved={async (id, date) => {
+          if (editing === 'new') notifyOwners(id)
           const monday = mondayOf(date)
           setEditing(null); setWeek(monday); setView('notes'); setOpenId(id)
           await refresh(monday)
@@ -140,6 +159,8 @@ export default function ShiftNotesPage() {
           <button onClick={() => setEditing('new')} style={greenBtn}>+ Write a shift note</button>
         </div>
         {error && <div role="alert" style={{ ...card, background: '#fdecea', color: '#b71c1c' }}>{error}</div>}
+
+        {slackWarning && <div role="alert" style={{ ...card, background: '#fff3cd', color: '#5f4700' }}>{slackWarning}</div>}
 
         {latest && (
           <div style={{ ...card, background: '#f4e6b4' }}>

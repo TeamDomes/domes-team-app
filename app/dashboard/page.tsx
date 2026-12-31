@@ -10,6 +10,7 @@ import { goesBy } from '@/lib/names'
 const navSections = [
   { title: 'Leads', leadsOnly: true, items: [
     { label: 'Shift Notes',   href: '/shift-notes',     icon: 'ti-notes',            desc: 'Read first, write before you leave', bg: '#3a7b3c', text: '#fff' },
+    { label: 'Manager Meeting', href: '/meetings',      icon: 'ti-users-group',      desc: 'Weekly agenda, Admins only', bg: '#543c2d', text: '#f4e6b4', adminOnly: true },
   ]},
   { title: 'Learn', items: [
     { label: 'Learning Zone', href: '/learn',           icon: 'ti-school',           desc: 'Training & Handbook', bg: '#1f3b57', text: '#f4e6b4' },
@@ -48,12 +49,14 @@ export default function Dashboard() {
   const [currentMood, setCurrentMood] = useState<MoodKey>(DEFAULT_MOOD)
   const [showMoodPicker, setShowMoodPicker] = useState(false)
   const [newProducts, setNewProducts] = useState<any[]>([])
+  const [starterPassword, setStarterPassword] = useState(false)
 
   useEffect(() => {
     async function loadUser() {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) { router.push('/login'); return }
       setUserEmail(user.email || '')
+      supabase.rpc('uses_starter_password').then(({ data }) => setStarterPassword(data === true))
       const { data: member } = await supabase.from('team').select('*').eq('email', user.email).single()
       if (member) {
         setTeamMember(member)
@@ -328,6 +331,12 @@ export default function Dashboard() {
             </div>
           )}
 
+          {starterPassword && (
+            <div style={{ background: '#fff3cd', color: '#5f4700', borderRadius: 14, padding: '14px 18px', marginBottom: 16, fontSize: 15, boxShadow: '0 4px 15px rgba(0,0,0,0.15)' }}>
+              You&rsquo;re still using the starter password everyone was given. <a href="/reset-password" style={{ color: '#5f4700', fontWeight: 700 }}>Choose your own</a>
+            </div>
+          )}
+
           {/* Celebrations */}
           {celebrations.map((c, i) => (
             <div key={i} className="celebration-banner" style={{
@@ -458,7 +467,7 @@ export default function Dashboard() {
                 textTransform: 'uppercase',
               }}>{section.title}</p>
               <div className="dash-tiles" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
-                {section.items.map((item) => (
+                {section.items.filter(i => !('adminOnly' in i) || role === 'Admin').map((item) => (
                   <button
                     key={item.href}
                     className="tile-hover"
