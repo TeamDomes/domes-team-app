@@ -26,7 +26,7 @@ export default function MoodWrapper({ children }: { children: ReactNode }) {
       // For text that sits directly on the background instead of on a card
       '--theme-text': mood.textColor,
     } as CSSProperties}>
-      <div style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none', ...moodBackground(mood) }} />
+      <div className="mm-bg" style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none', ...moodBackground(mood) }} />
       <div style={{ position: 'relative', zIndex: 1 }}>
         {children}
       </div>

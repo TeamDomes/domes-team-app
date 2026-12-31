@@ -9,8 +9,12 @@ import { goesBy } from '@/lib/names'
 /* ── nav sections with headers ── */
 const navSections = [
   { title: 'Leads', leadsOnly: true, items: [
+    { label: 'Daily Mastermind', href: '/mastermind',    icon: 'ti-bulb',             desc: 'This shift’s huddle', bg: '#f37029', text: '#fff' },
     { label: 'Shift Notes',   href: '/shift-notes',     icon: 'ti-notes',            desc: 'Read first, write before you leave', bg: '#3a7b3c', text: '#fff' },
     { label: 'Manager Meeting', href: '/meetings',      icon: 'ti-users-group',      desc: 'Weekly agenda, Admins only', bg: '#543c2d', text: '#f4e6b4', adminOnly: true },
+  ]},
+  { title: 'Today', budtendersOnly: true, items: [
+    { label: 'Daily Mastermind', href: '/mastermind',    icon: 'ti-bulb',             desc: 'This shift’s huddle', bg: '#f37029', text: '#fff' },
   ]},
   { title: 'Learn', items: [
     { label: 'Learning Zone', href: '/learn',           icon: 'ti-school',           desc: 'Training & Handbook', bg: '#1f3b57', text: '#f4e6b4' },
@@ -454,7 +458,10 @@ export default function Dashboard() {
           )}
 
           {/* Nav Tiles by Section */}
-          {navSections.filter(s => !s.leadsOnly || role === 'Admin' || role === 'Lead').map((section) => (
+          {navSections.filter(s => {
+            const lead = role === 'Admin' || role === 'Lead'
+            return lead ? !s.budtendersOnly : !s.leadsOnly
+          }).map((section) => (
             <div key={section.title} style={{ marginBottom: 8 }}>
               <p style={{
                 fontFamily: 'Cooper Black, serif', fontSize: 12, color: '#f4e6b4',

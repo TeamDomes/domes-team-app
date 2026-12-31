@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { supabase } from '@/lib/supabase'
-import { FIELDS, drawerText, isNone, localDate, loadActions, prettyDate, type ActionItem, type ShiftNote } from '@/lib/shiftNotes'
+import { FIELDS, drawerText, isNone, localDate, loadActions, prettyDate, addDays, type ActionItem, type ShiftNote } from '@/lib/shiftNotes'
 import { concernFrom, loadNotesFor, loadNumbers, merge, newProblem, type Meeting, type MeetingData } from '@/lib/meetings'
 
 const card: CSSProperties = { background: '#fff', borderRadius: 14, padding: '18px 20px', marginBottom: 14, boxShadow: '0 2px 8px rgba(0,0,0,0.1)', color: '#3d3229' }
@@ -52,6 +52,7 @@ export default function MeetingEditor({ meeting, prev, admins, team, onBack, onC
   const [error, setError] = useState('')
   const [notes, setNotes] = useState<ShiftNote[]>([])
   const [actions, setActions] = useState<ActionItem[]>([])
+  const [ran, setRan] = useState<string[]>([])
   const [gaps, setGaps] = useState<{ must: string[]; should: string[] } | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -65,6 +66,12 @@ export default function MeetingEditor({ meeting, prev, admins, team, onBack, onC
     Promise.all([loadNotesFor(meeting.meeting_date, prev), loadActions([])])
       .then(([n, a]) => { setNotes(n); setActions(a) })
       .catch(e => setError(`Could not load shift notes: ${e.message}`))
+  }, [meeting.meeting_date, prev])
+
+  // Which Masterminds were posted since the last meeting
+  useEffect(() => {
+    supabase.from('masterminds').select('mm_date, shift').gte('mm_date', prev?.meeting_date || addDays(meeting.meeting_date, -7)).lte('mm_date', meeting.meeting_date).order('mm_date')
+      .then(({ data }) => setRan((data || []).map((x: any) => `${prettyDate(x.mm_date)} ${x.shift}`)))
   }, [meeting.meeting_date, prev])
 
   const pushChanges = useCallback(async (): Promise<boolean> => {
@@ -266,6 +273,7 @@ export default function MeetingEditor({ meeting, prev, admins, team, onBack, onC
       <Section n="0" title="Daily Mastermind Reset" min={4}>
         <p style={{ margin: '0 0 10px', fontSize: 15 }}><strong>Last week&rsquo;s focus:</strong> {prev?.data.focus.focus || 'None recorded yet'}</p>
         <FromNotes title="Where leads saw it, or did not" rows={entries('focus')} />
+        {ran.length > 0 && <p style={{ margin: '0 0 10px', fontSize: 14, color: '#6b5a49' }}><strong>Masterminds posted:</strong> {ran.join(', ')}</p>}
         <span style={lab}>Did it run every shift?</span>
         <div style={{ marginBottom: 12 }}>{choice(d.reset.ran, [['yes', 'Yes'], ['no', 'No']], v => setIn('reset', 'ran', v), 'Did it run every shift?')}</div>
         <div style={two}>
