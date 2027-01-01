@@ -42,7 +42,7 @@ export type TextField = 'wins' | 'guest_feedback' | 'team_concerns' | 'stock' | 
 export const FIELDS: { key: TextField; label: string; hint: string; example: string; icon: string }[] = [
   { key: 'wins', label: 'Wins', hint: 'Who did what for a guest', example: 'First-time guest came in nervous. [Name] slowed down and walked her through the menu. She left smiling.', icon: 'ti-trophy' },
   { key: 'guest_feedback', label: 'Guest feedback', hint: 'Good or bad, and how we handled it', example: 'Guest unhappy we were out of a gummy. Offered a similar one, he took it.', icon: 'ti-message-circle' },
-  { key: 'team_concerns', label: 'Team concerns', hint: 'What the team needs answered. All Leads can read this, so take private or HR matters straight to Jennie.', example: 'Two people asked how holiday scheduling works.', icon: 'ti-users' },
+  { key: 'team_concerns', label: 'Team concerns', hint: 'What the team needs answered. Don’t put anything sensitive here.', example: 'Two people asked how holiday scheduling works.', icon: 'ti-users' },
   { key: 'stock', label: 'Stock', hint: 'Out, running low, or count is off', example: 'Down to 2 of the 1g carts in fulfillment. None in the vault.', icon: 'ti-package' },
   { key: 'systems', label: 'Systems', hint: 'Dutchie, Metrc, kiosk, printers', example: 'FF2 printer jammed twice. Restarting fixed it.', icon: 'ti-device-desktop' },
   { key: 'focus', label: 'This week’s Mastermind focus', hint: 'Where you saw it, or did not', example: 'Saw it at check-in all night. Lost it from 4:30 to 5:15 when we were short.', icon: 'ti-target' },

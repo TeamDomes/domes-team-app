@@ -137,6 +137,10 @@ export default function ShiftNoteForm({ me, team, note, actions, onCancel, onSav
         For suspected theft, an ID or underage sale concern, an injury or threat, an inspector at the door, or a count you can&rsquo;t explain. In an emergency, call 911 first.
       </div>
 
+      <div style={{ ...card, background: '#fff3cd', color: '#5f4700', fontSize: 14, lineHeight: 1.5 }}>
+        <strong>All Leads and AGMs can read this note.</strong> Anything really sensitive should go straight to Jennie and David in a private Slack message.
+      </div>
+
       <div style={card}>
         <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-end' }}>
           <div style={{ flex: '1 1 160px' }}>
