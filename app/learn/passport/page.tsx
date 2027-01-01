@@ -17,6 +17,7 @@ export default function PassportPage() {
   const [acks, setAcks] = useState<Ack[]>([])
   const [assignments, setAssignments] = useState<Assignment[]>([])
   const [passed, setPassed] = useState<Set<string>>(new Set())
+  const [passedOn, setPassedOn] = useState<Map<string, string>>(new Map()) // module id -> date passed
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [editing, setEditing] = useState<string | null>(null)
@@ -27,7 +28,7 @@ export default function PassportPage() {
     setOwner(member)
     try {
       const d = await loadLearnerData(member.id)
-      setStamps(d.stamps); setAcks(d.acks); setAssignments(d.assignments); setPassed(passedSet(d.progress)); setError('')
+      setStamps(d.stamps); setAcks(d.acks); setAssignments(d.assignments); setPassed(passedSet(d.progress)); setPassedOn(new Map(d.progress.filter(p => p.passed_at).map(p => [p.module_id, p.passed_at!]))); setError('')
     } catch (e: any) { setError(e.message) }
   }
 
@@ -116,6 +117,8 @@ export default function PassportPage() {
               {page.tasks.map(task => {
                 const s = stampMap.get(task.id)
                 const auto = !s && autoStamped(task, passed, acks)
+                // An automatic stamp is dated the day the last quiz it needs was passed
+                const autoDate = auto ? (task.autoModules || []).map(id => passedOn.get(id) || '').sort().pop() || null : null
                 const lm = task.learnModule ? getModule(task.learnModule) : undefined
                 return (
                   <div key={task.id} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '12px 0', borderBottom: '1px dashed #e8dfd2' }}>
@@ -136,7 +139,7 @@ export default function PassportPage() {
                       )}
                     </div>
                     {s || auto ? (
-                      <StampMark color={page.color === '#ffcb1f' ? '#c8a84e' : page.color} date={s ? s.stamped_at : null} by={s ? s.signed_by_name : 'Learning Zone'} onRemove={canStamp && s ? () => unstamp(task) : undefined} />
+                      <StampMark color={page.color === '#ffcb1f' ? '#c8a84e' : page.color} date={s ? s.stamped_at : autoDate} by={s ? s.signed_by_name : 'Learning Zone'} auto={auto} onRemove={canStamp && s ? () => unstamp(task) : undefined} />
                     ) : canStamp && !task.autoModules?.length ? (
                       editing !== task.id && <button onClick={() => { setEditing(task.id); setNote('') }} style={{ ...sbtn, background: '#fff', color: '#543c2d', border: '1px dashed #c8a84e' }}><i className="ti ti-stamp" /> Stamp</button>
                     ) : (
@@ -232,13 +235,13 @@ export default function PassportPage() {
   )
 }
 
-function StampMark({ color, date, by, onRemove }: { color: string; date: string | null; by: string | null; onRemove?: () => void }) {
+function StampMark({ color, date, by, auto, onRemove }: { color: string; date: string | null; by: string | null; auto?: boolean; onRemove?: () => void }) {
   const initials = (by || '').split(' ').map(w => w[0]).join('').slice(0, 3).toUpperCase()
   return (
-    <div onClick={onRemove} title={onRemove ? 'Remove stamp' : `Stamped by ${by}`} style={{ width: 70, height: 70, borderRadius: '50%', border: `3px double ${color}`, color, flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `rotate(${-14 + ((initials.charCodeAt(0) || 0) % 20)}deg)`, cursor: onRemove ? 'pointer' : 'default', fontFamily: 'Cooper Black, serif', lineHeight: 1.05, background: 'rgba(255,255,255,0.6)' }}>
-      <i className={`ti ${date ? 'ti-plane-arrival' : 'ti-school'}`} style={{ fontSize: 16 }} />
+    <div onClick={onRemove} title={onRemove ? 'Remove stamp' : auto ? 'Passed in the Learning Zone' : `Stamped by ${by}`} style={{ width: 70, height: 70, borderRadius: '50%', border: `3px double ${color}`, color, flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `rotate(${-14 + ((initials.charCodeAt(0) || 0) % 20)}deg)`, cursor: onRemove ? 'pointer' : 'default', fontFamily: 'Cooper Black, serif', lineHeight: 1.05, background: 'rgba(255,255,255,0.6)' }}>
+      <i className={`ti ${auto ? 'ti-school' : 'ti-plane-arrival'}`} style={{ fontSize: 16 }} />
       <span style={{ fontSize: 10 }}>{date ? new Date(date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'PASSED'}</span>
-      <span style={{ fontSize: 9, letterSpacing: 1 }}>{date ? initials : 'IN APP'}</span>
+      <span style={{ fontSize: 9, letterSpacing: 1 }}>{auto ? 'QUIZ' : initials}</span>
     </div>
   )
 }

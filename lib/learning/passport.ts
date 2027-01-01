@@ -3,7 +3,7 @@ import { HANDBOOK_MODULES } from './handbook'
 // Digital Budtender Training Passport — mirrors the printed booklet
 // (Budtender Training Passport 9.17.26), in reading order.
 // Each task is stamped by a Lead or Admin (the "DATE/MANAGER" column).
-// A task with `autoModule` is stamped automatically when the employee
+// A task with `autoModules` is stamped automatically when the employee
 // passes those Learning Zone modules.
 
 export interface PassportTask {
@@ -77,14 +77,15 @@ export const PASSPORT_PAGES: PassportPage[] = [
     title: 'Cannabis Module: Products',
     color: '#3a7b3c',
     totalTime: '35 mins',
+    intro: 'Each one stamps itself when you pass its quiz in the Learning Zone.',
     tasks: [
-      { id: 'prod-flower', label: 'Flower', minutes: 5, learnModule: 'tr-flower' },
-      { id: 'prod-vapes', label: 'Vapes', minutes: 5, learnModule: 'tr-vapes-concentrates' },
-      { id: 'prod-gummies', label: 'Gummies', minutes: 5, learnModule: 'tr-edibles-more' },
-      { id: 'prod-beverages', label: 'Beverages', minutes: 5, learnModule: 'tr-edibles-more' },
-      { id: 'prod-concentrates', label: 'Concentrates', minutes: 5, learnModule: 'tr-vapes-concentrates' },
-      { id: 'prod-tinctures', label: 'Tinctures', minutes: 5, learnModule: 'tr-edibles-more' },
-      { id: 'prod-topicals', label: 'Topicals', minutes: 5, learnModule: 'tr-edibles-more' },
+      { id: 'prod-flower', label: 'Flower', minutes: 5, learnModule: 'tr-flower', autoModules: ['tr-flower'] },
+      { id: 'prod-vapes', label: 'Vapes', minutes: 5, learnModule: 'tr-vapes-concentrates', autoModules: ['tr-vapes-concentrates'] },
+      { id: 'prod-gummies', label: 'Gummies', minutes: 5, learnModule: 'tr-edibles-more', autoModules: ['tr-edibles-more'] },
+      { id: 'prod-beverages', label: 'Beverages', minutes: 5, learnModule: 'tr-edibles-more', autoModules: ['tr-edibles-more'] },
+      { id: 'prod-concentrates', label: 'Concentrates', minutes: 5, learnModule: 'tr-vapes-concentrates', autoModules: ['tr-vapes-concentrates'] },
+      { id: 'prod-tinctures', label: 'Tinctures', minutes: 5, learnModule: 'tr-edibles-more', autoModules: ['tr-edibles-more'] },
+      { id: 'prod-topicals', label: 'Topicals', minutes: 5, learnModule: 'tr-edibles-more', autoModules: ['tr-edibles-more'] },
     ],
   },
   {
@@ -92,10 +93,11 @@ export const PASSPORT_PAGES: PassportPage[] = [
     title: 'Cannabis Module: Cultivation',
     color: '#2d9e75',
     totalTime: '45 mins',
+    intro: 'Each one stamps itself when you pass its quiz in the Learning Zone.',
     tasks: [
-      { id: 'cult-grow', label: 'Cannabis Cultivation Process', minutes: 15, learnModule: 'tr-cultivation' },
-      { id: 'cult-extract', label: 'Cannabis Extraction Processes', minutes: 15, learnModule: 'tr-extraction' },
-      { id: 'cult-infused', label: 'Cannabis-Infused Product Production Process', minutes: 15, learnModule: 'tr-extraction' },
+      { id: 'cult-grow', label: 'Cannabis Cultivation Process', minutes: 15, learnModule: 'tr-cultivation', autoModules: ['tr-cultivation'] },
+      { id: 'cult-extract', label: 'Cannabis Extraction Processes', minutes: 15, learnModule: 'tr-extraction', autoModules: ['tr-extraction'] },
+      { id: 'cult-infused', label: 'Cannabis-Infused Product Production Process', minutes: 15, learnModule: 'tr-extraction', autoModules: ['tr-extraction'] },
     ],
   },
   {
@@ -103,17 +105,17 @@ export const PASSPORT_PAGES: PassportPage[] = [
     title: 'Cannabis Module: Consumption Methods',
     color: '#c8a84e',
     totalTime: '35 mins',
-    intro: 'Cheat sheet lives in the Consumption Methods module.',
+    intro: 'Pass the Consumption Methods quiz in the Learning Zone and this whole page stamps itself. The cheat sheet is in there too.',
     tasks: [
-      { id: 'con-smoking', label: 'Smoking', minutes: 4, learnModule: 'tr-consumption' },
-      { id: 'con-vaporizing', label: 'Vaporizing', minutes: 4, learnModule: 'tr-consumption' },
-      { id: 'con-edibles', label: 'Edibles', minutes: 4, learnModule: 'tr-consumption' },
-      { id: 'con-tinctures', label: 'Tinctures and Sublinguals', minutes: 4, learnModule: 'tr-consumption' },
-      { id: 'con-topicals', label: 'Topicals', minutes: 4, learnModule: 'tr-consumption' },
-      { id: 'con-patches', label: 'Transdermal Patches', minutes: 4, learnModule: 'tr-consumption' },
-      { id: 'con-dabbing', label: 'Dabbing', minutes: 4, learnModule: 'tr-consumption' },
-      { id: 'con-capsules', label: 'Capsules and Pills', minutes: 4, learnModule: 'tr-consumption' },
-      { id: 'con-inhalers', label: 'Inhalers and Nebulizers', minutes: 3, learnModule: 'tr-consumption' },
+      { id: 'con-smoking', label: 'Smoking', minutes: 4, learnModule: 'tr-consumption', autoModules: ['tr-consumption'] },
+      { id: 'con-vaporizing', label: 'Vaporizing', minutes: 4, learnModule: 'tr-consumption', autoModules: ['tr-consumption'] },
+      { id: 'con-edibles', label: 'Edibles', minutes: 4, learnModule: 'tr-consumption', autoModules: ['tr-consumption'] },
+      { id: 'con-tinctures', label: 'Tinctures and Sublinguals', minutes: 4, learnModule: 'tr-consumption', autoModules: ['tr-consumption'] },
+      { id: 'con-topicals', label: 'Topicals', minutes: 4, learnModule: 'tr-consumption', autoModules: ['tr-consumption'] },
+      { id: 'con-patches', label: 'Transdermal Patches', minutes: 4, learnModule: 'tr-consumption', autoModules: ['tr-consumption'] },
+      { id: 'con-dabbing', label: 'Dabbing', minutes: 4, learnModule: 'tr-consumption', autoModules: ['tr-consumption'] },
+      { id: 'con-capsules', label: 'Capsules and Pills', minutes: 4, learnModule: 'tr-consumption', autoModules: ['tr-consumption'] },
+      { id: 'con-inhalers', label: 'Inhalers and Nebulizers', minutes: 3, learnModule: 'tr-consumption', autoModules: ['tr-consumption'] },
     ],
   },
   {
